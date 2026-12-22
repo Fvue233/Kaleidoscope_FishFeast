@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kaleidoscope_tide:item/spicy_sour_fish_head_pot_soup"
-  }
-}
