@@ -1,0 +1,503 @@
+{
+	"format_version": "1.21.6",
+	"texture_size": [
+		32,
+		32
+	],
+	"textures": {
+		"2": "kaleidoscope_cookery:chopping_board/violet_carp",
+		"particle": "#2",
+		"cut": "kaleidoscope_cookery:chopping_board/violet_carp_cut"
+	},
+	"elements": [
+		{
+			"name": "1.00.0 rear",
+			"from": [
+				12,
+				1,
+				6.75
+			],
+			"to": [
+				14,
+				3,
+				9.75
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						4,
+						14.5,
+						3,
+						13
+					],
+					"texture": "#2"
+				},
+				"up": {
+					"uv": [
+						5,
+						13,
+						6,
+						14.5
+					],
+					"texture": "#2"
+				},
+				"north": {
+					"uv": [
+						5,
+						13,
+						4,
+						12
+					],
+					"texture": "#2",
+					"rotation": 90
+				},
+				"south": {
+					"uv": [
+						6,
+						12,
+						5,
+						13
+					],
+					"texture": "#2",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						5,
+						14.5,
+						4,
+						13
+					],
+					"texture": "#2",
+					"rotation": 90
+				},
+				"east": {
+					"uv": [
+						6,
+						13,
+						7,
+						14.5
+					],
+					"texture": "#2",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "1.01.0 rear_tail",
+			"from": [
+				14,
+				2,
+				5.75
+			],
+			"to": [
+				17,
+				2,
+				10.75
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						1.5,
+						16,
+						3,
+						13.5
+					],
+					"texture": "#2"
+				},
+				"up": {
+					"uv": [
+						1.5,
+						13.5,
+						3,
+						16
+					],
+					"texture": "#2"
+				}
+			}
+		},
+		{
+			"name": "1.02.0 front",
+			"from": [
+				3,
+				0,
+				6.25
+			],
+			"to": [
+				12,
+				4,
+				10.25
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						4.5,
+						6.5,
+						0,
+						4.5
+					],
+					"texture": "#2"
+				},
+				"up": {
+					"uv": [
+						6.5,
+						4.5,
+						11,
+						6.5
+					],
+					"texture": "#2"
+				},
+				"north": {
+					"uv": [
+						6.5,
+						4.5,
+						4.5,
+						0
+					],
+					"texture": "#2",
+					"rotation": 90
+				},
+				"south": {
+					"uv": [
+						8.5,
+						0,
+						6.5,
+						4.5
+					],
+					"texture": "#2",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						2,
+						2
+					],
+					"texture": "#cut"
+				},
+				"east": {
+					"uv": [
+						11,
+						4.5,
+						13,
+						6.5
+					],
+					"texture": "#2",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "1.03.0 front",
+			"from": [
+				8.5,
+				2,
+				10.25
+			],
+			"to": [
+				12.5,
+				2,
+				12.25
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						10,
+						12.5,
+						12,
+						11.5
+					],
+					"texture": "#2"
+				},
+				"up": {
+					"uv": [
+						10,
+						11.5,
+						12,
+						12.5
+					],
+					"texture": "#2"
+				}
+			}
+		},
+		{
+			"name": "1.04.0 front_head",
+			"from": [
+				-0.5,
+				0,
+				7.25
+			],
+			"to": [
+				2.5,
+				3,
+				10.25
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						9.5,
+						9.5,
+						8,
+						8
+					],
+					"texture": "#2"
+				},
+				"up": {
+					"uv": [
+						11,
+						8,
+						12.5,
+						9.5
+					],
+					"texture": "#2"
+				},
+				"north": {
+					"uv": [
+						11,
+						8,
+						9.5,
+						6.5
+					],
+					"texture": "#2",
+					"rotation": 90
+				},
+				"south": {
+					"uv": [
+						12.5,
+						6.5,
+						11,
+						8
+					],
+					"texture": "#2",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						11,
+						9.5,
+						9.5,
+						8
+					],
+					"texture": "#2",
+					"rotation": 90
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						2.5,
+						1.5
+					],
+					"texture": "#cut"
+				}
+			}
+		},
+		{
+			"name": "1.05.0 front_fin_r",
+			"from": [
+				5,
+				1.07266,
+				8.81066
+			],
+			"to": [
+				8,
+				1.07266,
+				11.81066
+			],
+			"rotation": {
+				"angle": 45,
+				"axis": "x",
+				"origin": [
+					6.5,
+					1.07266,
+					10.31066
+				]
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						8.5,
+						15.5,
+						7,
+						14
+					],
+					"texture": "#2"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						14,
+						7,
+						15.5
+					],
+					"texture": "#2"
+				}
+			}
+		},
+		{
+			"name": "1.06.0 front_fin_l",
+			"from": [
+				5,
+				5.06066,
+				8.81066
+			],
+			"to": [
+				8,
+				5.06066,
+				11.81066
+			],
+			"rotation": {
+				"angle": -45,
+				"axis": "x",
+				"origin": [
+					6.5,
+					5.06066,
+					10.31066
+				]
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						13.5,
+						12.5,
+						15,
+						11
+					],
+					"texture": "#2"
+				},
+				"up": {
+					"uv": [
+						13.5,
+						11,
+						15,
+						12.5
+					],
+					"texture": "#2"
+				}
+			}
+		},
+		{
+			"name": "1.07.0 front_cube_r1",
+			"from": [
+				5,
+				2,
+				3.75
+			],
+			"to": [
+				13,
+				2,
+				6.75
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						10.5,
+						4,
+						12
+					],
+					"texture": "#2"
+				},
+				"down": {
+					"uv": [
+						0,
+						12,
+						4,
+						10.5
+					],
+					"texture": "#2"
+				}
+			}
+		}
+	],
+	"gui_light": "front",
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [
+				66,
+				0,
+				0
+			],
+			"translation": [
+				0,
+				0.5,
+				-5
+			]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [
+				66,
+				0,
+				0
+			],
+			"translation": [
+				0,
+				0.5,
+				-5
+			]
+		},
+		"firstperson_righthand": {
+			"rotation": [
+				-175.58,
+				-79.14,
+				-172.05
+			],
+			"translation": [
+				5.5,
+				1.75,
+				0
+			]
+		},
+		"firstperson_lefthand": {
+			"rotation": [
+				-175.58,
+				-79.14,
+				-172.05
+			],
+			"translation": [
+				5.5,
+				1.75,
+				0
+			]
+		},
+		"ground": {
+			"translation": [
+				0,
+				2,
+				-2.75
+			]
+		},
+		"gui": {
+			"translation": [
+				0,
+				-1.75,
+				0
+			]
+		},
+		"head": {
+			"rotation": [
+				0,
+				-180,
+				0
+			],
+			"translation": [
+				0,
+				13,
+				7
+			]
+		},
+		"fixed": {
+			"rotation": [
+				0,
+				-180,
+				0
+			],
+			"translation": [
+				0,
+				-4.25,
+				6.5
+			]
+		}
+	}
+}

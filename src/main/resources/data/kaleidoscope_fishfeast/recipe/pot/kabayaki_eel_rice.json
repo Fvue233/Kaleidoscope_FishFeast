@@ -1,0 +1,30 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "carrier": {
+    "item": "minecraft:bowl"
+  },
+  "ingredients": [
+    {
+      "item": "kaleidoscope_fishfeast:fish_meat"
+    },
+    {
+      "item": "kaleidoscope_fishfeast:fish_meat"
+    },
+    {
+      "item": "kaleidoscope_fishfeast:fish_skin"
+    },
+    {
+      "item": "kaleidoscope_cookery:cooked_rice"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:dried_kelp"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fishfeast:kabayaki_eel_rice"
+  }
+}

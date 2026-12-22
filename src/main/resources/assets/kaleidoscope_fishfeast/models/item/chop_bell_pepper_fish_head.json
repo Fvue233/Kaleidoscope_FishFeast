@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kaleidoscope_fishfeast:item/chop_bell_pepper_fish_head"
+  }
+}

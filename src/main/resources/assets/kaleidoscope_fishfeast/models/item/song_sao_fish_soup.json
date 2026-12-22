@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kaleidoscope_fishfeast:item/song_sao_fish_soup"
+  }
+}

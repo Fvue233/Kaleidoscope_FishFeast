@@ -1,0 +1,10 @@
+{
+  "type": "kaleidoscope_cookery:steamer",
+  "ingredient": {
+    "item": "kaleidoscope_fishfeast:raw_chop_bell_pepper_fish_head"
+  },
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fishfeast:chop_bell_pepper_fish_head"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kaleidoscope_tide:item/fillets_boiled_in_hot_chili_oil"
+  }
+}

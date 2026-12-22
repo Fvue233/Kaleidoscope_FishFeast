@@ -1,0 +1,30 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "carrier": {
+    "item": "minecraft:flower_pot"
+  },
+  "ingredients": [
+    {
+      "item": "kaleidoscope_fishfeast:fish_head"
+    },
+    {
+      "item": "kaleidoscope_fishfeast:fish_head"
+    },
+    {
+      "item": "kaleidoscope_cookery:red_chili"
+    },
+    {
+      "item": "kaleidoscope_cookery:tomato"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "kaleidoscope_cookery:green_chili"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fishfeast:spicy_sour_fish_head_pot_soup"
+  }
+}

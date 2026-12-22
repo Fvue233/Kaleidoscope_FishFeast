@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kaleidoscope_tide:item/fuzhou_fish_ball_soup"
+  }
+}

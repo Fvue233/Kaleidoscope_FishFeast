@@ -1,0 +1,27 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "carrier": {
+    "item": "minecraft:bowl"
+  },
+  "ingredients": [
+    {
+      "item": "kaleidoscope_fishfeast:fish_bone"
+    },
+    {
+      "item": "kaleidoscope_fishfeast:fish_bone"
+    },
+    {
+      "item": "kaleidoscope_cookery:flour"
+    },
+    {
+      "item": "kaleidoscope_cookery:red_chili"
+    },
+    {
+      "item": "kaleidoscope_cookery:green_chili"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fishfeast:salt_pepper_fish_bones"
+  }
+}

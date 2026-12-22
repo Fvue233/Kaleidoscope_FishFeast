@@ -1,0 +1,27 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "ingredients": [
+    {
+      "item": "kaleidoscope_fishfeast:fish_bone"
+    },
+    {
+      "item": "kaleidoscope_fishfeast:fish_bone"
+    },
+    {
+      "item": "kaleidoscope_cookery:rice"
+    },
+    {
+      "item": "kaleidoscope_cookery:rice"
+    },
+    {
+      "item": "minecraft:pumpkin_seeds"
+    },
+    {
+      "item": "kaleidoscope_cookery:lettuce"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fishfeast:fish_bone_congee"
+  }
+}

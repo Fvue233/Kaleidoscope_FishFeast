@@ -1,0 +1,26 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 4,
+  "ingredient": {
+    "item": "tide:amber_rockfish"
+  },
+  "model_id": "kaleidoscope_fishfeast:amber_rockfish",
+  "result": [
+    {
+      "count": 4,
+      "id": "kaleidoscope_fishfeast:fish_meat"
+    },
+    {
+      "count": 1,
+      "id": "kaleidoscope_fishfeast:fish_skin"
+    },
+    {
+      "count": 1,
+      "id": "kaleidoscope_fishfeast:fish_roe"
+    },
+    {
+      "count": 1,
+      "id": "kaleidoscope_fishfeast:fish_offal"
+    }
+  ]
+}

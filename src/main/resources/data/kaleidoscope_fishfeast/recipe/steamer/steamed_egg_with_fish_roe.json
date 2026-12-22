@@ -1,0 +1,10 @@
+{
+  "type": "kaleidoscope_cookery:steamer",
+  "ingredient": {
+    "item": "kaleidoscope_fishfeast:raw_steamed_egg_with_fish_roe"
+  },
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fishfeast:steamed_egg_with_fish_roe"
+  }
+}
