@@ -1,0 +1,30 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 4,
+  "ingredient": {
+    "item": "tide:white_crappie"
+  },
+  "model_id": "kaleidoscope_fish_feast:white_crappie",
+  "result": [
+    {
+      "count": 4,
+      "id": "kaleidoscope_fish_feast:fish_meat"
+    },
+    {
+      "count": 2,
+      "id": "kaleidoscope_fish_feast:fish_head"
+    },
+    {
+      "count": 1,
+      "id": "kaleidoscope_fish_feast:fish_bone"
+    },
+    {
+      "count": 1,
+      "id": "kaleidoscope_fish_feast:fish_skin"
+    },
+    {
+      "count": 1,
+      "id": "kaleidoscope_fish_feast:fish_roe"
+    }
+  ]
+}

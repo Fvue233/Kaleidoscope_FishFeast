@@ -1,0 +1,30 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 4,
+  "ingredient": {
+    "item": "tide:largemouth_bass"
+  },
+  "model_id": "kaleidoscope_fish_feast:largemouth_bass",
+  "result": [
+    {
+      "count": 3,
+      "id": "kaleidoscope_fish_feast:fish_meat"
+    },
+    {
+      "count": 2,
+      "id": "kaleidoscope_fish_feast:fish_skin"
+    },
+    {
+      "count": 2,
+      "id": "kaleidoscope_fish_feast:fish_roe"
+    },
+    {
+      "count": 2,
+      "id": "kaleidoscope_fish_feast:fish_offal"
+    },
+    {
+      "count": 1,
+      "id": "kaleidoscope_fish_feast:fish_head"
+    }
+  ]
+}

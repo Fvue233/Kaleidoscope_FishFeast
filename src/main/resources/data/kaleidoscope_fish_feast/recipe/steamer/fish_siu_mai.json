@@ -1,0 +1,10 @@
+{
+  "type": "kaleidoscope_cookery:steamer",
+  "ingredient": {
+    "item": "kaleidoscope_fish_feast:raw_fish_siu_mai"
+  },
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fish_feast:fish_siu_mai"
+  }
+}

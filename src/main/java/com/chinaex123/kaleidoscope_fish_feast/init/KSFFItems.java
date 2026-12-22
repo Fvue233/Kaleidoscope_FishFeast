@@ -1,0 +1,174 @@
+package com.chinaex123.kaleidoscope_fish_feast.init;
+
+import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
+import com.github.ysbbbbbb.kaleidoscopecookery.item.BowlFoodBlockItem;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public interface KSFFItems {
+    DeferredRegister.Items ITEMS = DeferredRegister.createItems(KaleidoscopeFishFeast.MODID);
+
+    // ==================== 食材 ====================
+    /** 鱼头 */
+    DeferredItem<Item> FISH_HEAD = ITEMS.register("fish_head", () -> new Item(new Item.Properties().food(KSFFFoods.FISH_PART)));
+    /** 鱼肉 */
+    DeferredItem<Item> FISH_MEAT = ITEMS.register("fish_meat", () -> new Item(new Item.Properties().food(KSFFFoods.FISH_MEAT_ITEM)));
+    /** 鱼骨 */
+    DeferredItem<Item> FISH_BONE = ITEMS.register("fish_bone", () -> new Item(new Item.Properties()));
+    /** 鱼籽 */
+    DeferredItem<Item> FISH_ROE = ITEMS.register("fish_roe", () -> new Item(new Item.Properties().food(KSFFFoods.FISH_ROE_ITEM)));
+    /** 鱼皮 */
+    DeferredItem<Item> FISH_SKIN = ITEMS.register("fish_skin", () -> new Item(new Item.Properties().food(KSFFFoods.FISH_PART)));
+    /** 鱼杂 */
+    DeferredItem<Item> FISH_OFFAL = ITEMS.register("fish_offal", () -> new Item(new Item.Properties().food(KSFFFoods.FISH_PART)));
+    /** 生鱼丸 */
+    DeferredItem<Item> FISH_BALL = ITEMS.register("fish_ball", () -> new Item(new Item.Properties().food(KSFFFoods.RAW_FISH_BALL)));
+
+    // ==================== 待加工原料 ====================
+    /** 待蒸豉汁鱼头 */
+    DeferredItem<Item> RAW_BLACK_BEAN_FISH_HEAD = ITEMS.register("raw_black_bean_fish_head",
+            () -> new Item(new Item.Properties()));
+    /** 待蒸剁椒鱼头 */
+    DeferredItem<Item> RAW_CHOP_BELL_PEPPER_FISH_HEAD = ITEMS.register("raw_chop_bell_pepper_fish_head",
+            () -> new Item(new Item.Properties()));
+    /** 生鲜鱼烧麦 */
+    DeferredItem<Item> RAW_FISH_SIU_MAI = ITEMS.register("raw_fish_siu_mai",
+            () -> new Item(new Item.Properties()));
+    /** 待蒸葱油鱼 */
+    DeferredItem<Item> RAW_SCALLION_STEAMED_FISH = ITEMS.register("raw_scallion_steamed_fish",
+            () -> new Item(new Item.Properties()));
+    /** 鱼籽蛋液 */
+    DeferredItem<Item> RAW_STEAMED_EGG_WITH_FISH_ROE = ITEMS.register("raw_steamed_egg_with_fish_roe",
+            () -> new Item(new Item.Properties()));
+
+    // ==================== 小食与工具 ====================
+    /** 鲜鱼烧麦 */
+    DeferredItem<Item> FISH_SIU_MAI = ITEMS.register("fish_siu_mai",
+            () -> new Item(new Item.Properties().food(KSFFFoods.SIU_MAI)));
+    /** 油炸漏网 */
+    DeferredItem<Item> FRYING_SKIMMER = ITEMS.register("frying_skimmer",
+            () -> new Item(new Item.Properties()));
+
+    // ==================== 食物 ====================
+    /** 糖醋鱼 */
+    DeferredItem<BowlFoodBlockItem> SWEET_SOUR_FISH =
+            registerBowlFood("sweet_sour_fish", KSFFBlocks.SWEET_SOUR_FISH, KSFFFoods.SWEET_SOUR_FISH);
+    /** 剁椒鱼头 */
+    DeferredItem<BowlFoodBlockItem> CHOP_BELL_PEPPER_FISH_HEAD =
+            registerBowlFood("chop_bell_pepper_fish_head", KSFFBlocks.CHOP_BELL_PEPPER_FISH_HEAD, KSFFFoods.CHOP_BELL_PEPPER_FISH_HEAD);
+    /** 水煮鱼片 */
+    DeferredItem<BowlFoodBlockItem> FILLETS_BOILED_IN_HOT_CHILI_OIL =
+            registerBowlFood("fillets_boiled_in_hot_chili_oil", KSFFBlocks.FILLETS_BOILED_IN_HOT_CHILI_OIL, KSFFFoods.FILLETS_BOILED_IN_HOT_CHILI_OIL);
+    /** 酸辣鱼头煲 */
+    DeferredItem<BowlFoodBlockItem> SPICY_SOUR_FISH_HEAD_POT_SOUP =
+            registerBowlFood("spicy_sour_fish_head_pot_soup", KSFFBlocks.SPICY_SOUR_FISH_HEAD_POT_SOUP, KSFFFoods.SPICY_SOUR_FISH_HEAD_POT_SOUP);
+    /** 豉汁蒸鱼头 */
+    DeferredItem<BowlFoodBlockItem> BLACK_BEAN_FISH_HEAD =
+            registerBowlFood("black_bean_fish_head", KSFFBlocks.BLACK_BEAN_FISH_HEAD, KSFFFoods.BLACK_BEAN_FISH_HEAD);
+    /** 葱油清蒸鱼 */
+    DeferredItem<BowlFoodBlockItem> SCALLION_STEAMED_FISH =
+            registerBowlFood("scallion_steamed_fish", KSFFBlocks.SCALLION_STEAMED_FISH, KSFFFoods.SCALLION_STEAMED_FISH);
+    /** 糟溜鱼片 */
+    DeferredItem<BowlFoodBlockItem> WINE_SAUCE_FILLET =
+            registerBowlFood("wine_sauce_fillet", KSFFBlocks.WINE_SAUCE_FILLET, KSFFFoods.WINE_SAUCE_FILLET);
+    /** 宋嫂鱼羹 */
+    DeferredItem<BowlFoodBlockItem> SONG_SAO_FISH_SOUP =
+            registerBowlFood("song_sao_fish_soup", KSFFBlocks.SONG_SAO_FISH_SOUP, KSFFFoods.SONG_SAO_FISH_SOUP);
+    /** 福州鱼丸汤 */
+    DeferredItem<BowlFoodBlockItem> FUZHOU_FISH_BALL_SOUP =
+            registerBowlFood("fuzhou_fish_ball_soup", KSFFBlocks.FUZHOU_FISH_BALL_SOUP, KSFFFoods.FUZHOU_FISH_BALL_SOUP);
+    /** 花生鱼骨粥 */
+    DeferredItem<BowlFoodBlockItem> FISH_BONE_CONGEE =
+            registerBowlFood("fish_bone_congee", KSFFBlocks.FISH_BONE_CONGEE, KSFFFoods.FISH_BONE_CONGEE);
+    /** 顺德凉拌鱼皮 */
+    DeferredItem<BowlFoodBlockItem> SHUNDE_FISH_SKIN =
+            registerBowlFood("shunde_fish_skin", KSFFBlocks.SHUNDE_FISH_SKIN, KSFFFoods.SHUNDE_FISH_SKIN);
+    /** 香酥炸鱼皮 */
+    DeferredItem<BowlFoodBlockItem> CRISPY_FISH_SKIN =
+            registerBowlFood("crispy_fish_skin", KSFFBlocks.CRISPY_FISH_SKIN, KSFFFoods.CRISPY_FISH_SKIN);
+    /** 鱼肉天妇罗 */
+    DeferredItem<BowlFoodBlockItem> FISH_TEMPURA =
+            registerBowlFood("fish_tempura", KSFFBlocks.FISH_TEMPURA, KSFFFoods.FISH_TEMPURA);
+    /** 椒盐鱼骨 */
+    DeferredItem<BowlFoodBlockItem> SALT_PEPPER_FISH_BONES =
+            registerBowlFood("salt_pepper_fish_bones", KSFFBlocks.SALT_PEPPER_FISH_BONES, KSFFFoods.SALT_PEPPER_FISH_BONES);
+    /** 黄金炸鱼丸 */
+    DeferredItem<BowlFoodBlockItem> GOLDEN_FISH_BALLS =
+            registerBowlFood("golden_fish_balls", KSFFBlocks.GOLDEN_FISH_BALLS, KSFFFoods.GOLDEN_FISH_BALLS);
+    /** 泡椒鱼杂 */
+    DeferredItem<BowlFoodBlockItem> PICKLED_PEPPER_FISH_OFFAL =
+            registerBowlFood("pickled_pepper_fish_offal", KSFFBlocks.PICKLED_PEPPER_FISH_OFFAL, KSFFFoods.PICKLED_PEPPER_FISH_OFFAL);
+    /** 松鼠鳜鱼 */
+    DeferredItem<BowlFoodBlockItem> SQUIRREL_MANDARIN_FISH =
+            registerBowlFood("squirrel_mandarin_fish", KSFFBlocks.SQUIRREL_MANDARIN_FISH, KSFFFoods.SQUIRREL_MANDARIN_FISH);
+    /** 青柠煎三文鱼 */
+    DeferredItem<BowlFoodBlockItem> LIME_SEARED_SALMON =
+            registerBowlFood("lime_seared_salmon", KSFFBlocks.LIME_SEARED_SALMON, KSFFFoods.LIME_SEARED_SALMON);
+    /** 海苔鳕鱼卷 */
+    DeferredItem<BowlFoodBlockItem> NORI_COD_ROLLS =
+            registerBowlFood("nori_cod_rolls", KSFFBlocks.NORI_COD_ROLLS, KSFFFoods.NORI_COD_ROLLS);
+    /** 蒲烧鳗鱼饭 */
+    DeferredItem<BowlFoodBlockItem> KABAYAKI_EEL_RICE =
+            registerBowlFood("kabayaki_eel_rice", KSFFBlocks.KABAYAKI_EEL_RICE, KSFFFoods.KABAYAKI_EEL_RICE);
+    /** 番茄龙利鱼 */
+    DeferredItem<BowlFoodBlockItem> TOMATO_SOLE_FILLET =
+            registerBowlFood("tomato_sole_fillet", KSFFBlocks.TOMATO_SOLE_FILLET, KSFFFoods.TOMATO_SOLE_FILLET);
+    /** 鱼籽蒸水蛋 */
+    DeferredItem<BowlFoodBlockItem> STEAMED_EGG_WITH_FISH_ROE =
+            registerBowlFood("steamed_egg_with_fish_roe", KSFFBlocks.STEAMED_EGG_WITH_FISH_ROE, KSFFFoods.STEAMED_EGG_WITH_FISH_ROE);
+    /** 砂锅鲫鱼豆腐汤 */
+    DeferredItem<BowlFoodBlockItem> CRUCIAN_CARP_TOFU_SOUP =
+            registerBowlFood("crucian_carp_tofu_soup", KSFFBlocks.CRUCIAN_CARP_TOFU_SOUP, KSFFFoods.CRUCIAN_CARP_TOFU_SOUP);
+    /** 蜜汁煎鳕鱼 */
+    DeferredItem<BowlFoodBlockItem> HONEY_GLAZED_COD =
+            registerBowlFood("honey_glazed_cod", KSFFBlocks.HONEY_GLAZED_COD, KSFFFoods.HONEY_GLAZED_COD);
+    /** 双椒炒鱼丁 */
+    DeferredItem<BowlFoodBlockItem> TWIN_PEPPER_FISH =
+            registerBowlFood("twin_pepper_fish", KSFFBlocks.TWIN_PEPPER_FISH, KSFFFoods.TWIN_PEPPER_FISH);
+    /** 海苔鱼籽饭团 */
+    DeferredItem<BowlFoodBlockItem> ROE_RICE_BALLS =
+            registerBowlFood("roe_rice_balls", KSFFBlocks.ROE_RICE_BALLS, KSFFFoods.ROE_RICE_BALLS);
+    /** 三文鱼握寿司 */
+    DeferredItem<BowlFoodBlockItem> SALMON_NIGIRI =
+            registerBowlFood("salmon_nigiri", KSFFBlocks.SALMON_NIGIRI, KSFFFoods.SALMON_NIGIRI);
+    /** 紫菜鱼丸面 */
+    DeferredItem<BowlFoodBlockItem> FISH_BALL_NOODLES =
+            registerBowlFood("fish_ball_noodles", KSFFBlocks.FISH_BALL_NOODLES, KSFFFoods.FISH_BALL_NOODLES);
+    /** 金黄薯鱼饼 */
+    DeferredItem<BowlFoodBlockItem> POTATO_FISH_CAKES =
+            registerBowlFood("potato_fish_cakes", KSFFBlocks.POTATO_FISH_CAKES, KSFFFoods.POTATO_FISH_CAKES);
+    /** 菌菇鱼片煲 */
+    DeferredItem<BowlFoodBlockItem> MUSHROOM_FISH_POT =
+            registerBowlFood("mushroom_fish_pot", KSFFBlocks.MUSHROOM_FISH_POT, KSFFFoods.MUSHROOM_FISH_POT);
+    /** 香辣烤鱼串 */
+    DeferredItem<BowlFoodBlockItem> GRILLED_FISH_SKEWERS =
+            registerBowlFood("grilled_fish_skewers", KSFFBlocks.GRILLED_FISH_SKEWERS, KSFFFoods.GRILLED_FISH_SKEWERS);
+    /** 鱼籽蛋炒饭 */
+    DeferredItem<BowlFoodBlockItem> ROE_FRIED_RICE =
+            registerBowlFood("roe_fried_rice", KSFFBlocks.ROE_FRIED_RICE, KSFFFoods.ROE_FRIED_RICE);
+    /** 生菜鱼松卷 */
+    DeferredItem<BowlFoodBlockItem> LETTUCE_FISH_WRAPS =
+            registerBowlFood("lettuce_fish_wraps", KSFFBlocks.LETTUCE_FISH_WRAPS, KSFFFoods.LETTUCE_FISH_WRAPS);
+    /** 一盘鲜鱼烧麦 */
+    DeferredItem<BowlFoodBlockItem> FISH_SIU_MAI_PLATE =
+            registerBowlFood("fish_siu_mai_plate", KSFFBlocks.FISH_SIU_MAI_PLATE, KSFFFoods.FISH_SIU_MAI_PLATE);
+
+    // ==================== 联动 ====================
+    /** 酸菜魚 */
+    DeferredItem<BowlFoodBlockItem> SAUERKRAUT_FISH =
+            registerBowlFood("sauerkraut_fish", KSFFBlocks.SAUERKRAUT_FISH, KSFFFoods.SAUERKRAUT_FISH);
+
+    private static DeferredItem<BowlFoodBlockItem> registerBowlFood(String name, DeferredBlock<? extends Block> block, FoodProperties food) {
+        return ITEMS.register(name, () -> new BowlFoodBlockItem(block.get(), food, Items.BOWL));
+    }
+
+    static void register(IEventBus bus) {
+        ITEMS.register(bus);
+    }
+}

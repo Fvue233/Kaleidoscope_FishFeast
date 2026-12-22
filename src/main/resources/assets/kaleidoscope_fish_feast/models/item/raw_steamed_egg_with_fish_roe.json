@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kaleidoscope_fish_feast:item/raw_steamed_egg_with_fish_roe"
+  }
+}

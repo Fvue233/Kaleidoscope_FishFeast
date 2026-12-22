@@ -1,0 +1,22 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 4,
+  "ingredient": {
+    "item": "tide:incandescent_larva"
+  },
+  "model_id": "kaleidoscope_fish_feast:incandescent_larva",
+  "result": [
+    {
+      "count": 3,
+      "id": "kaleidoscope_fish_feast:fish_meat"
+    },
+    {
+      "count": 1,
+      "id": "kaleidoscope_fish_feast:fish_offal"
+    },
+    {
+      "count": 2,
+      "id": "kaleidoscope_fish_feast:fish_head"
+    }
+  ]
+}

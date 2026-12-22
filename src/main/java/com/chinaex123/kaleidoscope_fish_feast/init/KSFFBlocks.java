@@ -1,0 +1,110 @@
+package com.chinaex123.kaleidoscope_fish_feast.init;
+
+import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
+import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBiteBlock;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public interface KSFFBlocks {
+    DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(KaleidoscopeFishFeast.MODID);
+
+    // ==================== 传统鱼宴 ====================
+    /** 糖醋鱼 */
+    DeferredBlock<FoodBiteBlock> SWEET_SOUR_FISH = dish("sweet_sour_fish", KSFFFoods.SWEET_SOUR_FISH);
+    /** 剁椒鱼头 */
+    DeferredBlock<FoodBiteBlock> CHOP_BELL_PEPPER_FISH_HEAD = dish("chop_bell_pepper_fish_head", KSFFFoods.CHOP_BELL_PEPPER_FISH_HEAD);
+    /** 水煮鱼片 */
+    DeferredBlock<FoodBiteBlock> FILLETS_BOILED_IN_HOT_CHILI_OIL = dish("fillets_boiled_in_hot_chili_oil", KSFFFoods.FILLETS_BOILED_IN_HOT_CHILI_OIL);
+    /** 酸辣鱼头煲 */
+    DeferredBlock<FoodBiteBlock> SPICY_SOUR_FISH_HEAD_POT_SOUP = bowl("spicy_sour_fish_head_pot_soup", KSFFFoods.SPICY_SOUR_FISH_HEAD_POT_SOUP);
+    /** 豉汁蒸鱼头 */
+    DeferredBlock<FoodBiteBlock> BLACK_BEAN_FISH_HEAD = dish("black_bean_fish_head", KSFFFoods.BLACK_BEAN_FISH_HEAD);
+    /** 葱油清蒸鱼 */
+    DeferredBlock<FoodBiteBlock> SCALLION_STEAMED_FISH = dish("scallion_steamed_fish", KSFFFoods.SCALLION_STEAMED_FISH);
+    /** 糟溜鱼片 */
+    DeferredBlock<FoodBiteBlock> WINE_SAUCE_FILLET = dish("wine_sauce_fillet", KSFFFoods.WINE_SAUCE_FILLET);
+    /** 宋嫂鱼羹 */
+    DeferredBlock<FoodBiteBlock> SONG_SAO_FISH_SOUP = bowl("song_sao_fish_soup", KSFFFoods.SONG_SAO_FISH_SOUP);
+    /** 福州鱼丸汤 */
+    DeferredBlock<FoodBiteBlock> FUZHOU_FISH_BALL_SOUP = bowl("fuzhou_fish_ball_soup", KSFFFoods.FUZHOU_FISH_BALL_SOUP);
+    /** 花生鱼骨粥 */
+    DeferredBlock<FoodBiteBlock> FISH_BONE_CONGEE = bowl("fish_bone_congee", KSFFFoods.FISH_BONE_CONGEE);
+    /** 顺德凉拌鱼皮 */
+    DeferredBlock<FoodBiteBlock> SHUNDE_FISH_SKIN = dish("shunde_fish_skin", KSFFFoods.SHUNDE_FISH_SKIN);
+    /** 香酥炸鱼皮 */
+    DeferredBlock<FoodBiteBlock> CRISPY_FISH_SKIN = dish("crispy_fish_skin", KSFFFoods.CRISPY_FISH_SKIN);
+    /** 鱼肉天妇罗 */
+    DeferredBlock<FoodBiteBlock> FISH_TEMPURA = dish("fish_tempura", KSFFFoods.FISH_TEMPURA);
+    /** 椒盐鱼骨 */
+    DeferredBlock<FoodBiteBlock> SALT_PEPPER_FISH_BONES = dish("salt_pepper_fish_bones", KSFFFoods.SALT_PEPPER_FISH_BONES);
+    /** 黄金炸鱼丸 */
+    DeferredBlock<FoodBiteBlock> GOLDEN_FISH_BALLS = dish("golden_fish_balls", KSFFFoods.GOLDEN_FISH_BALLS);
+    /** 泡椒鱼杂 */
+    DeferredBlock<FoodBiteBlock> PICKLED_PEPPER_FISH_OFFAL = dish("pickled_pepper_fish_offal", KSFFFoods.PICKLED_PEPPER_FISH_OFFAL);
+    /** 松鼠鳜鱼 */
+    DeferredBlock<FoodBiteBlock> SQUIRREL_MANDARIN_FISH = dish("squirrel_mandarin_fish", KSFFFoods.SQUIRREL_MANDARIN_FISH);
+    /** 青柠煎三文鱼 */
+    DeferredBlock<FoodBiteBlock> LIME_SEARED_SALMON = dish("lime_seared_salmon", KSFFFoods.LIME_SEARED_SALMON);
+    /** 海苔鳕鱼卷 */
+    DeferredBlock<FoodBiteBlock> NORI_COD_ROLLS = dish("nori_cod_rolls", KSFFFoods.NORI_COD_ROLLS);
+    /** 蒲烧鳗鱼饭 */
+    DeferredBlock<FoodBiteBlock> KABAYAKI_EEL_RICE = dish("kabayaki_eel_rice", KSFFFoods.KABAYAKI_EEL_RICE);
+    /** 番茄龙利鱼 */
+    DeferredBlock<FoodBiteBlock> TOMATO_SOLE_FILLET = dish("tomato_sole_fillet", KSFFFoods.TOMATO_SOLE_FILLET);
+    /** 鱼籽蒸水蛋 */
+    DeferredBlock<FoodBiteBlock> STEAMED_EGG_WITH_FISH_ROE = dish("steamed_egg_with_fish_roe", KSFFFoods.STEAMED_EGG_WITH_FISH_ROE);
+    /** 砂锅鲫鱼豆腐汤 */
+    DeferredBlock<FoodBiteBlock> CRUCIAN_CARP_TOFU_SOUP = bowl("crucian_carp_tofu_soup", KSFFFoods.CRUCIAN_CARP_TOFU_SOUP);
+    /** 蜜汁煎鳕鱼 */
+    DeferredBlock<FoodBiteBlock> HONEY_GLAZED_COD = dish("honey_glazed_cod", KSFFFoods.HONEY_GLAZED_COD);
+    /** 双椒炒鱼丁 */
+    DeferredBlock<FoodBiteBlock> TWIN_PEPPER_FISH = dish("twin_pepper_fish", KSFFFoods.TWIN_PEPPER_FISH);
+    /** 海苔鱼籽饭团 */
+    DeferredBlock<FoodBiteBlock> ROE_RICE_BALLS = dish("roe_rice_balls", KSFFFoods.ROE_RICE_BALLS);
+    /** 三文鱼握寿司 */
+    DeferredBlock<FoodBiteBlock> SALMON_NIGIRI = dish("salmon_nigiri", KSFFFoods.SALMON_NIGIRI);
+    /** 紫菜鱼丸面 */
+    DeferredBlock<FoodBiteBlock> FISH_BALL_NOODLES = bowl("fish_ball_noodles", KSFFFoods.FISH_BALL_NOODLES);
+    /** 金黄薯鱼饼 */
+    DeferredBlock<FoodBiteBlock> POTATO_FISH_CAKES = dish("potato_fish_cakes", KSFFFoods.POTATO_FISH_CAKES);
+    /** 菌菇鱼片煲 */
+    DeferredBlock<FoodBiteBlock> MUSHROOM_FISH_POT = bowl("mushroom_fish_pot", KSFFFoods.MUSHROOM_FISH_POT);
+    /** 香辣烤鱼串 */
+    DeferredBlock<FoodBiteBlock> GRILLED_FISH_SKEWERS = dish("grilled_fish_skewers", KSFFFoods.GRILLED_FISH_SKEWERS);
+    /** 鱼籽蛋炒饭 */
+    DeferredBlock<FoodBiteBlock> ROE_FRIED_RICE = dish("roe_fried_rice", KSFFFoods.ROE_FRIED_RICE);
+    /** 生菜鱼松卷 */
+    DeferredBlock<FoodBiteBlock> LETTUCE_FISH_WRAPS = dish("lettuce_fish_wraps", KSFFFoods.LETTUCE_FISH_WRAPS);
+    /** 一盘鲜鱼烧麦 */
+    DeferredBlock<FoodBiteBlock> FISH_SIU_MAI_PLATE = plate("fish_siu_mai_plate", KSFFFoods.FISH_SIU_MAI_PLATE);
+
+    // ==================== 联动 ====================
+    /** 酸菜魚 */
+    DeferredBlock<FoodBiteBlock> SAUERKRAUT_FISH = dish("sauerkraut_fish", KSFFFoods.SAUERKRAUT_FISH);
+
+    private static DeferredBlock<FoodBiteBlock> dish(String name, FoodProperties food) {
+        return registerFood(name, food, 4, false);
+    }
+
+    private static DeferredBlock<FoodBiteBlock> bowl(String name, FoodProperties food) {
+        return registerFood(name, food, 4, true);
+    }
+
+    private static DeferredBlock<FoodBiteBlock> plate(String name, FoodProperties food) {
+        return registerFood(name, food, 5, true);
+    }
+
+    private static DeferredBlock<FoodBiteBlock> registerFood(String name, FoodProperties food, int maxBites, boolean bowlShape) {
+        return BLOCKS.register(name, () -> {
+            FoodBiteBlock block = new FoodBiteBlock(food, maxBites, null);
+            return bowlShape ? block.setAABB(Block.box(2, 0, 2, 14, 6, 14)) : block;
+        });
+    }
+
+    static void register(IEventBus bus) {
+        BLOCKS.register(bus);
+    }
+}

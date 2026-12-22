@@ -8,15 +8,15 @@
   "result": [
     {
       "count": 2,
-      "id": "kaleidoscope_fishfeast:fish_meat"
+      "id": "kaleidoscope_fish_feast:fish_meat"
     },
     {
       "count": 2,
-      "id": "kaleidoscope_fishfeast:fish_bone"
+      "id": "kaleidoscope_fish_feast:fish_bone"
     },
     {
       "count": 1,
-      "id": "kaleidoscope_fishfeast:fish_head"
+      "id": "kaleidoscope_fish_feast:fish_head"
     }
   ]
 }

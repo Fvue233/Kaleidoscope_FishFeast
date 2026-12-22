@@ -1,0 +1,27 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "carrier": {
+    "item": "minecraft:bowl"
+  },
+  "ingredients": [
+    {
+      "item": "kaleidoscope_fish_feast:fish_ball"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:fish_ball"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:fish_ball"
+    },
+    {
+      "item": "kaleidoscope_cookery:flour"
+    },
+    {
+      "item": "kaleidoscope_cookery:lettuce"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fish_feast:golden_fish_balls"
+  }
+}

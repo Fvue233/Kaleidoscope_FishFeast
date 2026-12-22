@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "com.chinaex123.kaleidoscope_fish_feast.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "client.CreativeModeInventoryScreenInvoker",
+    "client.CreativeSectionButtonsMixin"
+  ],
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

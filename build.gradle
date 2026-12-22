@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.151'
+    id 'net.neoforged.moddev' version '2.0.149'
     id 'idea'
 }
 
@@ -19,7 +19,7 @@ sourceSets.main.resources {
 }
 
 repositories {
-     clear()
+    clear()
     maven { name = 'ForgeCDN'; url = 'https://neoforged.forgecdn.net/releases'}
     maven { name = 'ForgeCDNMojang'; url = 'https://neoforged.forgecdn.net/mojang-meta'}
     maven { name = 'Mojang'; url = 'https://libraries.minecraft.net/'}
@@ -95,11 +95,15 @@ configurations {
 }
 
 dependencies {
-    //Cookery
     implementation "curse.maven:kaleidoscope-cookery-1309203:9788736"
-    //Tide
-    implementation "curse.maven:cloth-config-348521:10271212"
     implementation "curse.maven:tide-884685:8570111"
+    implementation "curse.maven:cloth-config-348521:5729127"
+
+    implementation "curse.maven:jei-238222:7420587"
+    localRuntime "curse.maven:advanced-loot-info-1205426:7767452"
+    localRuntime "curse.maven:jade-324717:7545219"
+    localRuntime "curse.maven:kubejs-238086:7278501"
+    localRuntime "curse.maven:rhino-416294:7104526"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
