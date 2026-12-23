@@ -140,5 +140,11 @@
   "tooltip.kaleidoscope_fish_feast.lettuce_fish_wraps.maxim": "",
   "tooltip.kaleidoscope_fish_feast.fish_siu_mai_plate.maxim": "Five freshly steamed siu mai to share.",
   "tooltip.kaleidoscope_fish_feast.fish_siu_mai_plate": "Five freshly steamed siu mai to share.",
-  "tooltip.kaleidoscope_fish_feast.sauerkraut_fish.maxim": ""
+  "tooltip.kaleidoscope_fish_feast.sauerkraut_fish.maxim": "",
+  "_comment.gui": "Angling Table GUI",
+  "gui.kaleidoscope_fish_feast.slot.rod": "Fishing Rod",
+  "gui.kaleidoscope_fish_feast.slot.bait": "Bait",
+  "gui.kaleidoscope_fish_feast.slot.line": "Fishing Line",
+  "gui.kaleidoscope_fish_feast.slot.bobber": "Bobber",
+  "gui.kaleidoscope_fish_feast.slot.hook": "Hook"
 }

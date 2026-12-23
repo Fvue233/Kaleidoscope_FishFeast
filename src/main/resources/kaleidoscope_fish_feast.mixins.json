@@ -3,10 +3,14 @@
   "package": "com.chinaex123.kaleidoscope_fish_feast.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "AnglingTableScreenMixin",
     "client.CreativeModeInventoryScreenInvoker",
     "client.CreativeSectionButtonsMixin"
   ],
   "mixins": [
+    "AnglingTableBlockMixin",
+    "AnglingTableMenuMixin",
+    "TideFishingRodItemAccessor",
     "ChoppingBoardBlockMixin"
   ],
   "injectors": {
