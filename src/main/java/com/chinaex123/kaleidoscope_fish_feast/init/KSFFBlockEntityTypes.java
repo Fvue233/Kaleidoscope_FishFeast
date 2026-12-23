@@ -1,0 +1,22 @@
+package com.chinaex123.kaleidoscope_fish_feast.init;
+
+import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
+import com.chinaex123.kaleidoscope_fish_feast.blockentity.DeepFryerBlockEntity;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public interface KSFFBlockEntityTypes {
+    DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, KaleidoscopeFishFeast.MODID);
+
+    /** 油炸锅。 */
+    DeferredHolder<BlockEntityType<?>, BlockEntityType<DeepFryerBlockEntity>> DEEP_FRYER = BLOCK_ENTITY_TYPES.register("deep_fryer",
+            () -> BlockEntityType.Builder.of(DeepFryerBlockEntity::new, KSFFBlocks.DEEP_FRYER.get()).build(null));
+
+    static void register(IEventBus bus) {
+        BLOCK_ENTITY_TYPES.register(bus);
+    }
+}

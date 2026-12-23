@@ -6,7 +6,9 @@
     "client.CreativeModeInventoryScreenInvoker",
     "client.CreativeSectionButtonsMixin"
   ],
-  "mixins": [],
+  "mixins": [
+    "ChoppingBoardBlockMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },

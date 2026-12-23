@@ -27,11 +27,6 @@ public interface KSFFCreativeModeTabs {
                     .displayItems((parameters, output) -> KSFFCreativeSections.addItems(output))
                     .build());
 
-    /**
-     * 把鱼类食材与三十五道菜追加到 KaleidoscopeCookery 的食物创造物品栏。
-     * 前置模组只会自动收录 FOOD_DATA_MAP 中的菜品；本模组按自己的写法直接注册方块与物品，
-     * 因此需要在此逐条补入。
-     */
     private static void onBuildCreativeModeTabContents(BuildCreativeModeTabContentsEvent event) {
         if (COOKERY_FOOD.equals(event.getTabKey())) {
             // ==================== 食材与工具 ====================
@@ -49,6 +44,7 @@ public interface KSFFCreativeModeTabs {
             event.accept(KSFFItems.RAW_STEAMED_EGG_WITH_FISH_ROE.get());
             event.accept(KSFFItems.FISH_SIU_MAI.get());
             event.accept(KSFFItems.FRYING_SKIMMER.get());
+            event.accept(KSFFItems.DEEP_FRYER.get());
 
             // ==================== 传统鱼宴 ====================
             event.accept(KSFFItems.SWEET_SOUR_FISH.get());

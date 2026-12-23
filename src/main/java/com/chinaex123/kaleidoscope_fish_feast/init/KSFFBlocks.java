@@ -1,6 +1,7 @@
 package com.chinaex123.kaleidoscope_fish_feast.init;
 
 import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
+import com.chinaex123.kaleidoscope_fish_feast.block.DeepFryerBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBiteBlock;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.level.block.Block;
@@ -85,6 +86,10 @@ public interface KSFFBlocks {
     /** 酸菜魚 */
     DeferredBlock<FoodBiteBlock> SAUERKRAUT_FISH = dish("sauerkraut_fish", KSFFFoods.SAUERKRAUT_FISH);
 
+    // ==================== 厨具 ====================
+    /** 油炸锅 */
+    DeferredBlock<DeepFryerBlock> DEEP_FRYER = BLOCKS.register("deep_fryer", DeepFryerBlock::new);
+
     private static DeferredBlock<FoodBiteBlock> dish(String name, FoodProperties food) {
         return registerFood(name, food, 4, false);
     }
@@ -106,5 +111,6 @@ public interface KSFFBlocks {
 
     static void register(IEventBus bus) {
         BLOCKS.register(bus);
+        KSFFBlockEntityTypes.register(bus);
     }
 }

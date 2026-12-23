@@ -59,6 +59,7 @@ public final class KSFFCreativeSections {
                 output.accept(KSFFItems.RAW_STEAMED_EGG_WITH_FISH_ROE.get());
                 output.accept(KSFFItems.FISH_SIU_MAI.get());
                 output.accept(KSFFItems.FRYING_SKIMMER.get());
+                output.accept(KSFFItems.DEEP_FRYER.get());
             }),
             /* 食物分区 */
             new Section("foods", () -> new ItemStack(KSFFItems.SWEET_SOUR_FISH.get()), output -> {
@@ -79,8 +80,6 @@ public final class KSFFCreativeSections {
                 output.accept(KSFFItems.SALT_PEPPER_FISH_BONES.get());
                 output.accept(KSFFItems.GOLDEN_FISH_BALLS.get());
                 output.accept(KSFFItems.PICKLED_PEPPER_FISH_OFFAL.get());
-
-                // ==================== 第二批 ====================
                 output.accept(KSFFItems.SQUIRREL_MANDARIN_FISH.get());
                 output.accept(KSFFItems.LIME_SEARED_SALMON.get());
                 output.accept(KSFFItems.NORI_COD_ROLLS.get());
@@ -88,8 +87,6 @@ public final class KSFFCreativeSections {
                 output.accept(KSFFItems.TOMATO_SOLE_FILLET.get());
                 output.accept(KSFFItems.STEAMED_EGG_WITH_FISH_ROE.get());
                 output.accept(KSFFItems.CRUCIAN_CARP_TOFU_SOUP.get());
-
-                // ==================== 第三批 ====================
                 output.accept(KSFFItems.HONEY_GLAZED_COD.get());
                 output.accept(KSFFItems.TWIN_PEPPER_FISH.get());
                 output.accept(KSFFItems.ROE_RICE_BALLS.get());
