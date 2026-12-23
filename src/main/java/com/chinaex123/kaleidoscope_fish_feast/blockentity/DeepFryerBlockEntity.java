@@ -50,12 +50,21 @@ public class DeepFryerBlockEntity extends BlockEntity implements Container {
         super((BlockEntityType<?>) KSFFBlockEntityTypes.DEEP_FRYER.get(), pos, state);
     }
 
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        if (this.level != null && !this.level.isClientSide) {
+            BlockState state = this.getBlockState();
+            this.level.sendBlockUpdated(this.worldPosition, state, state, net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+        }
+    }
+
     public int getOil() {
         return this.oil;
     }
 
     public void setOil(int amount) {
-        this.oil = Math.max(0, Math.min(MAX_OIL, amount));
+        this.oil = Math.clamp(amount, 0, MAX_OIL);
         this.setChanged();
     }
 
