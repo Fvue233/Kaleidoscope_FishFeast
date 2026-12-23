@@ -35,7 +35,7 @@ public class ModItemModelsProvider extends ItemModelProvider {
 
         // ==================== 小食与工具 ====================
         basicItem(KSFFItems.FISH_SIU_MAI.get());
-        basicItem(KSFFItems.FRYING_SKIMMER.get());
+        handheldItem(KSFFItems.FRYING_SKIMMER.get());
     }
 
     private void foodItem(Item item) {

@@ -1,0 +1,19 @@
+{
+  "type": "kaleidoscope_fish_feast:frying",
+  "extra_outputs": [
+    {
+      "chance": 0.25,
+      "item": {
+        "count": 1,
+        "id": "kaleidoscope_fish_feast:fish_bone"
+      }
+    }
+  ],
+  "ingredient": {
+    "tag": "c:fish_skin"
+  },
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fish_feast:crispy_fish_skin"
+  }
+}

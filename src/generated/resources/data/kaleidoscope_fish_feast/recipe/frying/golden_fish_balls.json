@@ -1,0 +1,11 @@
+{
+  "type": "kaleidoscope_fish_feast:frying",
+  "ingredient": {
+    "item": "kaleidoscope_fish_feast:fish_ball"
+  },
+  "requires_container": true,
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fish_feast:golden_fish_balls"
+  }
+}

@@ -18,8 +18,8 @@ public final class KSFFAnglingTableLayout {
     public static final int GRID_STEP = 18;
     public static final int ROD_X = 157;
     public static final int ROD_Y = 29;
-    public static final int BAIT_X = 158;
-    public static final int BAIT_Y = 51;
+    public static final int BAIT_X = 157;
+    public static final int BAIT_Y = 50;
     public static final int LINE_X = 180;
     public static final int LINE_Y = 14;
     public static final int BOBBER_X = 180;
