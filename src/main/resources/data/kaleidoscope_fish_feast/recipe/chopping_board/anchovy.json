@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:anchovy"
   },
-  "model_id": "kaleidoscope_fish_feast:anchovy",
+  "model_id": "kaleidoscope_fish_feast:tide/anchovy",
   "result": [
     {
       "count": 4,

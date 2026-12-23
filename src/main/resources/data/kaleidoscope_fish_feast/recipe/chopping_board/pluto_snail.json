@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:pluto_snail"
   },
-  "model_id": "kaleidoscope_fish_feast:pluto_snail",
+  "model_id": "kaleidoscope_fish_feast:tide/pluto_snail",
   "result": [
     {
       "count": 4,

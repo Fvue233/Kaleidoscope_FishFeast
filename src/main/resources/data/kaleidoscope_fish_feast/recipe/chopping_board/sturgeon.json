@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:sturgeon"
   },
-  "model_id": "kaleidoscope_fish_feast:sturgeon",
+  "model_id": "kaleidoscope_fish_feast:tide/sturgeon",
   "result": [
     {
       "count": 3,

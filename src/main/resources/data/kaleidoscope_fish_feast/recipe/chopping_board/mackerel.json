@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:mackerel"
   },
-  "model_id": "kaleidoscope_fish_feast:mackerel",
+  "model_id": "kaleidoscope_fish_feast:tide/mackerel",
   "result": [
     {
       "count": 3,

@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:crimson_fangjaw"
   },
-  "model_id": "kaleidoscope_fish_feast:crimson_fangjaw",
+  "model_id": "kaleidoscope_fish_feast:tide/crimson_fangjaw",
   "result": [
     {
       "count": 3,

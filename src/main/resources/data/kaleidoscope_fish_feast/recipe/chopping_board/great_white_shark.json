@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:great_white_shark"
   },
-  "model_id": "kaleidoscope_fish_feast:great_white_shark",
+  "model_id": "kaleidoscope_fish_feast:tide/great_white_shark",
   "result": [
     {
       "count": 3,

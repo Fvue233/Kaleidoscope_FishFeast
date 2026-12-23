@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:walleye"
   },
-  "model_id": "kaleidoscope_fish_feast:walleye",
+  "model_id": "kaleidoscope_fish_feast:tide/walleye",
   "result": [
     {
       "count": 3,

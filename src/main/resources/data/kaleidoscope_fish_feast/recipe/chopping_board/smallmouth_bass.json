@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:smallmouth_bass"
   },
-  "model_id": "kaleidoscope_fish_feast:smallmouth_bass",
+  "model_id": "kaleidoscope_fish_feast:tide/smallmouth_bass",
   "result": [
     {
       "count": 2,

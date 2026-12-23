@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:uranias_pisces"
   },
-  "model_id": "kaleidoscope_fish_feast:uranias_pisces",
+  "model_id": "kaleidoscope_fish_feast:tide/uranias_pisces",
   "result": [
     {
       "count": 4,

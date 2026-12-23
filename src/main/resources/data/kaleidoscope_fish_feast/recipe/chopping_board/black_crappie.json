@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:black_crappie"
   },
-  "model_id": "kaleidoscope_fish_feast:black_crappie",
+  "model_id": "kaleidoscope_fish_feast:tide/black_crappie",
   "result": [
     {
       "count": 2,

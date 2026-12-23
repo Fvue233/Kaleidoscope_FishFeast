@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:abyss_angler"
   },
-  "model_id": "kaleidoscope_fish_feast:abyss_angler",
+  "model_id": "kaleidoscope_fish_feast:tide/abyss_angler",
   "result": [
     {
       "count": 3,

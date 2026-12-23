@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:shooting_starfish"
   },
-  "model_id": "kaleidoscope_fish_feast:shooting_starfish",
+  "model_id": "kaleidoscope_fish_feast:tide/shooting_starfish",
   "result": [
     {
       "count": 2,

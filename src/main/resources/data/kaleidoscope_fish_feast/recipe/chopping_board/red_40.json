@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:red_40"
   },
-  "model_id": "kaleidoscope_fish_feast:red_40",
+  "model_id": "kaleidoscope_fish_feast:tide/red_40",
   "result": [
     {
       "count": 1,

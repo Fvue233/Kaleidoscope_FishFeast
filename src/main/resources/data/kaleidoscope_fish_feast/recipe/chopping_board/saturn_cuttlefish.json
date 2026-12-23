@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:saturn_cuttlefish"
   },
-  "model_id": "kaleidoscope_fish_feast:saturn_cuttlefish",
+  "model_id": "kaleidoscope_fish_feast:tide/saturn_cuttlefish",
   "result": [
     {
       "count": 1,

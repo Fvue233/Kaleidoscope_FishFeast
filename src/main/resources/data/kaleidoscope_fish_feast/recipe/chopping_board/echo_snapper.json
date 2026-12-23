@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:echo_snapper"
   },
-  "model_id": "kaleidoscope_fish_feast:echo_snapper",
+  "model_id": "kaleidoscope_fish_feast:tide/echo_snapper",
   "result": [
     {
       "count": 2,

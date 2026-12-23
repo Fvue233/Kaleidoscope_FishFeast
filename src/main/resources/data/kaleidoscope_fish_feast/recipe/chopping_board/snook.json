@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:snook"
   },
-  "model_id": "kaleidoscope_fish_feast:snook",
+  "model_id": "kaleidoscope_fish_feast:tide/snook",
   "result": [
     {
       "count": 3,

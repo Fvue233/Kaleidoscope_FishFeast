@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:dutchman_sock"
   },
-  "model_id": "kaleidoscope_fish_feast:dutchman_sock",
+  "model_id": "kaleidoscope_fish_feast:tide/dutchman_sock",
   "result": [
     {
       "count": 2,

@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:ember_koi"
   },
-  "model_id": "kaleidoscope_fish_feast:ember_koi",
+  "model_id": "kaleidoscope_fish_feast:tide/ember_koi",
   "result": [
     {
       "count": 2,

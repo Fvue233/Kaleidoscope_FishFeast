@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:amber_rockfish"
   },
-  "model_id": "kaleidoscope_fish_feast:amber_rockfish",
+  "model_id": "kaleidoscope_fish_feast:tide/amber_rockfish",
   "result": [
     {
       "count": 4,

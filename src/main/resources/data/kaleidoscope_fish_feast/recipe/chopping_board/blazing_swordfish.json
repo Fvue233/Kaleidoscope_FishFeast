@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:blazing_swordfish"
   },
-  "model_id": "kaleidoscope_fish_feast:blazing_swordfish",
+  "model_id": "kaleidoscope_fish_feast:tide/blazing_swordfish",
   "result": [
     {
       "count": 1,

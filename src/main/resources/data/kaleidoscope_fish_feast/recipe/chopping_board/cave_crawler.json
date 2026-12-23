@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:cave_crawler"
   },
-  "model_id": "kaleidoscope_fish_feast:cave_crawler",
+  "model_id": "kaleidoscope_fish_feast:tide/cave_crawler",
   "result": [
     {
       "count": 1,

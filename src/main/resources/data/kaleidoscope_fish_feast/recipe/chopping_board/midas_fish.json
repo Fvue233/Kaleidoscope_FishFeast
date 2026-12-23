@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:midas_fish"
   },
-  "model_id": "kaleidoscope_fish_feast:midas_fish",
+  "model_id": "kaleidoscope_fish_feast:tide/midas_fish",
   "result": [
     {
       "count": 2,

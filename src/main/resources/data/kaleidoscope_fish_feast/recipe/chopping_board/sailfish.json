@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:sailfish"
   },
-  "model_id": "kaleidoscope_fish_feast:sailfish",
+  "model_id": "kaleidoscope_fish_feast:tide/sailfish",
   "result": [
     {
       "count": 2,

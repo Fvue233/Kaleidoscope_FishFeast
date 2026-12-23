@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:ender_glider"
   },
-  "model_id": "kaleidoscope_fish_feast:ender_glider",
+  "model_id": "kaleidoscope_fish_feast:tide/ender_glider",
   "result": [
     {
       "count": 2,

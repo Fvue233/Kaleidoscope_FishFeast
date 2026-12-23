@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:sand_tiger_shark"
   },
-  "model_id": "kaleidoscope_fish_feast:sand_tiger_shark",
+  "model_id": "kaleidoscope_fish_feast:tide/sand_tiger_shark",
   "result": [
     {
       "count": 3,

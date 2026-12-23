@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:coelacanth"
   },
-  "model_id": "kaleidoscope_fish_feast:coelacanth",
+  "model_id": "kaleidoscope_fish_feast:tide/coelacanth",
   "result": [
     {
       "count": 3,

@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:iron_tetra"
   },
-  "model_id": "kaleidoscope_fish_feast:iron_tetra",
+  "model_id": "kaleidoscope_fish_feast:tide/iron_tetra",
   "result": [
     {
       "count": 4,

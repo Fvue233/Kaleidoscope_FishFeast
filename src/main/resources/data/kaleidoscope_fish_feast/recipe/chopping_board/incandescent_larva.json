@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:incandescent_larva"
   },
-  "model_id": "kaleidoscope_fish_feast:incandescent_larva",
+  "model_id": "kaleidoscope_fish_feast:tide/incandescent_larva",
   "result": [
     {
       "count": 3,

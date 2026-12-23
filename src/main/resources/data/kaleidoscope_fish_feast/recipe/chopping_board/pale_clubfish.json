@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:pale_clubfish"
   },
-  "model_id": "kaleidoscope_fish_feast:pale_clubfish",
+  "model_id": "kaleidoscope_fish_feast:tide/pale_clubfish",
   "result": [
     {
       "count": 4,

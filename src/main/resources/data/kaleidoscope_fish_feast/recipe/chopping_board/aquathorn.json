@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:aquathorn"
   },
-  "model_id": "kaleidoscope_fish_feast:aquathorn",
+  "model_id": "kaleidoscope_fish_feast:tide/aquathorn",
   "result": [
     {
       "count": 3,

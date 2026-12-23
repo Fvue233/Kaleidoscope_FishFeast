@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:flounder"
   },
-  "model_id": "kaleidoscope_fish_feast:flounder",
+  "model_id": "kaleidoscope_fish_feast:tide/flounder",
   "result": [
     {
       "count": 3,

@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:obsidian_pike"
   },
-  "model_id": "kaleidoscope_fish_feast:obsidian_pike",
+  "model_id": "kaleidoscope_fish_feast:tide/obsidian_pike",
   "result": [
     {
       "count": 1,

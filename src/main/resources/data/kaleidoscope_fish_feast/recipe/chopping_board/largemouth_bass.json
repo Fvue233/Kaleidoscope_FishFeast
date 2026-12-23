@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:largemouth_bass"
   },
-  "model_id": "kaleidoscope_fish_feast:largemouth_bass",
+  "model_id": "kaleidoscope_fish_feast:tide/largemouth_bass",
   "result": [
     {
       "count": 3,

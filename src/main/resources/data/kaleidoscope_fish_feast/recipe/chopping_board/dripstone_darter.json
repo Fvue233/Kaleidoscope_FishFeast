@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:dripstone_darter"
   },
-  "model_id": "kaleidoscope_fish_feast:dripstone_darter",
+  "model_id": "kaleidoscope_fish_feast:tide/dripstone_darter",
   "result": [
     {
       "count": 2,

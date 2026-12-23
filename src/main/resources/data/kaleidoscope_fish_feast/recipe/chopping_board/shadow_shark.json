@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:shadow_shark"
   },
-  "model_id": "kaleidoscope_fish_feast:shadow_shark",
+  "model_id": "kaleidoscope_fish_feast:tide/shadow_shark",
   "result": [
     {
       "count": 3,

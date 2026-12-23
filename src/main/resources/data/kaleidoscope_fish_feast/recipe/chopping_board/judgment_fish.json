@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:judgment_fish"
   },
-  "model_id": "kaleidoscope_fish_feast:judgment_fish",
+  "model_id": "kaleidoscope_fish_feast:tide/judgment_fish",
   "result": [
     {
       "count": 1,

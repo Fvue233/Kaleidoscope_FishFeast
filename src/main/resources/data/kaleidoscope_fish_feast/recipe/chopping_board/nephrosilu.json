@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:nephrosilu"
   },
-  "model_id": "kaleidoscope_fish_feast:nephrosilu",
+  "model_id": "kaleidoscope_fish_feast:tide/nephrosilu",
   "result": [
     {
       "count": 1,

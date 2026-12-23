@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:elytrout"
   },
-  "model_id": "kaleidoscope_fish_feast:elytrout",
+  "model_id": "kaleidoscope_fish_feast:tide/elytrout",
   "result": [
     {
       "count": 4,

@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:mirage_catfish"
   },
-  "model_id": "kaleidoscope_fish_feast:mirage_catfish",
+  "model_id": "kaleidoscope_fish_feast:tide/mirage_catfish",
   "result": [
     {
       "count": 4,

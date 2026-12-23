@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:luminescent_jellyfish"
   },
-  "model_id": "kaleidoscope_fish_feast:luminescent_jellyfish",
+  "model_id": "kaleidoscope_fish_feast:tide/luminescent_jellyfish",
   "result": [
     {
       "count": 1,

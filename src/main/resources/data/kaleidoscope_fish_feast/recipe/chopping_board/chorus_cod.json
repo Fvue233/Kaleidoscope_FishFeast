@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:chorus_cod"
   },
-  "model_id": "kaleidoscope_fish_feast:chorus_cod",
+  "model_id": "kaleidoscope_fish_feast:tide/chorus_cod",
   "result": [
     {
       "count": 3,

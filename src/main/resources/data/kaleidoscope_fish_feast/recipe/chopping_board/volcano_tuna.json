@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:volcano_tuna"
   },
-  "model_id": "kaleidoscope_fish_feast:volcano_tuna",
+  "model_id": "kaleidoscope_fish_feast:tide/volcano_tuna",
   "result": [
     {
       "count": 2,

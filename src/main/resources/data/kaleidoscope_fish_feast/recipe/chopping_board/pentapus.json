@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:pentapus"
   },
-  "model_id": "kaleidoscope_fish_feast:pentapus",
+  "model_id": "kaleidoscope_fish_feast:tide/pentapus",
   "result": [
     {
       "count": 3,

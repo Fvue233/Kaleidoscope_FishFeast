@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:gilded_minnow"
   },
-  "model_id": "kaleidoscope_fish_feast:gilded_minnow",
+  "model_id": "kaleidoscope_fish_feast:tide/gilded_minnow",
   "result": [
     {
       "count": 3,

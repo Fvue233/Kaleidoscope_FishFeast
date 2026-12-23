@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:tuna"
   },
-  "model_id": "kaleidoscope_fish_feast:tuna",
+  "model_id": "kaleidoscope_fish_feast:tide/tuna",
   "result": [
     {
       "count": 3,

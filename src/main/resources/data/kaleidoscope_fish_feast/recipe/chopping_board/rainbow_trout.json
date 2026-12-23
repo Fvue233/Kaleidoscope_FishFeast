@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:rainbow_trout"
   },
-  "model_id": "kaleidoscope_fish_feast:rainbow_trout",
+  "model_id": "kaleidoscope_fish_feast:tide/rainbow_trout",
   "result": [
     {
       "count": 3,

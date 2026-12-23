@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:yellow_perch"
   },
-  "model_id": "kaleidoscope_fish_feast:yellow_perch",
+  "model_id": "kaleidoscope_fish_feast:tide/yellow_perch",
   "result": [
     {
       "count": 1,

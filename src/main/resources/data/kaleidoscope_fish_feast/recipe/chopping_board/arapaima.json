@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:arapaima"
   },
-  "model_id": "kaleidoscope_fish_feast:arapaima",
+  "model_id": "kaleidoscope_fish_feast:tide/arapaima",
   "result": [
     {
       "count": 1,

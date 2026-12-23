@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:glowfish"
   },
-  "model_id": "kaleidoscope_fish_feast:glowfish",
+  "model_id": "kaleidoscope_fish_feast:tide/glowfish",
   "result": [
     {
       "count": 4,

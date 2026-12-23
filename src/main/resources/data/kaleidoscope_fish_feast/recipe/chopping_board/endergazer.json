@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:endergazer"
   },
-  "model_id": "kaleidoscope_fish_feast:endergazer",
+  "model_id": "kaleidoscope_fish_feast:tide/endergazer",
   "result": [
     {
       "count": 3,

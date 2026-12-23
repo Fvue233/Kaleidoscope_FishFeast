@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:mooneye"
   },
-  "model_id": "kaleidoscope_fish_feast:mooneye",
+  "model_id": "kaleidoscope_fish_feast:tide/mooneye",
   "result": [
     {
       "count": 3,

@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:sleepy_carp"
   },
-  "model_id": "kaleidoscope_fish_feast:sleepy_carp",
+  "model_id": "kaleidoscope_fish_feast:tide/sleepy_carp",
   "result": [
     {
       "count": 4,

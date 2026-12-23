@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:soulscale"
   },
-  "model_id": "kaleidoscope_fish_feast:soulscale",
+  "model_id": "kaleidoscope_fish_feast:tide/soulscale",
   "result": [
     {
       "count": 1,

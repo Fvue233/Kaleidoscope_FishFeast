@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:deep_blue"
   },
-  "model_id": "kaleidoscope_fish_feast:deep_blue",
+  "model_id": "kaleidoscope_fish_feast:tide/deep_blue",
   "result": [
     {
       "count": 2,

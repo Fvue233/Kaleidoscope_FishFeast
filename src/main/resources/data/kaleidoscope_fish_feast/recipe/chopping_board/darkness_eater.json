@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:darkness_eater"
   },
-  "model_id": "kaleidoscope_fish_feast:darkness_eater",
+  "model_id": "kaleidoscope_fish_feast:tide/darkness_eater",
   "result": [
     {
       "count": 3,

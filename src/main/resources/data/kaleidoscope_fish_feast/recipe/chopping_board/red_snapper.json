@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:red_snapper"
   },
-  "model_id": "kaleidoscope_fish_feast:red_snapper",
+  "model_id": "kaleidoscope_fish_feast:tide/red_snapper",
   "result": [
     {
       "count": 2,

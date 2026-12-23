@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:violet_carp"
   },
-  "model_id": "kaleidoscope_fish_feast:violet_carp",
+  "model_id": "kaleidoscope_fish_feast:tide/violet_carp",
   "result": [
     {
       "count": 2,

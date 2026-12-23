@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:spore_stalker"
   },
-  "model_id": "kaleidoscope_fish_feast:spore_stalker",
+  "model_id": "kaleidoscope_fish_feast:tide/spore_stalker",
   "result": [
     {
       "count": 4,

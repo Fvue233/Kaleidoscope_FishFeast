@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:marstilus"
   },
-  "model_id": "kaleidoscope_fish_feast:marstilus",
+  "model_id": "kaleidoscope_fish_feast:tide/marstilus",
   "result": [
     {
       "count": 4,

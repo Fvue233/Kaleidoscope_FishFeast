@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:witherfin"
   },
-  "model_id": "kaleidoscope_fish_feast:witherfin",
+  "model_id": "kaleidoscope_fish_feast:tide/witherfin",
   "result": [
     {
       "count": 2,

@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:lapis_lanternfish"
   },
-  "model_id": "kaleidoscope_fish_feast:lapis_lanternfish",
+  "model_id": "kaleidoscope_fish_feast:tide/lapis_lanternfish",
   "result": [
     {
       "count": 4,

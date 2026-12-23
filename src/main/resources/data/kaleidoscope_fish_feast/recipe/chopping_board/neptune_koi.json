@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:neptune_koi"
   },
-  "model_id": "kaleidoscope_fish_feast:neptune_koi",
+  "model_id": "kaleidoscope_fish_feast:tide/neptune_koi",
   "result": [
     {
       "count": 1,

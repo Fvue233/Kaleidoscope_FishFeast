@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:chasm_eel"
   },
-  "model_id": "kaleidoscope_fish_feast:chasm_eel",
+  "model_id": "kaleidoscope_fish_feast:tide/chasm_eel",
   "result": [
     {
       "count": 4,

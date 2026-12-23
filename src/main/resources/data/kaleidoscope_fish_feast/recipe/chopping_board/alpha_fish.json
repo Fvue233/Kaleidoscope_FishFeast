@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:alpha_fish"
   },
-  "model_id": "kaleidoscope_fish_feast:alpha_fish",
+  "model_id": "kaleidoscope_fish_feast:tide/alpha_fish",
   "result": [
     {
       "count": 4,

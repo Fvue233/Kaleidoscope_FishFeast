@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:blue_neonfish"
   },
-  "model_id": "kaleidoscope_fish_feast:blue_neonfish",
+  "model_id": "kaleidoscope_fish_feast:tide/blue_neonfish",
   "result": [
     {
       "count": 4,

@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:slimy_salmon"
   },
-  "model_id": "kaleidoscope_fish_feast:slimy_salmon",
+  "model_id": "kaleidoscope_fish_feast:tide/slimy_salmon",
   "result": [
     {
       "count": 3,

@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:guppy"
   },
-  "model_id": "kaleidoscope_fish_feast:guppy",
+  "model_id": "kaleidoscope_fish_feast:tide/guppy",
   "result": [
     {
       "count": 2,

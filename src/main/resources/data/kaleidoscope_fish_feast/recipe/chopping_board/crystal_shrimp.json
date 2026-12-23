@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:crystal_shrimp"
   },
-  "model_id": "kaleidoscope_fish_feast:crystal_shrimp",
+  "model_id": "kaleidoscope_fish_feast:tide/crystal_shrimp",
   "result": [
     {
       "count": 2,

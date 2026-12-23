@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:bull_shark"
   },
-  "model_id": "kaleidoscope_fish_feast:bull_shark",
+  "model_id": "kaleidoscope_fish_feast:tide/bull_shark",
   "result": [
     {
       "count": 3,

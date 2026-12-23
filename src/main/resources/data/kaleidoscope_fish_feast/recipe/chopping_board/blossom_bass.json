@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:blossom_bass"
   },
-  "model_id": "kaleidoscope_fish_feast:blossom_bass",
+  "model_id": "kaleidoscope_fish_feast:tide/blossom_bass",
   "result": [
     {
       "count": 3,

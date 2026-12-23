@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:enderfin"
   },
-  "model_id": "kaleidoscope_fish_feast:enderfin",
+  "model_id": "kaleidoscope_fish_feast:tide/enderfin",
   "result": [
     {
       "count": 4,

@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:sun_emblem"
   },
-  "model_id": "kaleidoscope_fish_feast:sun_emblem",
+  "model_id": "kaleidoscope_fish_feast:tide/sun_emblem",
   "result": [
     {
       "count": 1,

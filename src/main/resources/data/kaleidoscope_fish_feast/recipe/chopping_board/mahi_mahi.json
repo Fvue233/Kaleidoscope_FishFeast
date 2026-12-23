@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:mahi_mahi"
   },
-  "model_id": "kaleidoscope_fish_feast:mahi_mahi",
+  "model_id": "kaleidoscope_fish_feast:tide/mahi_mahi",
   "result": [
     {
       "count": 1,

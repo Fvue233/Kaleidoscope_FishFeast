@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "tide:deep_grouper"
   },
-  "model_id": "kaleidoscope_fish_feast:deep_grouper",
+  "model_id": "kaleidoscope_fish_feast:tide/deep_grouper",
   "result": [
     {
       "count": 3,
