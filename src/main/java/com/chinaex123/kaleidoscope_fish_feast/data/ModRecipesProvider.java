@@ -14,9 +14,6 @@ import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 
 import java.util.concurrent.CompletableFuture;
 
-/**
- * 本模组配方数据生成器。
- */
 public class ModRecipesProvider extends RecipeProvider implements IConditionBuilder {
 
     public ModRecipesProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {

@@ -153,6 +153,7 @@
   "jei.kaleidoscope_fish_feast.frying.title": "Frying",
   "jei.kaleidoscope_fish_feast.frying.info": "Oil: %d mB · %d s",
   "jei.kaleidoscope_fish_feast.frying.container": "Hold a container to take out",
+  "jei.kaleidoscope_fish_feast.frying.chance": "Chance: %d%%",
   "_comment.message": "Messages",
   "message.kaleidoscope_fish_feast.deep_fryer.oil": "Oil: %d / %d mB",
   "message.kaleidoscope_fish_feast.deep_fryer.title": "Deep Fryer",

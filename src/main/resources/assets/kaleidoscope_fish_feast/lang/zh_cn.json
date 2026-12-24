@@ -153,6 +153,7 @@
   "jei.kaleidoscope_fish_feast.frying.title": "油炸",
   "jei.kaleidoscope_fish_feast.frying.info": "耗油 %d mB · 时长 %d 秒",
   "jei.kaleidoscope_fish_feast.frying.container": "需手持容器取出",
+  "jei.kaleidoscope_fish_feast.frying.chance": "概率产出：%d%%",
   "_comment.message": "提示信息",
   "message.kaleidoscope_fish_feast.deep_fryer.oil": "油量：%d / %d mB",
   "message.kaleidoscope_fish_feast.deep_fryer.title": "油炸锅",
