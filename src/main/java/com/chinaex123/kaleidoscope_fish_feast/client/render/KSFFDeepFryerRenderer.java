@@ -20,8 +20,8 @@ public class KSFFDeepFryerRenderer implements BlockEntityRenderer<DeepFryerBlock
     private static final ResourceLocation OIL_SPRITE = KaleidoscopeFishFeast.id("block/oil_still");
     private static final RenderType OIL_RENDER_TYPE = RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS);
 
-    private static final float MIN = 4.02F / 16.0F;
-    private static final float MAX = 11.98F / 16.0F;
+    private static final float MIN = 3.0F / 16.0F;
+    private static final float MAX = 13.0F / 16.0F;
     private static final float BOTTOM = 2.02F / 16.0F;
     private static final float TOP = 6.98F / 16.0F;
 
