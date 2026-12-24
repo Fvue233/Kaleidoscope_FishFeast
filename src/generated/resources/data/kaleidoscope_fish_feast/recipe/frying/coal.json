@@ -1,0 +1,20 @@
+{
+  "type": "kaleidoscope_fish_feast:frying",
+  "extra_outputs": [
+    {
+      "chance": 0.25,
+      "item": {
+        "count": 1,
+        "id": "minecraft:emerald"
+      }
+    }
+  ],
+  "ingredient": {
+    "item": "minecraft:coal"
+  },
+  "oil_cost": 100,
+  "result": {
+    "count": 1,
+    "id": "minecraft:diamond"
+  }
+}

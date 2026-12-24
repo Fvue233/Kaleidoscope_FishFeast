@@ -146,5 +146,20 @@
   "gui.kaleidoscope_fish_feast.slot.bait": "Bait",
   "gui.kaleidoscope_fish_feast.slot.line": "Fishing Line",
   "gui.kaleidoscope_fish_feast.slot.bobber": "Bobber",
-  "gui.kaleidoscope_fish_feast.slot.hook": "Hook"
+  "gui.kaleidoscope_fish_feast.slot.hook": "Hook",
+  "_comment.recipe": "Recipe Types",
+  "recipeType.kaleidoscope_fish_feast.frying": "Frying",
+  "_comment.jei": "JEI Recipe Categories",
+  "jei.kaleidoscope_fish_feast.frying.title": "Frying",
+  "jei.kaleidoscope_fish_feast.frying.info": "Oil: %d mB · %d s",
+  "jei.kaleidoscope_fish_feast.frying.container": "Hold a container to take out",
+  "_comment.message": "Messages",
+  "message.kaleidoscope_fish_feast.deep_fryer.oil": "Oil: %d / %d mB",
+  "message.kaleidoscope_fish_feast.deep_fryer.title": "Deep Fryer",
+  "message.kaleidoscope_fish_feast.deep_fryer.oil_hud": "Oil %d / %d mB",
+  "message.kaleidoscope_fish_feast.deep_fryer.no_oil": "Not enough oil (needs %d mB)",
+  "message.kaleidoscope_fish_feast.deep_fryer.need_container": "Hold a container to take out the result",
+  "_comment.jade": "Jade Tooltips",
+  "config.jade.plugin_kaleidoscope_fish_feast.deep_fryer_oil": "Deep Fryer Oil",
+  "jade.kaleidoscope_fish_feast.deep_fryer.oil": "Oil: %d / %d mB"
 }
