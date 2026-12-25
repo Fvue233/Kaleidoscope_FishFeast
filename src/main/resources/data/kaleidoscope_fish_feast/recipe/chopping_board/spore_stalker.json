@@ -7,8 +7,16 @@
   "model_id": "kaleidoscope_fish_feast:tide/spore_stalker",
   "result": [
     {
-      "count": 4,
+      "count": 3,
       "id": "kaleidoscope_fish_feast:fish_meat"
+    },
+    {
+      "count": 1,
+      "id": "kaleidoscope_fish_feast:fish_head"
+    },
+    {
+      "count": 2,
+      "id": "kaleidoscope_fish_feast:fish_bone"
     },
     {
       "count": 2,
@@ -21,10 +29,6 @@
     {
       "count": 1,
       "id": "kaleidoscope_fish_feast:fish_offal"
-    },
-    {
-      "count": 1,
-      "id": "kaleidoscope_fish_feast:fish_head"
     }
   ]
 }

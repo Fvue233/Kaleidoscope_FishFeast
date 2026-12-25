@@ -1,0 +1,18 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "ingredients": [
+    {
+      "item": "kaleidoscope_fish_feast:conch_meat"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:conch_meat"
+    },
+    {
+      "item": "minecraft:cod"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fish_feast:conch_fish_soup"
+  }
+}

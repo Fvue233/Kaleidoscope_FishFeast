@@ -2,12 +2,16 @@ package com.chinaex123.kaleidoscope_fish_feast.init;
 
 import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
 import com.chinaex123.kaleidoscope_fish_feast.block.DeepFryerBlock;
+import com.github.ysbbbbbb.kaleidoscopecookery.block.decoration.CandiedSkewerBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBiteBlock;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.function.Supplier;
 
 public interface KSFFBlocks {
     DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(KaleidoscopeFishFeast.MODID);
@@ -86,6 +90,43 @@ public interface KSFFBlocks {
     /** 酸菜魚 */
     DeferredBlock<FoodBiteBlock> SAUERKRAUT_FISH = dish("sauerkraut_fish", KSFFFoods.SAUERKRAUT_FISH);
 
+    /** 拔丝金海星 */
+    DeferredBlock<FoodBiteBlock> SUGAR_GLAZED_STARFISH = dish("sugar_glazed_starfish", KSFFFoods.SUGAR_GLAZED_STARFISH);
+    /** 海星籽蒸蛋 */
+    DeferredBlock<FoodBiteBlock> STARFISH_ROE_CUSTARD = dish("starfish_roe_custard", KSFFFoods.STARFISH_ROE_CUSTARD);
+    /** 照烧章鱼足 */
+    DeferredBlock<FoodBiteBlock> TERIYAKI_PENTAPUS = dish("teriyaki_pentapus", KSFFFoods.TERIYAKI_PENTAPUS);
+    /** 章鱼小丸子 */
+    DeferredBlock<FoodBiteBlock> TAKOYAKI = dish("takoyaki", KSFFFoods.TAKOYAKI);
+    /** 冰镇水母丝 */
+    DeferredBlock<FoodBiteBlock> ICED_JELLYFISH_RIBBONS = bowl("iced_jellyfish_ribbons", KSFFFoods.ICED_JELLYFISH_RIBBONS);
+    /** 夜光水母冻 */
+    DeferredBlock<FoodBiteBlock> LUMINOUS_JELLYFISH_JELLY = bowl("luminous_jellyfish_jelly", KSFFFoods.LUMINOUS_JELLYFISH_JELLY);
+    /** 蛋黄焗海螺 */
+    DeferredBlock<FoodBiteBlock> YOLK_BAKED_CONCH = dish("yolk_baked_conch", KSFFFoods.YOLK_BAKED_CONCH);
+    /** 螺片鲜鱼汤 */
+    DeferredBlock<FoodBiteBlock> CONCH_FISH_SOUP = bowl("conch_fish_soup", KSFFFoods.CONCH_FISH_SOUP);
+    /** 章鱼水母双拼 */
+    DeferredBlock<FoodBiteBlock> PENTAPUS_JELLYFISH_PLATTER = dish("pentapus_jellyfish_platter", KSFFFoods.PENTAPUS_JELLYFISH_PLATTER);
+
+    // ==================== 糖葫芦 ====================
+    /** 基岩虫糖葫芦（直立） */
+    DeferredBlock<Block> CANDIED_BEDROCK_BUG_SKEWER_UPRIGHT = candiedSkewer(
+            "candied_bedrock_bug_skewer_upright", 12, true,
+            () -> KSFFItems.CANDIED_BEDROCK_BUG_SKEWER.get(), 8);
+    /** 基岩虫糖葫芦（横放） */
+    DeferredBlock<Block> CANDIED_BEDROCK_BUG_SKEWER_SIDE = candiedSkewer(
+            "candied_bedrock_bug_skewer_side", 5, false,
+            () -> KSFFItems.CANDIED_BEDROCK_BUG_SKEWER.get(), 8);
+    /** 白炽幼虫糖葫芦（直立） */
+    DeferredBlock<Block> CANDIED_INCANDESCENT_LARVA_SKEWER_UPRIGHT = candiedSkewer(
+            "candied_incandescent_larva_skewer_upright", 12, true,
+            () -> KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER.get(), 8);
+    /** 白炽幼虫糖葫芦（横放） */
+    DeferredBlock<Block> CANDIED_INCANDESCENT_LARVA_SKEWER_SIDE = candiedSkewer(
+            "candied_incandescent_larva_skewer_side", 5, false,
+            () -> KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER.get(), 8);
+
     // ==================== 厨具 ====================
     /** 油炸锅 */
     DeferredBlock<DeepFryerBlock> DEEP_FRYER = BLOCKS.register("deep_fryer", DeepFryerBlock::new);
@@ -107,6 +148,11 @@ public interface KSFFBlocks {
             FoodBiteBlock block = new FoodBiteBlock(food, maxBites, null);
             return bowlShape ? block.setAABB(Block.box(2, 0, 2, 14, 6, 14)) : block;
         });
+    }
+
+    private static DeferredBlock<Block> candiedSkewer(String name, int maxCount, boolean upright,
+                                                       Supplier<Item> item, int lightLevel) {
+        return BLOCKS.register(name, () -> new CandiedSkewerBlock(maxCount, item, lightLevel, upright));
     }
 
     static void register(IEventBus bus) {

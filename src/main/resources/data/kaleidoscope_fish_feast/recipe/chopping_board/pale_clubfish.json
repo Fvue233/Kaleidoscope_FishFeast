@@ -7,12 +7,8 @@
   "model_id": "kaleidoscope_fish_feast:tide/pale_clubfish",
   "result": [
     {
-      "count": 4,
+      "count": 3,
       "id": "kaleidoscope_fish_feast:fish_meat"
-    },
-    {
-      "count": 2,
-      "id": "kaleidoscope_fish_feast:fish_offal"
     },
     {
       "count": 1,
@@ -25,6 +21,10 @@
     {
       "count": 1,
       "id": "kaleidoscope_fish_feast:fish_skin"
+    },
+    {
+      "count": 2,
+      "id": "kaleidoscope_fish_feast:fish_offal"
     }
   ]
 }

@@ -7,16 +7,20 @@
   "model_id": "kaleidoscope_fish_feast:tide/incandescent_larva",
   "result": [
     {
-      "count": 3,
+      "count": 2,
       "id": "kaleidoscope_fish_feast:fish_meat"
     },
     {
       "count": 1,
-      "id": "kaleidoscope_fish_feast:fish_offal"
+      "id": "kaleidoscope_fish_feast:fish_head"
     },
     {
-      "count": 2,
-      "id": "kaleidoscope_fish_feast:fish_head"
+      "count": 1,
+      "id": "kaleidoscope_fish_feast:fish_bone"
+    },
+    {
+      "count": 1,
+      "id": "kaleidoscope_fish_feast:fish_offal"
     }
   ]
 }

@@ -7,16 +7,8 @@
   "model_id": "kaleidoscope_fish_feast:tide/brook_trout",
   "result": [
     {
-      "count": 3,
+      "count": 4,
       "id": "kaleidoscope_fish_feast:fish_meat"
-    },
-    {
-      "count": 1,
-      "id": "kaleidoscope_fish_feast:fish_roe"
-    },
-    {
-      "count": 2,
-      "id": "kaleidoscope_fish_feast:fish_offal"
     },
     {
       "count": 1,
@@ -25,6 +17,14 @@
     {
       "count": 2,
       "id": "kaleidoscope_fish_feast:fish_bone"
+    },
+    {
+      "count": 1,
+      "id": "kaleidoscope_fish_feast:fish_roe"
+    },
+    {
+      "count": 2,
+      "id": "kaleidoscope_fish_feast:fish_offal"
     }
   ]
 }

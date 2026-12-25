@@ -7,11 +7,15 @@
   "model_id": "kaleidoscope_fish_feast:tide/vengeance",
   "result": [
     {
-      "count": 3,
+      "count": 4,
       "id": "kaleidoscope_fish_feast:fish_meat"
     },
     {
       "count": 1,
+      "id": "kaleidoscope_fish_feast:fish_head"
+    },
+    {
+      "count": 2,
       "id": "kaleidoscope_fish_feast:fish_bone"
     },
     {

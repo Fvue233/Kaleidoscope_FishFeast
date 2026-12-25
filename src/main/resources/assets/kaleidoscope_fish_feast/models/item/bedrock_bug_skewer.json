@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "kaleidoscope_fish_feast:item/bedrock_bug_skewer"
+  }
+}

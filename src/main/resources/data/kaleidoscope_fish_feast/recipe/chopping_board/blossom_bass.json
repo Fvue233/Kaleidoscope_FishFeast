@@ -7,7 +7,7 @@
   "model_id": "kaleidoscope_fish_feast:tide/blossom_bass",
   "result": [
     {
-      "count": 3,
+      "count": 5,
       "id": "kaleidoscope_fish_feast:fish_meat"
     },
     {
@@ -15,7 +15,7 @@
       "id": "kaleidoscope_fish_feast:fish_head"
     },
     {
-      "count": 2,
+      "count": 3,
       "id": "kaleidoscope_fish_feast:fish_bone"
     }
   ]

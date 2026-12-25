@@ -11,6 +11,22 @@ public interface KSFFFoods {
     FoodProperties FISH_ROE_ITEM = FoodBuilderHelper.simple(2, 1.0F);
     FoodProperties RAW_FISH_BALL = FoodBuilderHelper.simple(2, 0.6F);
     FoodProperties SIU_MAI = FoodBuilderHelper.simple(3, 0.8F);
+    /** 海星籽 */
+    FoodProperties STARFISH_ROE = FoodBuilderHelper.simple(2, 1.0F);
+    /** 章鱼足 */
+    FoodProperties PENTAPUS_ARM = FoodBuilderHelper.simple(3, 0.6F);
+    /** 水母丝 */
+    FoodProperties JELLYFISH_RIBBONS = FoodBuilderHelper.simple(2, 0.6F);
+    /** 海螺肉 */
+    FoodProperties CONCH_MEAT = FoodBuilderHelper.simple(3, 0.6F);
+    /** 基岩虫串 */
+    FoodProperties BEDROCK_BUG_SKEWER = FoodBuilderHelper.simple(4, 0.8F);
+    /** 白炽幼虫串 */
+    FoodProperties INCANDESCENT_LARVA_SKEWER = FoodBuilderHelper.simple(4, 0.8F);
+    /** 基岩虫糖葫芦 */
+    FoodProperties CANDIED_BEDROCK_BUG_SKEWER = FoodBuilderHelper.simple(6, 1.2F);
+    /** 白炽幼虫糖葫芦 */
+    FoodProperties CANDIED_INCANDESCENT_LARVA_SKEWER = FoodBuilderHelper.simple(6, 1.2F);
 
     // ==================== 传统鱼宴 ====================
     /** 糖醋鱼 */
@@ -83,4 +99,23 @@ public interface KSFFFoods {
     FoodProperties LETTUCE_FISH_WRAPS = FoodBuilderHelper.simple(8, 1.2F);
     /** 一盘鲜鱼烧麦 */
     FoodProperties FISH_SIU_MAI_PLATE = FoodBuilderHelper.simple(10, 1.4F);
+
+    /** 拔丝金海星 */
+    FoodProperties SUGAR_GLAZED_STARFISH = FoodBuilderHelper.simple(10, 1.4F);
+    /** 海星籽蒸蛋 */
+    FoodProperties STARFISH_ROE_CUSTARD = FoodBuilderHelper.simple(9, 1.4F);
+    /** 照烧章鱼足 */
+    FoodProperties TERIYAKI_PENTAPUS = FoodBuilderHelper.simple(11, 1.4F);
+    /** 章鱼小丸子 */
+    FoodProperties TAKOYAKI = FoodBuilderHelper.simple(9, 1.4F);
+    /** 冰镇水母丝 */
+    FoodProperties ICED_JELLYFISH_RIBBONS = FoodBuilderHelper.simple(6, 1.0F);
+    /** 夜光水母冻 */
+    FoodProperties LUMINOUS_JELLYFISH_JELLY = FoodBuilderHelper.simple(7, 1.0F);
+    /** 蛋黄焗海螺 */
+    FoodProperties YOLK_BAKED_CONCH = FoodBuilderHelper.simple(10, 1.4F);
+    /** 螺片鲜鱼汤 */
+    FoodProperties CONCH_FISH_SOUP = FoodBuilderHelper.simple(9, 1.6F);
+    /** 章鱼水母双拼 */
+    FoodProperties PENTAPUS_JELLYFISH_PLATTER = FoodBuilderHelper.simple(12, 1.4F);
 }

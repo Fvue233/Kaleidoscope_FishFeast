@@ -7,24 +7,24 @@
   "model_id": "kaleidoscope_fish_feast:tide/dragon_fish",
   "result": [
     {
-      "count": 2,
+      "count": 6,
       "id": "kaleidoscope_fish_feast:fish_meat"
-    },
-    {
-      "count": 2,
-      "id": "kaleidoscope_fish_feast:fish_offal"
     },
     {
       "count": 1,
       "id": "kaleidoscope_fish_feast:fish_head"
     },
     {
-      "count": 2,
+      "count": 3,
       "id": "kaleidoscope_fish_feast:fish_bone"
     },
     {
       "count": 1,
       "id": "kaleidoscope_fish_feast:fish_skin"
+    },
+    {
+      "count": 2,
+      "id": "kaleidoscope_fish_feast:fish_offal"
     }
   ]
 }

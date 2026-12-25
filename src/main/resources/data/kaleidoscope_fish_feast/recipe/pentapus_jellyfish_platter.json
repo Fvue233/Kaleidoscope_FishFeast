@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "kaleidoscope_fish_feast:pentapus_arm"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:jellyfish_ribbons"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:starfish_roe"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fish_feast:pentapus_jellyfish_platter"
+  }
+}

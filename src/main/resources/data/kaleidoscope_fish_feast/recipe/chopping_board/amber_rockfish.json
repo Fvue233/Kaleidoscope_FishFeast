@@ -7,8 +7,16 @@
   "model_id": "kaleidoscope_fish_feast:tide/amber_rockfish",
   "result": [
     {
-      "count": 4,
+      "count": 3,
       "id": "kaleidoscope_fish_feast:fish_meat"
+    },
+    {
+      "count": 1,
+      "id": "kaleidoscope_fish_feast:fish_head"
+    },
+    {
+      "count": 2,
+      "id": "kaleidoscope_fish_feast:fish_bone"
     },
     {
       "count": 1,

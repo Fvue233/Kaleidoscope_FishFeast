@@ -3,6 +3,8 @@ package com.chinaex123.kaleidoscope_fish_feast.init;
 import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
 import com.chinaex123.kaleidoscope_fish_feast.item.FryingSkimmerItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.BowlFoodBlockItem;
+import com.github.ysbbbbbb.kaleidoscopecookery.item.CandiedSkewerItem;
+import com.github.ysbbbbbb.kaleidoscopecookery.item.FruitSkewerItem;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -31,6 +33,18 @@ public interface KSFFItems {
     DeferredItem<Item> FISH_OFFAL = ITEMS.register("fish_offal", () -> new Item(new Item.Properties().food(KSFFFoods.FISH_PART)));
     /** 生鱼丸 */
     DeferredItem<Item> FISH_BALL = ITEMS.register("fish_ball", () -> new Item(new Item.Properties().food(KSFFFoods.RAW_FISH_BALL)));
+    /** 海星籽 */
+    DeferredItem<Item> STARFISH_ROE = ITEMS.register("starfish_roe",
+            () -> new Item(new Item.Properties().food(KSFFFoods.STARFISH_ROE)));
+    /** 章鱼足 */
+    DeferredItem<Item> PENTAPUS_ARM = ITEMS.register("pentapus_arm",
+            () -> new Item(new Item.Properties().food(KSFFFoods.PENTAPUS_ARM)));
+    /** 水母丝 */
+    DeferredItem<Item> JELLYFISH_RIBBONS = ITEMS.register("jellyfish_ribbons",
+            () -> new Item(new Item.Properties().food(KSFFFoods.JELLYFISH_RIBBONS)));
+    /** 海螺肉 */
+    DeferredItem<Item> CONCH_MEAT = ITEMS.register("conch_meat",
+            () -> new Item(new Item.Properties().food(KSFFFoods.CONCH_MEAT)));
 
     // ==================== 待加工原料 ====================
     /** 待蒸豉汁鱼头 */
@@ -48,11 +62,28 @@ public interface KSFFItems {
     /** 鱼籽蛋液 */
     DeferredItem<Item> RAW_STEAMED_EGG_WITH_FISH_ROE = ITEMS.register("raw_steamed_egg_with_fish_roe",
             () -> new Item(new Item.Properties()));
+    /** 生海星籽蒸蛋 */
+    DeferredItem<Item> RAW_STARFISH_ROE_CUSTARD = ITEMS.register("raw_starfish_roe_custard",
+            () -> new Item(new Item.Properties()));
 
     // ==================== 小食与工具 ====================
     /** 鲜鱼烧麦 */
     DeferredItem<Item> FISH_SIU_MAI = ITEMS.register("fish_siu_mai",
             () -> new Item(new Item.Properties().food(KSFFFoods.SIU_MAI)));
+    /** 基岩虫串 */
+    DeferredItem<Item> BEDROCK_BUG_SKEWER = ITEMS.register("bedrock_bug_skewer",
+            () -> new FruitSkewerItem(KSFFFoods.BEDROCK_BUG_SKEWER));
+    /** 白炽幼虫串 */
+    DeferredItem<Item> INCANDESCENT_LARVA_SKEWER = ITEMS.register("incandescent_larva_skewer",
+            () -> new FruitSkewerItem(KSFFFoods.INCANDESCENT_LARVA_SKEWER));
+    /** 基岩虫糖葫芦 */
+    DeferredItem<Item> CANDIED_BEDROCK_BUG_SKEWER = ITEMS.register("candied_bedrock_bug_skewer",
+            () -> new CandiedSkewerItem(KSFFBlocks.CANDIED_BEDROCK_BUG_SKEWER_UPRIGHT,
+                    KSFFBlocks.CANDIED_BEDROCK_BUG_SKEWER_SIDE, KSFFFoods.CANDIED_BEDROCK_BUG_SKEWER));
+    /** 白炽幼虫糖葫芦 */
+    DeferredItem<Item> CANDIED_INCANDESCENT_LARVA_SKEWER = ITEMS.register("candied_incandescent_larva_skewer",
+            () -> new CandiedSkewerItem(KSFFBlocks.CANDIED_INCANDESCENT_LARVA_SKEWER_UPRIGHT,
+                    KSFFBlocks.CANDIED_INCANDESCENT_LARVA_SKEWER_SIDE, KSFFFoods.CANDIED_INCANDESCENT_LARVA_SKEWER));
     /** 油炸漏网 */
     DeferredItem<Item> FRYING_SKIMMER = ITEMS.register("frying_skimmer",
             () -> new FryingSkimmerItem(new Item.Properties()));
@@ -168,6 +199,34 @@ public interface KSFFItems {
     /** 酸菜魚 */
     DeferredItem<BowlFoodBlockItem> SAUERKRAUT_FISH =
             registerBowlFood("sauerkraut_fish", KSFFBlocks.SAUERKRAUT_FISH, KSFFFoods.SAUERKRAUT_FISH);
+
+    /** 拔丝金海星 */
+    DeferredItem<BowlFoodBlockItem> SUGAR_GLAZED_STARFISH =
+            registerBowlFood("sugar_glazed_starfish", KSFFBlocks.SUGAR_GLAZED_STARFISH, KSFFFoods.SUGAR_GLAZED_STARFISH);
+    /** 海星籽蒸蛋 */
+    DeferredItem<BowlFoodBlockItem> STARFISH_ROE_CUSTARD =
+            registerBowlFood("starfish_roe_custard", KSFFBlocks.STARFISH_ROE_CUSTARD, KSFFFoods.STARFISH_ROE_CUSTARD);
+    /** 照烧章鱼足 */
+    DeferredItem<BowlFoodBlockItem> TERIYAKI_PENTAPUS =
+            registerBowlFood("teriyaki_pentapus", KSFFBlocks.TERIYAKI_PENTAPUS, KSFFFoods.TERIYAKI_PENTAPUS);
+    /** 章鱼小丸子 */
+    DeferredItem<BowlFoodBlockItem> TAKOYAKI =
+            registerBowlFood("takoyaki", KSFFBlocks.TAKOYAKI, KSFFFoods.TAKOYAKI);
+    /** 冰镇水母丝 */
+    DeferredItem<BowlFoodBlockItem> ICED_JELLYFISH_RIBBONS =
+            registerBowlFood("iced_jellyfish_ribbons", KSFFBlocks.ICED_JELLYFISH_RIBBONS, KSFFFoods.ICED_JELLYFISH_RIBBONS);
+    /** 夜光水母冻 */
+    DeferredItem<BowlFoodBlockItem> LUMINOUS_JELLYFISH_JELLY =
+            registerBowlFood("luminous_jellyfish_jelly", KSFFBlocks.LUMINOUS_JELLYFISH_JELLY, KSFFFoods.LUMINOUS_JELLYFISH_JELLY);
+    /** 蛋黄焗海螺 */
+    DeferredItem<BowlFoodBlockItem> YOLK_BAKED_CONCH =
+            registerBowlFood("yolk_baked_conch", KSFFBlocks.YOLK_BAKED_CONCH, KSFFFoods.YOLK_BAKED_CONCH);
+    /** 螺片鲜鱼汤 */
+    DeferredItem<BowlFoodBlockItem> CONCH_FISH_SOUP =
+            registerBowlFood("conch_fish_soup", KSFFBlocks.CONCH_FISH_SOUP, KSFFFoods.CONCH_FISH_SOUP);
+    /** 章鱼水母双拼 */
+    DeferredItem<BowlFoodBlockItem> PENTAPUS_JELLYFISH_PLATTER =
+            registerBowlFood("pentapus_jellyfish_platter", KSFFBlocks.PENTAPUS_JELLYFISH_PLATTER, KSFFFoods.PENTAPUS_JELLYFISH_PLATTER);
 
     private static DeferredItem<BowlFoodBlockItem> registerBowlFood(String name, DeferredBlock<? extends Block> block, FoodProperties food) {
         return ITEMS.register(name, () -> new BowlFoodBlockItem(block.get(), food, Items.BOWL));

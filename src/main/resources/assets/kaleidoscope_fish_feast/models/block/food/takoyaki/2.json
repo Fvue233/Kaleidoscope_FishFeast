@@ -1,0 +1,169 @@
+{
+  "format_version": "1.21.6",
+  "render_type": "minecraft:cutout",
+  "texture_size": [32, 32],
+  "textures": {"0": "kaleidoscope_fish_feast:block/takoyaki", "particle": "#0"},
+  "elements": [
+    {
+      "name": "bamboo_slat",
+      "from": [1, 1, 2],
+      "to": [15, 2, 14],
+      "faces": {
+        "north": {"uv": [7, 0, 14, 0.5], "texture": "#0"},
+        "east": {"uv": [7, 0.5, 13, 1], "texture": "#0"},
+        "south": {"uv": [7, 0, 14, 0.5], "texture": "#0"},
+        "west": {"uv": [7, 0.5, 13, 1], "texture": "#0"},
+        "up": {"uv": [0, 0, 7, 6], "texture": "#0"},
+        "down": {"uv": [0, 0, 7, 6], "texture": "#0"}
+      }
+    },
+    {
+      "name": "bamboo_foot",
+      "from": [2.5, 0, 2],
+      "to": [4.5, 1, 14],
+      "faces": {
+        "north": {"uv": [0, 0, 1, 0.5], "texture": "#0"},
+        "east": {"uv": [7, 1, 13, 1.5], "texture": "#0"},
+        "south": {"uv": [0, 0, 1, 0.5], "texture": "#0"},
+        "west": {"uv": [7, 1, 13, 1.5], "texture": "#0"},
+        "down": {"uv": [14, 0, 15, 6], "texture": "#0"}
+      }
+    },
+    {
+      "name": "bamboo_foot",
+      "from": [11.5, 0, 2],
+      "to": [13.5, 1, 14],
+      "faces": {
+        "north": {"uv": [0, 0, 1, 0.5], "texture": "#0"},
+        "east": {"uv": [7, 1, 13, 1.5], "texture": "#0"},
+        "south": {"uv": [0, 0, 1, 0.5], "texture": "#0"},
+        "west": {"uv": [7, 1, 13, 1.5], "texture": "#0"},
+        "down": {"uv": [14, 0, 15, 6], "texture": "#0"}
+      }
+    },
+    {
+      "name": "seared_base",
+      "from": [9.65, 2, 3.7],
+      "to": [12.65, 3, 6.7],
+      "faces": {
+        "north": {"uv": [12.5, 5.5, 14, 6], "texture": "#0"},
+        "east": {"uv": [12.5, 5.5, 14, 6], "texture": "#0"},
+        "south": {"uv": [12.5, 5.5, 14, 6], "texture": "#0"},
+        "west": {"uv": [12.5, 5.5, 14, 6], "texture": "#0"}
+      }
+    },
+    {
+      "name": "octopus_ball",
+      "from": [8.65, 3, 2.7],
+      "to": [13.65, 6, 7.7],
+      "faces": {
+        "north": {"uv": [7, 4, 9.5, 5.5], "texture": "#0"},
+        "east": {"uv": [9.5, 4, 12, 5.5], "texture": "#0"},
+        "south": {"uv": [7, 5.5, 9.5, 7], "texture": "#0"},
+        "west": {"uv": [9.5, 4, 12, 5.5], "texture": "#0"},
+        "up": {"uv": [7, 1.5, 9.5, 4], "texture": "#0"},
+        "down": {"uv": [9.5, 1.5, 12, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "sauce_cap",
+      "from": [9.65, 6, 3.7],
+      "to": [12.65, 7, 6.7],
+      "faces": {
+        "north": {"uv": [12.5, 6, 14, 6.5], "texture": "#0"},
+        "east": {"uv": [14, 6, 15.5, 6.5], "texture": "#0"},
+        "south": {"uv": [12.5, 6, 14, 6.5], "texture": "#0"},
+        "west": {"uv": [14, 6, 15.5, 6.5], "texture": "#0"},
+        "up": {"uv": [9.5, 5.5, 11, 7], "texture": "#0"}
+      }
+    },
+    {
+      "name": "pentapus_bits",
+      "from": [9.4, 6, 6.7],
+      "to": [10.4, 7, 7.7],
+      "faces": {
+        "north": {"uv": [13.5, 0.5, 14, 1], "texture": "#0"},
+        "east": {"uv": [13.5, 1, 14, 1.5], "texture": "#0"},
+        "south": {"uv": [13.5, 0.5, 14, 1], "texture": "#0"},
+        "west": {"uv": [13.5, 1, 14, 1.5], "texture": "#0"},
+        "up": {"uv": [13.5, 1.5, 14, 2], "texture": "#0"}
+      }
+    },
+    {
+      "name": "seared_base",
+      "from": [3.35, 2, 3.65],
+      "to": [6.35, 3, 6.65],
+      "faces": {
+        "north": {"uv": [12.5, 5.5, 14, 6], "texture": "#0"},
+        "east": {"uv": [12.5, 5.5, 14, 6], "texture": "#0"},
+        "south": {"uv": [12.5, 5.5, 14, 6], "texture": "#0"},
+        "west": {"uv": [12.5, 5.5, 14, 6], "texture": "#0"}
+      }
+    },
+    {
+      "name": "octopus_ball",
+      "from": [2.35, 3, 2.65],
+      "to": [7.35, 6, 7.65],
+      "faces": {
+        "north": {"uv": [7, 4, 9.5, 5.5], "texture": "#0"},
+        "east": {"uv": [9.5, 4, 12, 5.5], "texture": "#0"},
+        "south": {"uv": [7, 5.5, 9.5, 7], "texture": "#0"},
+        "west": {"uv": [9.5, 4, 12, 5.5], "texture": "#0"},
+        "up": {"uv": [7, 1.5, 9.5, 4], "texture": "#0"},
+        "down": {"uv": [9.5, 1.5, 12, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "sauce_cap",
+      "from": [3.35, 6, 3.65],
+      "to": [6.35, 7, 6.65],
+      "faces": {
+        "north": {"uv": [12.5, 6, 14, 6.5], "texture": "#0"},
+        "east": {"uv": [14, 6, 15.5, 6.5], "texture": "#0"},
+        "south": {"uv": [12.5, 6, 14, 6.5], "texture": "#0"},
+        "west": {"uv": [14, 6, 15.5, 6.5], "texture": "#0"},
+        "up": {"uv": [11, 5.5, 12.5, 7], "texture": "#0"}
+      }
+    },
+    {
+      "name": "pentapus_bits",
+      "from": [5.6, 6, 6.65],
+      "to": [6.6, 7, 7.65],
+      "faces": {
+        "north": {"uv": [13.5, 0.5, 14, 1], "texture": "#0"},
+        "east": {"uv": [13.5, 1, 14, 1.5], "texture": "#0"},
+        "south": {"uv": [13.5, 0.5, 14, 1], "texture": "#0"},
+        "west": {"uv": [13.5, 1, 14, 1.5], "texture": "#0"},
+        "up": {"uv": [13.5, 1.5, 14, 2], "texture": "#0"}
+      }
+    },
+    {
+      "name": "bamboo_pick",
+      "from": [4.75, 6.95, 4.15],
+      "to": [5.75, 10.95, 5.15],
+      "rotation": {"angle": 22.5, "axis": "z", "origin": [5.25, 6.95, 4.65]},
+      "faces": {
+        "north": {"uv": [13, 0.5, 13.5, 2.5], "texture": "#0"},
+        "east": {"uv": [13, 0.5, 13.5, 2.5], "texture": "#0"},
+        "south": {"uv": [13, 0.5, 13.5, 2.5], "texture": "#0"},
+        "west": {"uv": [13, 0.5, 13.5, 2.5], "texture": "#0"},
+        "up": {"uv": [13.5, 2, 14, 2.5], "texture": "#0"},
+        "down": {"uv": [13, 0.5, 13.5, 1], "texture": "#0"}
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
+    "thirdperson_lefthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
+    "firstperson_righthand": {"rotation": [0, 45, 0], "scale": [0.4, 0.4, 0.4]},
+    "firstperson_lefthand": {"rotation": [0, -135, 0], "scale": [0.4, 0.4, 0.4]},
+    "ground": {"translation": [0, 3, 0], "scale": [0.25, 0.25, 0.25]},
+    "gui": {"rotation": [30, -135, 0], "translation": [0, 1.6, 0], "scale": [0.65, 0.65, 0.65]},
+    "fixed": {"scale": [0.5, 0.5, 0.5]}
+  },
+  "groups": [
+    {"name": "service", "origin": [8, 2, 8], "color": 0, "children": [0, 1, 2]},
+    {"name": "serving_3", "origin": [8, 2, 8], "color": 2, "children": [3, 4, 5, 6]},
+    {"name": "serving_4", "origin": [8, 2, 8], "color": 1, "children": [7, 8, 9, 10, 11]}
+  ]
+}

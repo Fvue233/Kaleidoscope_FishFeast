@@ -7,12 +7,16 @@
   "model_id": "kaleidoscope_fish_feast:tide/red_snapper",
   "result": [
     {
-      "count": 2,
+      "count": 4,
       "id": "kaleidoscope_fish_feast:fish_meat"
     },
     {
-      "count": 2,
+      "count": 1,
       "id": "kaleidoscope_fish_feast:fish_head"
+    },
+    {
+      "count": 2,
+      "id": "kaleidoscope_fish_feast:fish_bone"
     }
   ]
 }

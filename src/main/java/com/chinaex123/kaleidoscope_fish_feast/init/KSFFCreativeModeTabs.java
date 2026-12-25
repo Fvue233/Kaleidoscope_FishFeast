@@ -37,12 +37,21 @@ public interface KSFFCreativeModeTabs {
             event.accept(KSFFItems.FISH_SKIN.get());
             event.accept(KSFFItems.FISH_OFFAL.get());
             event.accept(KSFFItems.FISH_BALL.get());
+            event.accept(KSFFItems.STARFISH_ROE.get());
+            event.accept(KSFFItems.PENTAPUS_ARM.get());
+            event.accept(KSFFItems.JELLYFISH_RIBBONS.get());
+            event.accept(KSFFItems.CONCH_MEAT.get());
             event.accept(KSFFItems.RAW_BLACK_BEAN_FISH_HEAD.get());
             event.accept(KSFFItems.RAW_CHOP_BELL_PEPPER_FISH_HEAD.get());
             event.accept(KSFFItems.RAW_FISH_SIU_MAI.get());
             event.accept(KSFFItems.RAW_SCALLION_STEAMED_FISH.get());
             event.accept(KSFFItems.RAW_STEAMED_EGG_WITH_FISH_ROE.get());
+            event.accept(KSFFItems.RAW_STARFISH_ROE_CUSTARD.get());
             event.accept(KSFFItems.FISH_SIU_MAI.get());
+            event.accept(KSFFItems.BEDROCK_BUG_SKEWER.get());
+            event.accept(KSFFItems.INCANDESCENT_LARVA_SKEWER.get());
+            event.accept(KSFFItems.CANDIED_BEDROCK_BUG_SKEWER.get());
+            event.accept(KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER.get());
             event.accept(KSFFItems.FRYING_SKIMMER.get());
             event.accept(KSFFItems.DEEP_FRYER.get());
 
@@ -88,6 +97,15 @@ public interface KSFFCreativeModeTabs {
 
             // ==================== 联动 ====================
             event.accept(KSFFItems.SAUERKRAUT_FISH.get());
+            event.accept(KSFFItems.SUGAR_GLAZED_STARFISH.get());
+            event.accept(KSFFItems.STARFISH_ROE_CUSTARD.get());
+            event.accept(KSFFItems.TERIYAKI_PENTAPUS.get());
+            event.accept(KSFFItems.TAKOYAKI.get());
+            event.accept(KSFFItems.ICED_JELLYFISH_RIBBONS.get());
+            event.accept(KSFFItems.LUMINOUS_JELLYFISH_JELLY.get());
+            event.accept(KSFFItems.YOLK_BAKED_CONCH.get());
+            event.accept(KSFFItems.CONCH_FISH_SOUP.get());
+            event.accept(KSFFItems.PENTAPUS_JELLYFISH_PLATTER.get());
         }
     }
 

@@ -45,6 +45,7 @@ public final class KSFFCreativeSections {
     private static final List<Section> SECTIONS = List.of(
             /* 食材分区 */
             new Section("ingredients", () -> new ItemStack(KSFFItems.FISH_HEAD.get()), output -> {
+                // ==================== 食材 ====================
                 output.accept(KSFFItems.FISH_HEAD.get());
                 output.accept(KSFFItems.FISH_MEAT.get());
                 output.accept(KSFFItems.FISH_BONE.get());
@@ -52,12 +53,25 @@ public final class KSFFCreativeSections {
                 output.accept(KSFFItems.FISH_SKIN.get());
                 output.accept(KSFFItems.FISH_OFFAL.get());
                 output.accept(KSFFItems.FISH_BALL.get());
+                output.accept(KSFFItems.STARFISH_ROE.get());
+                output.accept(KSFFItems.PENTAPUS_ARM.get());
+                output.accept(KSFFItems.JELLYFISH_RIBBONS.get());
+                output.accept(KSFFItems.CONCH_MEAT.get());
+
+                // ==================== 待加工原料 ====================
                 output.accept(KSFFItems.RAW_BLACK_BEAN_FISH_HEAD.get());
                 output.accept(KSFFItems.RAW_CHOP_BELL_PEPPER_FISH_HEAD.get());
                 output.accept(KSFFItems.RAW_FISH_SIU_MAI.get());
                 output.accept(KSFFItems.RAW_SCALLION_STEAMED_FISH.get());
                 output.accept(KSFFItems.RAW_STEAMED_EGG_WITH_FISH_ROE.get());
+                output.accept(KSFFItems.RAW_STARFISH_ROE_CUSTARD.get());
+
+                // ==================== 小食与工具 ====================
                 output.accept(KSFFItems.FISH_SIU_MAI.get());
+                output.accept(KSFFItems.BEDROCK_BUG_SKEWER.get());
+                output.accept(KSFFItems.INCANDESCENT_LARVA_SKEWER.get());
+                output.accept(KSFFItems.CANDIED_BEDROCK_BUG_SKEWER.get());
+                output.accept(KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER.get());
                 output.accept(KSFFItems.FRYING_SKIMMER.get());
                 output.accept(KSFFItems.DEEP_FRYER.get());
             }),
@@ -101,6 +115,15 @@ public final class KSFFCreativeSections {
 
                 // ==================== 联动 ====================
                 output.accept(KSFFItems.SAUERKRAUT_FISH.get());
+                output.accept(KSFFItems.SUGAR_GLAZED_STARFISH.get());
+                output.accept(KSFFItems.STARFISH_ROE_CUSTARD.get());
+                output.accept(KSFFItems.TERIYAKI_PENTAPUS.get());
+                output.accept(KSFFItems.TAKOYAKI.get());
+                output.accept(KSFFItems.ICED_JELLYFISH_RIBBONS.get());
+                output.accept(KSFFItems.LUMINOUS_JELLYFISH_JELLY.get());
+                output.accept(KSFFItems.YOLK_BAKED_CONCH.get());
+                output.accept(KSFFItems.CONCH_FISH_SOUP.get());
+                output.accept(KSFFItems.PENTAPUS_JELLYFISH_PLATTER.get());
             }));
 
     /** 当前激活的分区下标，默认全选。 */

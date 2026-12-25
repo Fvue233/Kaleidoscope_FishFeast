@@ -7,11 +7,15 @@
   "model_id": "kaleidoscope_fish_feast:tide/sand_tiger_shark",
   "result": [
     {
-      "count": 3,
+      "count": 6,
       "id": "kaleidoscope_fish_feast:fish_meat"
     },
     {
       "count": 1,
+      "id": "kaleidoscope_fish_feast:fish_head"
+    },
+    {
+      "count": 3,
       "id": "kaleidoscope_fish_feast:fish_bone"
     },
     {

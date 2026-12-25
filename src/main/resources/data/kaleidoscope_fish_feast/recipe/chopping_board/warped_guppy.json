@@ -12,19 +12,19 @@
     },
     {
       "count": 1,
-      "id": "kaleidoscope_fish_feast:fish_offal"
-    },
-    {
-      "count": 1,
       "id": "kaleidoscope_fish_feast:fish_head"
     },
     {
-      "count": 2,
+      "count": 1,
       "id": "kaleidoscope_fish_feast:fish_bone"
     },
     {
       "count": 1,
       "id": "kaleidoscope_fish_feast:fish_skin"
+    },
+    {
+      "count": 1,
+      "id": "kaleidoscope_fish_feast:fish_offal"
     }
   ]
 }

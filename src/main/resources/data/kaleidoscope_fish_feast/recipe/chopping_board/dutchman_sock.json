@@ -7,24 +7,24 @@
   "model_id": "kaleidoscope_fish_feast:tide/dutchman_sock",
   "result": [
     {
-      "count": 2,
+      "count": 1,
       "id": "kaleidoscope_fish_feast:fish_meat"
     },
     {
       "count": 1,
-      "id": "kaleidoscope_fish_feast:fish_offal"
-    },
-    {
-      "count": 2,
       "id": "kaleidoscope_fish_feast:fish_head"
     },
     {
-      "count": 2,
+      "count": 1,
       "id": "kaleidoscope_fish_feast:fish_bone"
     },
     {
       "count": 1,
       "id": "kaleidoscope_fish_feast:fish_skin"
+    },
+    {
+      "count": 1,
+      "id": "kaleidoscope_fish_feast:fish_offal"
     }
   ]
 }

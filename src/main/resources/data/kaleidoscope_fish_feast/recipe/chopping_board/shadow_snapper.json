@@ -7,8 +7,12 @@
   "model_id": "kaleidoscope_fish_feast:tide/shadow_snapper",
   "result": [
     {
-      "count": 1,
+      "count": 3,
       "id": "kaleidoscope_fish_feast:fish_meat"
+    },
+    {
+      "count": 1,
+      "id": "kaleidoscope_fish_feast:fish_head"
     },
     {
       "count": 2,

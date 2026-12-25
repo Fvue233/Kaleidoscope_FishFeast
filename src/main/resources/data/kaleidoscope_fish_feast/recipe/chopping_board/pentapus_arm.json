@@ -1,0 +1,12 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "ingredient": {
+    "item": "tide:pentapus"
+  },
+  "cut_count": 4,
+  "model_id": "kaleidoscope_fish_feast:pentapus",
+  "result": {
+    "count": 3,
+    "id": "kaleidoscope_fish_feast:pentapus_arm"
+  }
+}
