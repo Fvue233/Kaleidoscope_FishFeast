@@ -162,5 +162,6 @@
   "message.kaleidoscope_fish_feast.deep_fryer.need_container": "Hold a container to take out the result",
   "_comment.jade": "Jade Tooltips",
   "config.jade.plugin_kaleidoscope_fish_feast.deep_fryer_oil": "Deep Fryer Oil",
-  "jade.kaleidoscope_fish_feast.deep_fryer.oil": "Oil: %d / %d mB"
+  "jade.kaleidoscope_fish_feast.deep_fryer.oil": "Oil: %d / %d mB",
+  "tooltip.kaleidoscope_fish_feast.deep_fryer": "Must be placed on a heat source. Add oil, place the food to be fried, then take it out."
 }

@@ -162,5 +162,6 @@
   "message.kaleidoscope_fish_feast.deep_fryer.need_container": "需手持容器取出成品",
   "_comment.jade": "Jade 提示",
   "config.jade.plugin_kaleidoscope_fish_feast.deep_fryer_oil": "油炸锅油量",
-  "jade.kaleidoscope_fish_feast.deep_fryer.oil": "油量：%d / %d mB"
+  "jade.kaleidoscope_fish_feast.deep_fryer.oil": "油量：%d / %d mB",
+  "tooltip.kaleidoscope_fish_feast.deep_fryer": "需置于热源之上，依次放入油脂、需油炸食物、取出"
 }

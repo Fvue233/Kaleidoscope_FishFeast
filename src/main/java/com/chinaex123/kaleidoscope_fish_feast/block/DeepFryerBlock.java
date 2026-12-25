@@ -3,16 +3,21 @@ package com.chinaex123.kaleidoscope_fish_feast.block;
 import com.chinaex123.kaleidoscope_fish_feast.blockentity.DeepFryerBlockEntity;
 import com.chinaex123.kaleidoscope_fish_feast.crafting.recipe.KSFFFryingRecipe;
 import com.chinaex123.kaleidoscope_fish_feast.init.KSFFBlockEntityTypes;
+import com.chinaex123.kaleidoscope_fish_feast.init.KSFFItems;
 import com.chinaex123.kaleidoscope_fish_feast.init.KSFFRecipes;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen.StockpotBlock;
+import com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.mojang.serialization.MapCodec;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
@@ -81,15 +86,14 @@ public class DeepFryerBlock extends StockpotBlock {
             SingleRecipeInput input = new SingleRecipeInput(stack);
             for (RecipeHolder<KSFFFryingRecipe> holder : level.getRecipeManager().getAllRecipesFor(KSFFRecipes.FRYING_TYPE)) {
                 KSFFFryingRecipe recipe = holder.value();
-                if (recipe.matches(input, level)) {
                     if (be.getOil() < recipe.oilCost()) {
                         player.displayClientMessage(Component.translatable(
                                 "message.kaleidoscope_fish_feast.deep_fryer.no_oil", recipe.oilCost()), true);
                     } else {
-                        be.setItem(0, stack.split(1));
+                        // 最多放入 6 个
+                        be.setItem(0, stack.split(6));
                     }
                     return ItemInteractionResult.SUCCESS;
-                }
             }
         }
         player.displayClientMessage(Component.translatable(
@@ -98,17 +102,32 @@ public class DeepFryerBlock extends StockpotBlock {
     }
 
     @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context,
+                                List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable("tooltip.kaleidoscope_fish_feast.deep_fryer")
+                .withStyle(ChatFormatting.GRAY));
+    }
+
+    @Override
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder lootParamsBuilder) {
-        List<ItemStack> drops = new ArrayList<>(super.getDrops(state, lootParamsBuilder));
+        List<ItemStack> drops = new ArrayList<>();
+
+        // 油炸锅本身不再掉落，改为归还厨锅 + 漏勺
+        drops.add(new ItemStack(ModBlocks.STOCKPOT.get().asItem()));
+        drops.add(new ItemStack(KSFFItems.FRYING_SKIMMER.get()));
+
         BlockEntity be = lootParamsBuilder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
         if (be instanceof DeepFryerBlockEntity fryer) {
+            // 容器内的物品
             for (int i = 0; i < fryer.getContainerSize(); i++) {
                 ItemStack stack = fryer.getItem(i);
                 if (!stack.isEmpty()) {
                     drops.add(stack.copy());
                 }
             }
+            // 待掉落物（成品/残留）
             drops.addAll(fryer.getPendingDrops());
+            // 剩余油量换算成油桶
             int servings = (fryer.getOil() + DeepFryerBlockEntity.OIL_PER_SERVING - 1)
                     / DeepFryerBlockEntity.OIL_PER_SERVING;
             if (servings > 0) {

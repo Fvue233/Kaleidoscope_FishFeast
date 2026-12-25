@@ -1,0 +1,23 @@
+{
+  "type": "kaleidoscope_fish_feast:frying",
+  "ingredient": [{
+    "item": "kaleidoscope_fish_feast:fish_meat"
+  },{
+    "item": "kaleidoscope_fish_feast:fish_meat"
+  },{
+    "item": "kaleidoscope_fish_feast:fish_meat"
+  },{
+    "item": "kaleidoscope_fish_feast:fish_meat"
+  }],
+  "result": {
+    "id": "kaleidoscope_fish_feast:fish_tempura",
+    "count": 1
+  },
+  "oil_cost": 100,
+  "duration": 200,
+  "requires_container": true,
+  "container": {
+    "item": "minecraft:bowl"
+  },
+  "extra_outputs": []
+}

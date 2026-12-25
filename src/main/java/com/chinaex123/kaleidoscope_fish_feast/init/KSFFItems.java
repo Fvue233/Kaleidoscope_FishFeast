@@ -1,6 +1,7 @@
 package com.chinaex123.kaleidoscope_fish_feast.init;
 
 import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
+import com.chinaex123.kaleidoscope_fish_feast.item.FryingSkimmerItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.BowlFoodBlockItem;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
@@ -54,7 +55,7 @@ public interface KSFFItems {
             () -> new Item(new Item.Properties().food(KSFFFoods.SIU_MAI)));
     /** 油炸漏网 */
     DeferredItem<Item> FRYING_SKIMMER = ITEMS.register("frying_skimmer",
-            () -> new Item(new Item.Properties()));
+            () -> new FryingSkimmerItem(new Item.Properties()));
     /** 油炸锅 */
     DeferredItem<BlockItem> DEEP_FRYER = ITEMS.register("deep_fryer",
             () -> new BlockItem(KSFFBlocks.DEEP_FRYER.get(), new Item.Properties()));
