@@ -1,25 +1,42 @@
+# 森罗物语：鱼宴 · Kaleidoscope Fish Feast
 
-Installation information
-=======
+把 Tide 的鱼变成一桌宴席：从砧板分切到热锅、汤锅、蒸锅与油炸锅，覆盖传统鱼菜与深海联动料理。
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+## 环境要求
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+| 项目 | 版本 |
+| --- | --- |
+| Minecraft | 1.21.1 |
+| NeoForge | 21.1.268+ |
+| Java | 21 |
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+**必需前置：**
+- Kaleidoscope Cookery ≥ 1.7.0
+- Tide ≥ 2.1.0
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+推荐搭配 JEI、Jade（已做兼容适配）。
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+## 主要内容
+
+- **食材处理**：鱼头、鱼肉、鱼骨、鱼籽、鱼皮、鱼杂、鱼丸；砧板按鱼体型分六档产出鱼肉与鱼骨。
+- **烹饪方式**：铁锅、汤锅、蒸锅、油炸锅，共 160 余条配方；成菜可放置为可逐口食用的食物方块，吃完归还碗。
+- **油炸锅**：需置于热源上，依次加入油脂与食材，手持容器取出；支持油炸漏网、油量 HUD（默认关闭，可在客户端配置开启）与 JEI 配方展示。
+- **深海联动**：海星籽、章鱼足、水母丝、海螺肉、虫串与糖葫芦，以及 9 道深海主题菜品。
+- **创造物品栏**：独立的「森罗物语：鱼宴」分页，分「食材 / 食物」两区，按住 Shift 可多选分类。
+
+## 安装
+
+将本模组与上述必需前置一同放入 `mods` 文件夹即可。
+
+## 开发
+
+```bash
+./gradlew build      # 构建
+./gradlew runData    # 重新生成 src/generated/resources 中的标签与配方
+```
+
+## 许可
+
+代码与素材均为 All Rights Reserved，详见 [LICENSE.md](LICENSE.md)。
+
+作者：ChinaEX123、Fvue233
