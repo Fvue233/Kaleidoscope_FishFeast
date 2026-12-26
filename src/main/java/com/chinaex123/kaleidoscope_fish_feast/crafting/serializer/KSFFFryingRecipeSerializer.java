@@ -1,6 +1,8 @@
 package com.chinaex123.kaleidoscope_fish_feast.crafting.serializer;
 
+import com.chinaex123.kaleidoscope_fish_feast.blockentity.DeepFryerBlockEntity;
 import com.chinaex123.kaleidoscope_fish_feast.crafting.recipe.KSFFFryingRecipe;
+import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -26,7 +28,17 @@ public class KSFFFryingRecipeSerializer implements RecipeSerializer<KSFFFryingRe
     /** 默认耗油量（mB）。 */
     public static final int DEFAULT_OIL_COST = 50;
     /** 默认油炸时长（刻）。 */
-    public static final int DEFAULT_DURATION = 40;
+    public static final int DEFAULT_DURATION = KSFFFryingRecipe.CHECK_DELAY_TICKS;
+
+    // 旧版 ingredient 的数组表示同一格的多个候选项，不能拆成多份原料。
+    private static final MapCodec<List<Ingredient>> INGREDIENTS = Codec.mapEither(
+            Ingredient.CODEC_NONEMPTY.listOf(1, KSFFFryingRecipe.MAX_INGREDIENTS).fieldOf("ingredients"),
+            Ingredient.CODEC_NONEMPTY.fieldOf("ingredient")
+    ).xmap(value -> value.map(list -> list, List::of),
+            list -> list.size() == 1 ? Either.right(list.getFirst()) : Either.left(list));
+
+    private static final StreamCodec<RegistryFriendlyByteBuf, List<Ingredient>> INGREDIENTS_STREAM_CODEC =
+            Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list(KSFFFryingRecipe.MAX_INGREDIENTS));
 
     /** 概率额外产出的编解码器。 */
     private static final MapCodec<KSFFFryingRecipe.ChanceOutput> CHANCE_OUTPUT_CODEC =
@@ -44,9 +56,10 @@ public class KSFFFryingRecipeSerializer implements RecipeSerializer<KSFFFryingRe
 
     /** 配方数据编解码器。 */
     private static final MapCodec<KSFFFryingRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            Ingredient.CODEC.fieldOf("ingredient").forGetter(KSFFFryingRecipe::ingredient),
+            INGREDIENTS.forGetter(KSFFFryingRecipe::ingredients),
             ItemStack.CODEC.fieldOf("result").forGetter(KSFFFryingRecipe::result),
-            Codec.INT.optionalFieldOf("oil_cost", DEFAULT_OIL_COST).forGetter(KSFFFryingRecipe::oilCost),
+            Codec.intRange(0, DeepFryerBlockEntity.MAX_OIL).optionalFieldOf("oil_cost", DEFAULT_OIL_COST)
+                    .forGetter(KSFFFryingRecipe::oilCost),
             Codec.INT.optionalFieldOf("duration", DEFAULT_DURATION).forGetter(KSFFFryingRecipe::duration),
             Codec.BOOL.optionalFieldOf("requires_container", false).forGetter(KSFFFryingRecipe::requiresContainer),
             Ingredient.CODEC.optionalFieldOf("container", Ingredient.of(Items.BOWL)).forGetter(KSFFFryingRecipe::container),
@@ -58,7 +71,7 @@ public class KSFFFryingRecipeSerializer implements RecipeSerializer<KSFFFryingRe
             new StreamCodec<>() {
                 @Override
                 public void encode(RegistryFriendlyByteBuf buf, KSFFFryingRecipe recipe) {
-                    Ingredient.CONTENTS_STREAM_CODEC.encode(buf, recipe.ingredient());
+                    INGREDIENTS_STREAM_CODEC.encode(buf, recipe.ingredients());
                     ItemStack.STREAM_CODEC.encode(buf, recipe.result());
                     buf.writeVarInt(recipe.oilCost());
                     buf.writeVarInt(recipe.duration());
@@ -70,7 +83,7 @@ public class KSFFFryingRecipeSerializer implements RecipeSerializer<KSFFFryingRe
                 @Override
                 public KSFFFryingRecipe decode(RegistryFriendlyByteBuf buf) {
                     return new KSFFFryingRecipe(
-                            Ingredient.CONTENTS_STREAM_CODEC.decode(buf),
+                            INGREDIENTS_STREAM_CODEC.decode(buf),
                             ItemStack.STREAM_CODEC.decode(buf),
                             buf.readVarInt(),
                             buf.readVarInt(),

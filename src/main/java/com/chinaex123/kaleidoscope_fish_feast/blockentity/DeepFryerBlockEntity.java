@@ -1,7 +1,6 @@
 package com.chinaex123.kaleidoscope_fish_feast.blockentity;
 
 import com.chinaex123.kaleidoscope_fish_feast.crafting.recipe.KSFFFryingRecipe;
-import com.chinaex123.kaleidoscope_fish_feast.crafting.serializer.KSFFFryingRecipeSerializer;
 import com.chinaex123.kaleidoscope_fish_feast.init.KSFFBlockEntityTypes;
 import com.chinaex123.kaleidoscope_fish_feast.init.KSFFRecipes;
 import net.minecraft.core.BlockPos;
@@ -9,6 +8,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -16,38 +16,38 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class DeepFryerBlockEntity extends BlockEntity implements Container {
 
     public static final int MAX_OIL = 1000;
     public static final int OIL_PER_SERVING = 125;
-    private static final int INPUT_SLOT = 0;
-    private static final int RESULT_SLOT = 1;
+    private static final int RESULT_SLOT = KSFFFryingRecipe.MAX_INGREDIENTS;
 
-    private final NonNullList<ItemStack> items = NonNullList.withSize(2, ItemStack.EMPTY);
+    // 0 至 8 各放一件原料，9 只存放成品。
+    private final NonNullList<ItemStack> items = NonNullList.withSize(RESULT_SLOT + 1, ItemStack.EMPTY);
+    private final List<ItemStack> inputs = this.items.subList(0, RESULT_SLOT);
+    private final List<ItemStack> pendingDrops = new ArrayList<>();
     private int oil;
     private int progress;
     private int duration;
-    private final List<ItemStack> pendingDrops = new ArrayList<>();
+    private int requiredOil;
     private boolean resultRequiresContainer;
     private Ingredient resultContainer = Ingredient.EMPTY;
 
     public DeepFryerBlockEntity(BlockPos pos, BlockState state) {
-        super((BlockEntityType<?>) KSFFBlockEntityTypes.DEEP_FRYER.get(), pos, state);
+        super(KSFFBlockEntityTypes.DEEP_FRYER.get(), pos, state);
     }
 
     @Override
@@ -55,7 +55,7 @@ public class DeepFryerBlockEntity extends BlockEntity implements Container {
         super.setChanged();
         if (this.level != null && !this.level.isClientSide) {
             BlockState state = this.getBlockState();
-            this.level.sendBlockUpdated(this.worldPosition, state, state, net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+            this.level.sendBlockUpdated(this.worldPosition, state, state, Block.UPDATE_CLIENTS);
         }
     }
 
@@ -63,9 +63,16 @@ public class DeepFryerBlockEntity extends BlockEntity implements Container {
         return this.oil;
     }
 
+    public int getRequiredOil() {
+        return this.requiredOil;
+    }
+
     public void setOil(int amount) {
-        this.oil = Math.clamp(amount, 0, MAX_OIL);
-        this.setChanged();
+        int next = Math.clamp(amount, 0, MAX_OIL);
+        if (this.oil != next) {
+            this.oil = next;
+            this.setChanged();
+        }
     }
 
     public int addOil(int amount) {
@@ -74,8 +81,19 @@ public class DeepFryerBlockEntity extends BlockEntity implements Container {
         return this.oil - before;
     }
 
-    public ItemStack getInput() {
-        return this.items.get(INPUT_SLOT);
+    public int getIngredientCount() {
+        return (int) this.inputs.stream().filter(stack -> !stack.isEmpty()).count();
+    }
+
+    /** 只复制一件，调用方在成功后再扣除手持物。 */
+    public boolean addIngredient(ItemStack stack) {
+        for (int i = 0; i < RESULT_SLOT; i++) {
+            if (this.canPlaceItem(i, stack)) {
+                this.setItem(i, stack);
+                return true;
+            }
+        }
+        return false;
     }
 
     public ItemStack getResult() {
@@ -91,61 +109,62 @@ public class DeepFryerBlockEntity extends BlockEntity implements Container {
     }
 
     public boolean hasResult() {
-        return !this.items.get(RESULT_SLOT).isEmpty();
+        return !this.getResult().isEmpty();
+    }
+
+    private void resetTimer() {
+        this.progress = 0;
+        this.requiredOil = 0;
+        this.duration = this.hasResult() || this.isEmpty() ? 0 : KSFFFryingRecipe.CHECK_DELAY_TICKS;
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, DeepFryerBlockEntity be) {
-        if (level.isClientSide) {
+        if (level.isClientSide || be.duration == 0 || be.hasResult() || be.oil < be.requiredOil) {
             return;
         }
-        if (be.getInput().isEmpty()) {
-            be.progress = 0;
-            be.duration = 0;
-            return;
-        }
-        if (be.hasResult()) {
-            return;
-        }
-        KSFFFryingRecipe recipe = be.findRecipe(level);
-        if (recipe == null || be.oil < recipe.oilCost()) {
-            be.progress = 0;
-            be.duration = 0;
-            return;
-        }
-        be.duration = recipe.duration();
-        be.progress++;
-        if (be.progress >= Math.max(1, recipe.duration())) {
-            be.progress = 0;
-            be.duration = 0;
-            be.oil -= recipe.oilCost();
-            be.items.get(INPUT_SLOT).shrink(1);
-            be.items.set(RESULT_SLOT, recipe.result().copy());
-            be.resultRequiresContainer = recipe.requiresContainer();
-            be.resultContainer = recipe.container();
-            be.pendingDrops.clear();
-            be.pendingDrops.addAll(recipe.rollExtraOutputs(level.random));
-            be.setChanged();
-        }
-    }
-
-    public static void clientTick(Level level, BlockPos pos, BlockState state, DeepFryerBlockEntity be) {
-        if (!be.hasResult() && !be.getInput().isEmpty() && be.duration <= 0) {
-            be.duration = KSFFFryingRecipeSerializer.DEFAULT_DURATION;
-        }
-    }
-
-    public KSFFFryingRecipe findRecipe(Level level) {
-        ItemStack input = this.getInput();
-        if (input.isEmpty()) {
-            return null;
-        }
-        SingleRecipeInput recipeInput = new SingleRecipeInput(input);
-        for (RecipeHolder<KSFFFryingRecipe> holder : level.getRecipeManager().getAllRecipesFor(KSFFRecipes.FRYING_TYPE)) {
-            if (holder.value().matches(recipeInput, level)) {
-                return holder.value();
+        // 仅在原料变化时重新计时。补油、空手查看和满锅时的点击不影响倒计时。
+        if (be.progress < be.duration) {
+            be.progress++;
+            if (be.progress < be.duration) {
+                level.blockEntityChanged(pos);
+                return;
             }
         }
-        return null;
+        be.checkRecipe(level);
+    }
+
+    private void checkRecipe(Level level) {
+        KSFFFryingRecipe.Input input = new KSFFFryingRecipe.Input(
+                this.inputs.stream().filter(stack -> !stack.isEmpty()).toList());
+        if (input.isEmpty()) {
+            this.resetTimer();
+            return;
+        }
+        KSFFFryingRecipe recipe = level.getRecipeManager().getRecipeFor(KSFFRecipes.FRYING_TYPE.get(), input, level)
+                .map(RecipeHolder::value).orElse(null);
+        if (recipe != null) {
+            this.requiredOil = recipe.oilCost();
+            this.duration = recipe.totalTicks();
+            // 匹配成功但缺油时保留整锅原料，补足油后再结算。
+            if (this.oil < this.requiredOil || this.progress < this.duration) {
+                this.setChanged();
+                return;
+            }
+        }
+
+        this.clearResultData();
+        if (recipe == null) {
+            this.items.set(RESULT_SLOT, new ItemStack(Items.BONE_MEAL));
+        } else {
+            this.items.set(RESULT_SLOT, recipe.assemble(input, level.registryAccess()));
+            this.oil -= this.requiredOil;
+            this.resultRequiresContainer = recipe.requiresContainer();
+            this.resultContainer = recipe.container();
+            this.pendingDrops.addAll(recipe.rollExtraOutputs(level.random));
+        }
+        this.inputs.replaceAll(stack -> ItemStack.EMPTY);
+        this.resetTimer();
+        this.setChanged();
     }
 
     public List<ItemStack> getPendingDrops() {
@@ -157,23 +176,27 @@ public class DeepFryerBlockEntity extends BlockEntity implements Container {
             return false;
         }
         if (this.resultRequiresContainer) {
-            ItemStack held = player.getItemBySlot(hand == InteractionHand.OFF_HAND
-                    ? EquipmentSlot.OFFHAND : EquipmentSlot.MAINHAND);
+            ItemStack held = player.getItemInHand(hand);
             if (!this.resultContainer.test(held)) {
                 return false;
             }
-            held.shrink(1);
+            held.consume(1, player);
         }
         giveToPlayer(player, this.getResult().copy());
         for (ItemStack drop : this.pendingDrops) {
             giveToPlayer(player, drop.copy());
         }
+        this.items.set(RESULT_SLOT, ItemStack.EMPTY);
+        this.clearResultData();
+        this.resetTimer();
+        this.setChanged();
+        return true;
+    }
+
+    private void clearResultData() {
         this.pendingDrops.clear();
         this.resultRequiresContainer = false;
         this.resultContainer = Ingredient.EMPTY;
-        this.items.set(RESULT_SLOT, ItemStack.EMPTY);
-        this.setChanged();
-        return true;
     }
 
     private static void giveToPlayer(Player player, ItemStack stack) {
@@ -189,7 +212,19 @@ public class DeepFryerBlockEntity extends BlockEntity implements Container {
 
     @Override
     public int getMaxStackSize() {
-        return 64;
+        return 1;
+    }
+
+    @Override
+    public boolean canPlaceItem(int index, ItemStack stack) {
+        return index >= 0 && index < RESULT_SLOT && !this.hasResult()
+                && this.items.get(index).isEmpty() && KSFFFryingRecipe.isValidIngredient(stack);
+    }
+
+    @Override
+    public boolean canTakeItem(Container target, int index, ItemStack stack) {
+        // 需要容器或附带副产物时，由玩家一次性取走。
+        return index == RESULT_SLOT && !this.resultRequiresContainer && this.pendingDrops.isEmpty();
     }
 
     @Override
@@ -206,6 +241,7 @@ public class DeepFryerBlockEntity extends BlockEntity implements Container {
     public ItemStack removeItem(int index, int amount) {
         ItemStack stack = ContainerHelper.removeItem(this.items, index, amount);
         if (!stack.isEmpty()) {
+            this.onItemRemoved(index);
             this.setChanged();
         }
         return stack;
@@ -213,39 +249,59 @@ public class DeepFryerBlockEntity extends BlockEntity implements Container {
 
     @Override
     public ItemStack removeItemNoUpdate(int index) {
-        return ContainerHelper.takeItem(this.items, index);
+        ItemStack stack = ContainerHelper.takeItem(this.items, index);
+        if (!stack.isEmpty()) {
+            this.onItemRemoved(index);
+        }
+        return stack;
+    }
+
+    private void onItemRemoved(int index) {
+        if (index == RESULT_SLOT && !this.hasResult()) {
+            this.clearResultData();
+        }
+        this.resetTimer();
     }
 
     @Override
     public void setItem(int index, ItemStack stack) {
-        if (index < 0 || index >= this.items.size()) {
-            return;
+        if (stack.isEmpty()) {
+            if (!this.removeItemNoUpdate(index).isEmpty()) {
+                this.setChanged();
+            }
+        } else if (this.canPlaceItem(index, stack)) {
+            this.items.set(index, stack.copyWithCount(1));
+            this.resetTimer();
+            this.setChanged();
         }
-        this.items.set(index, stack);
-        this.setChanged();
     }
 
     @Override
     public void clearContent() {
-        Collections.fill(this.items, ItemStack.EMPTY);
+        this.items.clear();
+        this.clearResultData();
+        this.resetTimer();
         this.setChanged();
     }
 
     @Override
     public boolean stillValid(Player player) {
-        return this.level != null && this.level.getBlockEntity(this.worldPosition) == this
-                && player.canInteractWithBlock(this.worldPosition, 4.0);
+        return Container.stillValidBlockEntity(this, player);
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        tag.putInt("InputSlots", RESULT_SLOT);
         tag.putInt("Oil", this.oil);
         tag.putInt("Progress", this.progress);
         tag.putInt("Duration", this.duration);
+        tag.putInt("RequiredOil", this.requiredOil);
         tag.putBoolean("ResultRequiresContainer", this.resultRequiresContainer);
-        Ingredient.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, this.resultContainer)
-                .result().ifPresent(encoded -> tag.put("ResultContainer", encoded));
+        if (this.resultRequiresContainer) {
+            Ingredient.CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), this.resultContainer)
+                    .result().ifPresent(encoded -> tag.put("ResultContainer", encoded));
+        }
         ContainerHelper.saveAllItems(tag, this.items, registries);
         ListTag drops = new ListTag();
         for (ItemStack stack : this.pendingDrops) {
@@ -258,18 +314,38 @@ public class DeepFryerBlockEntity extends BlockEntity implements Container {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.oil = Math.clamp(tag.getInt("Oil"), 0, MAX_OIL);
-        this.progress = tag.getInt("Progress");
-        this.duration = tag.getInt("Duration");
-        this.resultRequiresContainer = tag.getBoolean("ResultRequiresContainer");
-        this.resultContainer = tag.contains("ResultContainer")
-                ? Ingredient.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE, tag.get("ResultContainer"))
-                        .result().orElse(Ingredient.EMPTY)
-                : Ingredient.EMPTY;
+        this.items.clear();
+        this.clearResultData();
         ContainerHelper.loadAllItems(tag, this.items, registries);
-        this.pendingDrops.clear();
+        this.resultRequiresContainer = tag.getBoolean("ResultRequiresContainer");
+        if (this.resultRequiresContainer && tag.contains("ResultContainer")) {
+            this.resultContainer = Ingredient.CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE),
+                    tag.get("ResultContainer")).result().orElse(Ingredient.EMPTY);
+        }
         ListTag drops = tag.getList("PendingDrops", Tag.TAG_COMPOUND);
         for (int i = 0; i < drops.size(); i++) {
             this.pendingDrops.add(ItemStack.parseOptional(registries, drops.getCompound(i)));
+        }
+
+        if (!tag.contains("InputSlots")) {
+            // 旧存档中槽 1 是成品。旧版一次塞入的整叠物品原样退回，避免误炸成骨粉。
+            this.items.set(RESULT_SLOT, ContainerHelper.takeItem(this.items, 1));
+            ItemStack old = this.items.get(0);
+            if (!old.isEmpty() && (old.getCount() > 1 || !KSFFFryingRecipe.isValidIngredient(old))) {
+                this.items.set(0, ItemStack.EMPTY);
+                if (this.hasResult()) {
+                    this.pendingDrops.add(old);
+                } else {
+                    this.items.set(RESULT_SLOT, old);
+                }
+            }
+            this.resetTimer();
+        } else if (this.hasResult() || this.isEmpty()) {
+            this.resetTimer();
+        } else {
+            this.duration = Math.max(KSFFFryingRecipe.CHECK_DELAY_TICKS, tag.getInt("Duration"));
+            this.progress = Math.clamp(tag.getInt("Progress"), 0, this.duration);
+            this.requiredOil = Math.clamp(tag.getInt("RequiredOil"), 0, MAX_OIL);
         }
     }
 

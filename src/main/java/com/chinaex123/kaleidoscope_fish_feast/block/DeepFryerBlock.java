@@ -4,7 +4,6 @@ import com.chinaex123.kaleidoscope_fish_feast.blockentity.DeepFryerBlockEntity;
 import com.chinaex123.kaleidoscope_fish_feast.crafting.recipe.KSFFFryingRecipe;
 import com.chinaex123.kaleidoscope_fish_feast.init.KSFFBlockEntityTypes;
 import com.chinaex123.kaleidoscope_fish_feast.init.KSFFItems;
-import com.chinaex123.kaleidoscope_fish_feast.init.KSFFRecipes;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen.StockpotBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
@@ -18,8 +17,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -50,8 +47,7 @@ public class DeepFryerBlock extends StockpotBlock {
     public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                             BlockEntityType<T> blockEntityType) {
         if (level.isClientSide) {
-            return createTickerHelper(blockEntityType, KSFFBlockEntityTypes.DEEP_FRYER.get(),
-                    DeepFryerBlockEntity::clientTick);
+            return null;
         }
         return createTickerHelper(blockEntityType, KSFFBlockEntityTypes.DEEP_FRYER.get(),
                 DeepFryerBlockEntity::tick);
@@ -63,41 +59,40 @@ public class DeepFryerBlock extends StockpotBlock {
         if (!(level.getBlockEntity(pos) instanceof DeepFryerBlockEntity be)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
+        if (hand == InteractionHand.MAIN_HAND && stack.isEmpty() && player.getOffhandItem().is(ModItems.OIL.get())) {
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        }
         if (level.isClientSide) {
             return ItemInteractionResult.SUCCESS;
         }
-        if (be.hasResult()) {
-            if (be.takeResult(player, hand)) {
-                return ItemInteractionResult.SUCCESS;
+        // 油脂只走加油分支。即使油已满或锅里有成品，也不能拿它投料或取餐。
+        if (stack.is(ModItems.OIL.get())) {
+            if (be.addOil(DeepFryerBlockEntity.OIL_PER_SERVING) > 0) {
+                stack.consume(1, player);
             }
-            player.displayClientMessage(Component.translatable(
-                    "message.kaleidoscope_fish_feast.deep_fryer.need_container"), true);
+        } else if (be.hasResult()) {
+            if (!be.takeResult(player, hand)) {
+                player.displayClientMessage(Component.translatableWithFallback(
+                        "message.kaleidoscope_fish_feast.deep_fryer.need_container", "请手持配方所需的容器取餐"), true);
+            }
+            return ItemInteractionResult.SUCCESS;
+        } else if (hand == InteractionHand.MAIN_HAND && !stack.isEmpty()) {
+            if (be.addIngredient(stack)) {
+                stack.consume(1, player);
+            }
+            player.displayClientMessage(Component.translatableWithFallback(
+                    "message.kaleidoscope_fish_feast.deep_fryer.ingredients", "锅中原料 %s/%s",
+                    be.getIngredientCount(), KSFFFryingRecipe.MAX_INGREDIENTS), true);
             return ItemInteractionResult.SUCCESS;
         }
-        if (hand == InteractionHand.MAIN_HAND && stack.is(ModItems.OIL.get())
-                && be.getOil() < DeepFryerBlockEntity.MAX_OIL) {
-            be.addOil(DeepFryerBlockEntity.OIL_PER_SERVING);
-            stack.shrink(1);
-            player.displayClientMessage(Component.translatable(
-                    "message.kaleidoscope_fish_feast.deep_fryer.oil", be.getOil(), DeepFryerBlockEntity.MAX_OIL), true);
-            return ItemInteractionResult.SUCCESS;
+        if (be.getOil() < be.getRequiredOil()) {
+            player.displayClientMessage(Component.translatableWithFallback(
+                    "message.kaleidoscope_fish_feast.deep_fryer.no_oil", "油量不足，本锅需要 %s mB", be.getRequiredOil()), true);
+        } else {
+            player.displayClientMessage(Component.translatableWithFallback(
+                    "message.kaleidoscope_fish_feast.deep_fryer.oil", "油量 %s/%s mB",
+                    be.getOil(), DeepFryerBlockEntity.MAX_OIL), true);
         }
-        if (hand == InteractionHand.MAIN_HAND && !stack.isEmpty() && be.getInput().isEmpty()) {
-            SingleRecipeInput input = new SingleRecipeInput(stack);
-            for (RecipeHolder<KSFFFryingRecipe> holder : level.getRecipeManager().getAllRecipesFor(KSFFRecipes.FRYING_TYPE)) {
-                KSFFFryingRecipe recipe = holder.value();
-                    if (be.getOil() < recipe.oilCost()) {
-                        player.displayClientMessage(Component.translatable(
-                                "message.kaleidoscope_fish_feast.deep_fryer.no_oil", recipe.oilCost()), true);
-                    } else {
-                        // 最多放入 6 个
-                        be.setItem(0, stack.split(6));
-                    }
-                    return ItemInteractionResult.SUCCESS;
-            }
-        }
-        player.displayClientMessage(Component.translatable(
-                "message.kaleidoscope_fish_feast.deep_fryer.oil", be.getOil(), DeepFryerBlockEntity.MAX_OIL), true);
         return ItemInteractionResult.SUCCESS;
     }
 

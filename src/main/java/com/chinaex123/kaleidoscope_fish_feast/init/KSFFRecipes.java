@@ -12,6 +12,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public interface KSFFRecipes {
+    DeferredRegister<RecipeType<?>> RECIPE_TYPES =
+            DeferredRegister.create(Registries.RECIPE_TYPE, KaleidoscopeFishFeast.MODID);
     DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, KaleidoscopeFishFeast.MODID);
 
@@ -21,9 +23,11 @@ public interface KSFFRecipes {
     DeferredHolder<RecipeSerializer<?>, RecipeSerializer<KSFFFryingRecipe>> FRYING_SERIALIZER =
             RECIPE_SERIALIZERS.register("frying", KSFFFryingRecipeSerializer::new);
 
-    RecipeType<KSFFFryingRecipe> FRYING_TYPE = RecipeType.simple(FRYING_ID);
+    DeferredHolder<RecipeType<?>, RecipeType<KSFFFryingRecipe>> FRYING_TYPE =
+            RECIPE_TYPES.register("frying", () -> RecipeType.simple(FRYING_ID));
 
     static void register(IEventBus bus) {
+        RECIPE_TYPES.register(bus);
         RECIPE_SERIALIZERS.register(bus);
     }
 }

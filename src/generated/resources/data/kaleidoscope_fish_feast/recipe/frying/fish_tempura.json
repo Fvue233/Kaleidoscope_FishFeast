@@ -1,0 +1,33 @@
+{
+  "type": "kaleidoscope_fish_feast:frying",
+  "container": {
+    "item": "minecraft:bowl"
+  },
+  "duration": 40,
+  "ingredients": [
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "tag": "c:fish_meat"
+    },
+    {
+      "tag": "c:fish_meat"
+    },
+    {
+      "tag": "c:flours/wheat"
+    },
+    {
+      "item": "minecraft:egg"
+    }
+  ],
+  "oil_cost": 100,
+  "requires_container": true,
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fish_feast:fish_tempura"
+  }
+}

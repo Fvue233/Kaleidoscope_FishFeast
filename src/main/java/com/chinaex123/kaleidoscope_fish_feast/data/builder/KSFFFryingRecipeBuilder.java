@@ -24,7 +24,7 @@ import java.util.List;
 public class KSFFFryingRecipeBuilder {
 
     /** 所需原料 */
-    private Ingredient ingredient;
+    private final List<Ingredient> ingredients = new ArrayList<>();
     /** 产出结果物品 */
     private ItemStack result;
     /** 消耗的油量（mB），默认 50 */
@@ -54,8 +54,8 @@ public class KSFFFryingRecipeBuilder {
      * @return 当前构建器实例
      */
     public KSFFFryingRecipeBuilder setIngredient(Ingredient ingredient) {
-        this.ingredient = ingredient;
-        return this;
+        this.ingredients.clear();
+        return addIngredient(ingredient);
     }
 
     /**
@@ -65,8 +65,7 @@ public class KSFFFryingRecipeBuilder {
      * @return 当前构建器实例
      */
     public KSFFFryingRecipeBuilder setIngredient(TagKey<net.minecraft.world.item.Item> tag) {
-        this.ingredient = Ingredient.of(tag);
-        return this;
+        return setIngredient(Ingredient.of(tag));
     }
 
     /**
@@ -76,8 +75,24 @@ public class KSFFFryingRecipeBuilder {
      * @return 当前构建器实例
      */
     public KSFFFryingRecipeBuilder setIngredient(ResourceLocation itemId) {
-        this.ingredient = Ingredient.of(BuiltInRegistries.ITEM.get(itemId));
+        return setIngredient(Ingredient.of(BuiltInRegistries.ITEM.get(itemId)));
+    }
+
+    /** 多原料配方每份调用一次，允许重复添加同一种原料。 */
+    public KSFFFryingRecipeBuilder addIngredient(Ingredient ingredient) {
+        if (ingredient.isEmpty() || this.ingredients.size() >= KSFFFryingRecipe.MAX_INGREDIENTS) {
+            throw new IllegalArgumentException("油炸配方最多允许 9 份非空原料");
+        }
+        this.ingredients.add(ingredient);
         return this;
+    }
+
+    public KSFFFryingRecipeBuilder addIngredient(TagKey<net.minecraft.world.item.Item> tag) {
+        return addIngredient(Ingredient.of(tag));
+    }
+
+    public KSFFFryingRecipeBuilder addIngredient(ResourceLocation itemId) {
+        return addIngredient(Ingredient.of(BuiltInRegistries.ITEM.get(itemId)));
     }
 
     /**
@@ -199,7 +214,7 @@ public class KSFFFryingRecipeBuilder {
      */
     public void save(RecipeOutput output, ResourceLocation id) {
         KSFFFryingRecipe recipe = new KSFFFryingRecipe(
-                ingredient, result, oilCost, duration, requiresContainer, container, List.copyOf(extraOutputs));
+                ingredients, result, oilCost, duration, requiresContainer, container, extraOutputs);
         output.accept(id, recipe, null);
     }
 

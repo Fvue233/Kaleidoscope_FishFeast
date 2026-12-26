@@ -1,5 +1,6 @@
 {
   "type": "kaleidoscope_fish_feast:frying",
+  "duration": 40,
   "extra_outputs": [
     {
       "chance": 0.25,
@@ -9,9 +10,27 @@
       }
     }
   ],
-  "ingredient": {
-    "tag": "c:fish_skin"
-  },
+  "ingredients": [
+    {
+      "tag": "c:fish_skin"
+    },
+    {
+      "tag": "c:fish_skin"
+    },
+    {
+      "tag": "c:fish_skin"
+    },
+    {
+      "tag": "c:fish_skin"
+    },
+    {
+      "tag": "c:flours/wheat"
+    },
+    {
+      "tag": "c:crops/chilipepper"
+    }
+  ],
+  "oil_cost": 100,
   "result": {
     "count": 1,
     "id": "kaleidoscope_fish_feast:crispy_fish_skin"
