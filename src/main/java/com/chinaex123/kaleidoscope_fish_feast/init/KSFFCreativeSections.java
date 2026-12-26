@@ -70,8 +70,7 @@ public final class KSFFCreativeSections {
                 output.accept(KSFFItems.FISH_SIU_MAI.get());
                 output.accept(KSFFItems.BEDROCK_BUG_SKEWER.get());
                 output.accept(KSFFItems.INCANDESCENT_LARVA_SKEWER.get());
-                output.accept(KSFFItems.CANDIED_BEDROCK_BUG_SKEWER.get());
-                output.accept(KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER.get());
+
                 output.accept(KSFFItems.FRYING_SKIMMER.get());
                 output.accept(KSFFItems.DEEP_FRYER.get());
             }),
@@ -124,6 +123,9 @@ public final class KSFFCreativeSections {
                 output.accept(KSFFItems.YOLK_BAKED_CONCH.get());
                 output.accept(KSFFItems.CONCH_FISH_SOUP.get());
                 output.accept(KSFFItems.PENTAPUS_JELLYFISH_PLATTER.get());
+
+                output.accept(KSFFItems.CANDIED_BEDROCK_BUG_SKEWER.get());
+                output.accept(KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER.get());
             }));
 
     /** 当前激活的分区下标，默认全选。 */
