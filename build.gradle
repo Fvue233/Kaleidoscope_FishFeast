@@ -95,7 +95,7 @@ configurations {
 }
 
 dependencies {
-    implementation "curse.maven:kaleidoscope-cookery-1309203:9788736"
+    implementation "curse.maven:kaleidoscope-cookery-1309203:10597292"
     implementation "curse.maven:tide-884685:8570111"
     implementation "curse.maven:cloth-config-348521:5729127"
 
