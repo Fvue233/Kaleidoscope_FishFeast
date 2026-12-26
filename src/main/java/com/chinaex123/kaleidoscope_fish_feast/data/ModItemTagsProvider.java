@@ -6,6 +6,8 @@ import com.chinaex123.kaleidoscope_fish_feast.init.KSFFItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagEntry;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
@@ -24,7 +26,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
         tag(KSFFItemTags.C_FISH_HEAD).add(KSFFItems.FISH_HEAD.get());
         tag(KSFFItemTags.C_FISH_MEAT).add(KSFFItems.FISH_MEAT.get());
-        tag(KSFFItemTags.C_FISH_BONE).add(KSFFItems.FISH_BONE.get());
+        tag(KSFFItemTags.C_FISH_BONE)
+                .add(KSFFItems.FISH_BONE.get())
+                .add(TagEntry.element(ResourceLocation.fromNamespaceAndPath("tide", "fish_bone")));
         tag(KSFFItemTags.C_FISH_ROE).add(KSFFItems.FISH_ROE.get());
         tag(KSFFItemTags.C_FISH_SKIN).add(KSFFItems.FISH_SKIN.get());
         tag(KSFFItemTags.C_FISH_BALL).add(KSFFItems.FISH_BALL.get());
