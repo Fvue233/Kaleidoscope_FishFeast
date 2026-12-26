@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "kaleidoscope_fish_feast_midas_chrysanthemum",
+  "ingredients": [
+    {
+      "item": "tide:midas_fish"
+    },
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:fish_meat"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:fish_skin"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:honey_bottle"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fish_feast:midas_chrysanthemum"
+  }
+}

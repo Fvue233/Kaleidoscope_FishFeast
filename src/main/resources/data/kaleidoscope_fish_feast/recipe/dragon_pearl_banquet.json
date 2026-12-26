@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "kaleidoscope_fish_feast_dragon_pearl_banquet",
+  "ingredients": [
+    {
+      "item": "tide:dragon_fish"
+    },
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:fish_head"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:fish_meat"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:fish_bone"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:fish_roe"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fish_feast:dragon_pearl_banquet"
+  }
+}

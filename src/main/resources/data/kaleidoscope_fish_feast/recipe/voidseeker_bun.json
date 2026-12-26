@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "kaleidoscope_fish_feast_voidseeker_bun",
+  "ingredients": [
+    {
+      "item": "tide:voidseeker"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:fish_meat"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:fish_roe"
+    },
+    {
+      "item": "kaleidoscope_cookery:raw_dough"
+    },
+    {
+      "item": "minecraft:glow_ink_sac"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "id": "kaleidoscope_fish_feast:voidseeker_bun"
+  }
+}

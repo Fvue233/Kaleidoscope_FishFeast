@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -106,6 +107,9 @@ public interface KSFFCreativeModeTabs {
             event.accept(KSFFItems.YOLK_BAKED_CONCH.get());
             event.accept(KSFFItems.CONCH_FISH_SOUP.get());
             event.accept(KSFFItems.PENTAPUS_JELLYFISH_PLATTER.get());
+
+            // ==================== 传说鱼宴 ====================
+            for (Item item : KSFFLegendaryDishes.creativeItems()) event.accept(item);
         }
     }
 

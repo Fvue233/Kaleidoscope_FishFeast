@@ -3,6 +3,7 @@ package com.chinaex123.kaleidoscope_fish_feast.init;
 import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
@@ -126,6 +127,9 @@ public final class KSFFCreativeSections {
 
                 output.accept(KSFFItems.CANDIED_BEDROCK_BUG_SKEWER.get());
                 output.accept(KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER.get());
+
+                // ==================== 传说鱼宴 ====================
+                for (Item item : KSFFLegendaryDishes.creativeItems()) output.accept(item);
             }));
 
     /** 当前激活的分区下标，默认全选。 */
