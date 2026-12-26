@@ -35,7 +35,7 @@ public interface KSFFBlocks {
     DeferredBlock<FoodBiteBlock> SONG_SAO_FISH_SOUP = bowl("song_sao_fish_soup", KSFFFoods.SONG_SAO_FISH_SOUP);
     /** 福州鱼丸汤 */
     DeferredBlock<FoodBiteBlock> FUZHOU_FISH_BALL_SOUP = bowl("fuzhou_fish_ball_soup", KSFFFoods.FUZHOU_FISH_BALL_SOUP);
-    /** 花生鱼骨粥 */
+    /** 糯米鱼骨汤 */
     DeferredBlock<FoodBiteBlock> FISH_BONE_CONGEE = bowl("fish_bone_congee", KSFFFoods.FISH_BONE_CONGEE);
     /** 顺德凉拌鱼皮 */
     DeferredBlock<FoodBiteBlock> SHUNDE_FISH_SKIN = dish("shunde_fish_skin", KSFFFoods.SHUNDE_FISH_SKIN);
@@ -51,9 +51,9 @@ public interface KSFFBlocks {
     DeferredBlock<FoodBiteBlock> PICKLED_PEPPER_FISH_OFFAL = dish("pickled_pepper_fish_offal", KSFFFoods.PICKLED_PEPPER_FISH_OFFAL);
     /** 松鼠鳜鱼 */
     DeferredBlock<FoodBiteBlock> SQUIRREL_MANDARIN_FISH = dish("squirrel_mandarin_fish", KSFFFoods.SQUIRREL_MANDARIN_FISH);
-    /** 青柠煎三文鱼 */
+    /** 香煎三文鱼 */
     DeferredBlock<FoodBiteBlock> LIME_SEARED_SALMON = dish("lime_seared_salmon", KSFFFoods.LIME_SEARED_SALMON);
-    /** 海苔鳕鱼卷 */
+    /** 海苔刺身卷 */
     DeferredBlock<FoodBiteBlock> NORI_COD_ROLLS = dish("nori_cod_rolls", KSFFFoods.NORI_COD_ROLLS);
     /** 蒲烧鳗鱼饭 */
     DeferredBlock<FoodBiteBlock> KABAYAKI_EEL_RICE = dish("kabayaki_eel_rice", KSFFFoods.KABAYAKI_EEL_RICE);
@@ -63,7 +63,7 @@ public interface KSFFBlocks {
     DeferredBlock<FoodBiteBlock> STEAMED_EGG_WITH_FISH_ROE = dish("steamed_egg_with_fish_roe", KSFFFoods.STEAMED_EGG_WITH_FISH_ROE);
     /** 砂锅鲫鱼豆腐汤 */
     DeferredBlock<FoodBiteBlock> CRUCIAN_CARP_TOFU_SOUP = bowl("crucian_carp_tofu_soup", KSFFFoods.CRUCIAN_CARP_TOFU_SOUP);
-    /** 蜜汁煎鳕鱼 */
+    /** 蜜汁鱼排 */
     DeferredBlock<FoodBiteBlock> HONEY_GLAZED_COD = dish("honey_glazed_cod", KSFFFoods.HONEY_GLAZED_COD);
     /** 双椒炒鱼丁 */
     DeferredBlock<FoodBiteBlock> TWIN_PEPPER_FISH = dish("twin_pepper_fish", KSFFFoods.TWIN_PEPPER_FISH);

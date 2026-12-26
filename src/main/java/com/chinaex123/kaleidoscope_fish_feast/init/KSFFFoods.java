@@ -49,7 +49,7 @@ public interface KSFFFoods {
     FoodProperties SONG_SAO_FISH_SOUP = FoodBuilderHelper.simple(9, 1.6F);
     /** 福州鱼丸汤 */
     FoodProperties FUZHOU_FISH_BALL_SOUP = FoodBuilderHelper.simple(9, 1.6F);
-    /** 花生鱼骨粥 */
+    /** 糯米鱼骨汤 */
     FoodProperties FISH_BONE_CONGEE = FoodBuilderHelper.simple(8, 1.6F);
     /** 顺德凉拌鱼皮 */
     FoodProperties SHUNDE_FISH_SKIN = FoodBuilderHelper.simple(7, 1.2F);
@@ -65,9 +65,9 @@ public interface KSFFFoods {
     FoodProperties PICKLED_PEPPER_FISH_OFFAL = FoodBuilderHelper.simple(9, 1.4F);
     /** 松鼠鳜鱼 */
     FoodProperties SQUIRREL_MANDARIN_FISH = FoodBuilderHelper.simple(12, 1.4F);
-    /** 青柠煎三文鱼 */
+    /** 香煎三文鱼 */
     FoodProperties LIME_SEARED_SALMON = FoodBuilderHelper.simple(11, 1.4F);
-    /** 海苔鳕鱼卷 */
+    /** 海苔刺身卷 */
     FoodProperties NORI_COD_ROLLS = FoodBuilderHelper.simple(8, 1.2F);
     /** 蒲烧鳗鱼饭 */
     FoodProperties KABAYAKI_EEL_RICE = FoodBuilderHelper.simple(13, 1.4F);
@@ -77,7 +77,7 @@ public interface KSFFFoods {
     FoodProperties STEAMED_EGG_WITH_FISH_ROE = FoodBuilderHelper.simple(9, 1.4F);
     /** 砂锅鲫鱼豆腐汤 */
     FoodProperties CRUCIAN_CARP_TOFU_SOUP = FoodBuilderHelper.simple(9, 1.6F);
-    /** 蜜汁煎鳕鱼 */
+    /** 蜜汁鱼排 */
     FoodProperties HONEY_GLAZED_COD = FoodBuilderHelper.simple(11, 1.4F);
     /** 双椒炒鱼丁 */
     FoodProperties TWIN_PEPPER_FISH = FoodBuilderHelper.simple(10, 1.4F);

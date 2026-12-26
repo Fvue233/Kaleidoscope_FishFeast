@@ -5,7 +5,13 @@
   },
   "ingredients": [
     {
-      "item": "minecraft:cod"
+      "item": "kaleidoscope_fish_feast:fish_meat"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:fish_meat"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:fish_head"
     },
     {
       "tag": "c:fish_bone"

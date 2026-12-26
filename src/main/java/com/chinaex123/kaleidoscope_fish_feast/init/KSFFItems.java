@@ -119,7 +119,7 @@ public interface KSFFItems {
     /** 福州鱼丸汤 */
     DeferredItem<BowlFoodBlockItem> FUZHOU_FISH_BALL_SOUP =
             registerBowlFood("fuzhou_fish_ball_soup", KSFFBlocks.FUZHOU_FISH_BALL_SOUP, KSFFFoods.FUZHOU_FISH_BALL_SOUP);
-    /** 花生鱼骨粥 */
+    /** 糯米鱼骨汤 */
     DeferredItem<BowlFoodBlockItem> FISH_BONE_CONGEE =
             registerBowlFood("fish_bone_congee", KSFFBlocks.FISH_BONE_CONGEE, KSFFFoods.FISH_BONE_CONGEE);
     /** 顺德凉拌鱼皮 */
@@ -143,10 +143,10 @@ public interface KSFFItems {
     /** 松鼠鳜鱼 */
     DeferredItem<BowlFoodBlockItem> SQUIRREL_MANDARIN_FISH =
             registerBowlFood("squirrel_mandarin_fish", KSFFBlocks.SQUIRREL_MANDARIN_FISH, KSFFFoods.SQUIRREL_MANDARIN_FISH);
-    /** 青柠煎三文鱼 */
+    /** 香煎三文鱼 */
     DeferredItem<BowlFoodBlockItem> LIME_SEARED_SALMON =
             registerBowlFood("lime_seared_salmon", KSFFBlocks.LIME_SEARED_SALMON, KSFFFoods.LIME_SEARED_SALMON);
-    /** 海苔鳕鱼卷 */
+    /** 海苔刺身卷 */
     DeferredItem<BowlFoodBlockItem> NORI_COD_ROLLS =
             registerBowlFood("nori_cod_rolls", KSFFBlocks.NORI_COD_ROLLS, KSFFFoods.NORI_COD_ROLLS);
     /** 蒲烧鳗鱼饭 */
@@ -161,7 +161,7 @@ public interface KSFFItems {
     /** 砂锅鲫鱼豆腐汤 */
     DeferredItem<BowlFoodBlockItem> CRUCIAN_CARP_TOFU_SOUP =
             registerBowlFood("crucian_carp_tofu_soup", KSFFBlocks.CRUCIAN_CARP_TOFU_SOUP, KSFFFoods.CRUCIAN_CARP_TOFU_SOUP);
-    /** 蜜汁煎鳕鱼 */
+    /** 蜜汁鱼排 */
     DeferredItem<BowlFoodBlockItem> HONEY_GLAZED_COD =
             registerBowlFood("honey_glazed_cod", KSFFBlocks.HONEY_GLAZED_COD, KSFFFoods.HONEY_GLAZED_COD);
     /** 双椒炒鱼丁 */
