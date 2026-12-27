@@ -1,5 +1,6 @@
 {
-  "type": "kaleidoscope_cookery:pot",
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
   "ingredients": [
     {
       "item": "tide:voidseeker"
@@ -19,6 +20,6 @@
   ],
   "result": {
     "count": 5,
-    "id": "kaleidoscope_fish_feast:voidseeker_bun"
+    "id": "kaleidoscope_fish_feast:raw_voidseeker_bun"
   }
 }

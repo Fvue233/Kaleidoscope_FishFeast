@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "kaleidoscope_fish_feast:raw_voidseeker_bun"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:raw_voidseeker_bun"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:raw_voidseeker_bun"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:raw_voidseeker_bun"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:raw_voidseeker_bun"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fish_feast:voidseeker_bun_plate"
+  }
+}
