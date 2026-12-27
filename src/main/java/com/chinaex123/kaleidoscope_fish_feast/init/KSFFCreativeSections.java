@@ -3,7 +3,6 @@ package com.chinaex123.kaleidoscope_fish_feast.init;
 import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
@@ -63,6 +62,7 @@ public final class KSFFCreativeSections {
                 output.accept(KSFFItems.RAW_BLACK_BEAN_FISH_HEAD.get());
                 output.accept(KSFFItems.RAW_CHOP_BELL_PEPPER_FISH_HEAD.get());
                 output.accept(KSFFItems.RAW_FISH_SIU_MAI.get());
+                output.accept(KSFFItems.RAW_VOIDSEEKER_BUN.get());
                 output.accept(KSFFItems.RAW_SCALLION_STEAMED_FISH.get());
                 output.accept(KSFFItems.RAW_STEAMED_EGG_WITH_FISH_ROE.get());
                 output.accept(KSFFItems.RAW_STARFISH_ROE_CUSTARD.get());
@@ -129,7 +129,13 @@ public final class KSFFCreativeSections {
                 output.accept(KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER.get());
 
                 // ==================== 传说鱼宴 ====================
-                for (Item item : KSFFLegendaryDishes.creativeItems()) output.accept(item);
+                output.accept(KSFFItems.DRAGON_PEARL_BANQUET.get());
+                output.accept(KSFFItems.PUPFISH_CRYSTAL_ASPIC.get());
+                output.accept(KSFFItems.MIDAS_CHRYSANTHEMUM.get());
+                output.accept(KSFFItems.ALPHA_PRESSED_SUSHI.get());
+                output.accept(KSFFItems.COELACANTH_CLAYPOT.get());
+                output.accept(KSFFItems.VOIDSEEKER_BUN.get());
+                output.accept(KSFFItems.VOIDSEEKER_BUN_PLATE.get());
             }));
 
     /** 当前激活的分区下标，默认全选。 */

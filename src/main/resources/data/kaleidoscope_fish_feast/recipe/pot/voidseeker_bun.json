@@ -1,0 +1,24 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "item": "tide:voidseeker"
+    },
+    {
+      "item": "kaleidoscope_cookery:raw_dough"
+    },
+    {
+      "item": "kaleidoscope_cookery:raw_dough"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:fish_roe"
+    },
+    {
+      "item": "minecraft:glow_ink_sac"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "id": "kaleidoscope_fish_feast:voidseeker_bun"
+  }
+}

@@ -1,11 +1,9 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "group": "kaleidoscope_fish_feast_voidseeker_bun_plate",
+  "type": "kaleidoscope_cookery:pot",
+  "carrier": {
+    "item": "minecraft:bowl"
+  },
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
     {
       "item": "kaleidoscope_fish_feast:voidseeker_bun"
     },

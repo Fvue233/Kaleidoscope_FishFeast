@@ -1,13 +1,11 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "group": "kaleidoscope_fish_feast_coelacanth_claypot",
+  "type": "kaleidoscope_cookery:stockpot",
+  "carrier": {
+    "item": "minecraft:flower_pot"
+  },
   "ingredients": [
     {
       "item": "tide:coelacanth"
-    },
-    {
-      "item": "minecraft:bowl"
     },
     {
       "item": "minecraft:brown_mushroom"
@@ -16,10 +14,16 @@
       "item": "minecraft:carrot"
     },
     {
+      "item": "minecraft:potato"
+    },
+    {
+      "item": "kaleidoscope_cookery:green_chili"
+    },
+    {
       "item": "kaleidoscope_fish_feast:fish_bone"
     },
     {
-      "item": "kaleidoscope_fish_feast:fish_meat"
+      "item": "kaleidoscope_cookery:lettuce"
     }
   ],
   "result": {

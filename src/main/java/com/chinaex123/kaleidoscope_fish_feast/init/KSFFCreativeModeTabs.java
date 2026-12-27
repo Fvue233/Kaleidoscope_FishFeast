@@ -6,7 +6,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -45,6 +44,7 @@ public interface KSFFCreativeModeTabs {
             event.accept(KSFFItems.RAW_BLACK_BEAN_FISH_HEAD.get());
             event.accept(KSFFItems.RAW_CHOP_BELL_PEPPER_FISH_HEAD.get());
             event.accept(KSFFItems.RAW_FISH_SIU_MAI.get());
+            event.accept(KSFFItems.RAW_VOIDSEEKER_BUN.get());
             event.accept(KSFFItems.RAW_SCALLION_STEAMED_FISH.get());
             event.accept(KSFFItems.RAW_STEAMED_EGG_WITH_FISH_ROE.get());
             event.accept(KSFFItems.RAW_STARFISH_ROE_CUSTARD.get());
@@ -109,7 +109,13 @@ public interface KSFFCreativeModeTabs {
             event.accept(KSFFItems.PENTAPUS_JELLYFISH_PLATTER.get());
 
             // ==================== 传说鱼宴 ====================
-            for (Item item : KSFFLegendaryDishes.creativeItems()) event.accept(item);
+            event.accept(KSFFItems.DRAGON_PEARL_BANQUET.get());
+            event.accept(KSFFItems.PUPFISH_CRYSTAL_ASPIC.get());
+            event.accept(KSFFItems.MIDAS_CHRYSANTHEMUM.get());
+            event.accept(KSFFItems.ALPHA_PRESSED_SUSHI.get());
+            event.accept(KSFFItems.COELACANTH_CLAYPOT.get());
+            event.accept(KSFFItems.VOIDSEEKER_BUN.get());
+            event.accept(KSFFItems.VOIDSEEKER_BUN_PLATE.get());
         }
     }
 

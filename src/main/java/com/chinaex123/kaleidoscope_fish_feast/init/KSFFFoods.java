@@ -122,4 +122,14 @@ public interface KSFFFoods {
     // ==================== 传说鱼宴 ====================
     /** 龙鱼衔珠宴（每份） */
     FoodProperties DRAGON_PEARL_BANQUET = FoodBuilderHelper.simple(8, 0.8F);
+    /** 蓝泉水晶冻 */
+    FoodProperties PUPFISH_CRYSTAL_ASPIC = FoodBuilderHelper.simple(4, 0.6F);
+    /** 点金菊花鱼 */
+    FoodProperties MIDAS_CHRYSANTHEMUM = FoodBuilderHelper.simple(6, 0.8F);
+    /** 初代青鳞押寿司 */
+    FoodProperties ALPHA_PRESSED_SUSHI = FoodBuilderHelper.simple(5, 0.75F);
+    /** 古海腔棘煲 */
+    FoodProperties COELACANTH_CLAYPOT = FoodBuilderHelper.simple(6, 0.75F);
+    /** 寻虚流心包（单只 / 拼盘每份） */
+    FoodProperties VOIDSEEKER_BUN = FoodBuilderHelper.simple(6, 0.7F);
 }

@@ -30,6 +30,7 @@ public class ModItemModelsProvider extends ItemModelProvider {
         basicItem(KSFFItems.RAW_BLACK_BEAN_FISH_HEAD.get());
         basicItem(KSFFItems.RAW_CHOP_BELL_PEPPER_FISH_HEAD.get());
         basicItem(KSFFItems.RAW_FISH_SIU_MAI.get());
+        basicItem(KSFFItems.RAW_VOIDSEEKER_BUN.get());
         basicItem(KSFFItems.RAW_SCALLION_STEAMED_FISH.get());
         basicItem(KSFFItems.RAW_STEAMED_EGG_WITH_FISH_ROE.get());
 

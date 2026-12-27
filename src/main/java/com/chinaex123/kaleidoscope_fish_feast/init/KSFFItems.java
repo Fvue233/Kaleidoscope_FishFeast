@@ -56,6 +56,9 @@ public interface KSFFItems {
     /** 生鲜鱼烧麦 */
     DeferredItem<Item> RAW_FISH_SIU_MAI = ITEMS.register("raw_fish_siu_mai",
             () -> new Item(new Item.Properties()));
+    /** 生寻觅流心包voidseeker_bun */
+    DeferredItem<Item> RAW_VOIDSEEKER_BUN = ITEMS.register("raw_voidseeker_bun",
+            () -> new Item(new Item.Properties()));
     /** 待蒸葱油鱼 */
     DeferredItem<Item> RAW_SCALLION_STEAMED_FISH = ITEMS.register("raw_scallion_steamed_fish",
             () -> new Item(new Item.Properties()));
@@ -199,6 +202,24 @@ public interface KSFFItems {
     /** 龙鱼衔珠宴 */
     DeferredItem<BowlFoodBlockItem> DRAGON_PEARL_BANQUET =
             registerBowlFood("dragon_pearl_banquet", KSFFBlocks.DRAGON_PEARL_BANQUET, KSFFFoods.DRAGON_PEARL_BANQUET);
+    /** 蓝泉水晶冻 */
+    DeferredItem<BowlFoodBlockItem> PUPFISH_CRYSTAL_ASPIC =
+            registerBowlFood("pupfish_crystal_aspic", KSFFBlocks.PUPFISH_CRYSTAL_ASPIC, KSFFFoods.PUPFISH_CRYSTAL_ASPIC);
+    /** 点金菊花鱼 */
+    DeferredItem<BowlFoodBlockItem> MIDAS_CHRYSANTHEMUM =
+            registerBowlFood("midas_chrysanthemum", KSFFBlocks.MIDAS_CHRYSANTHEMUM, KSFFFoods.MIDAS_CHRYSANTHEMUM);
+    /** 初代青鳞押寿司 */
+    DeferredItem<BowlFoodBlockItem> ALPHA_PRESSED_SUSHI =
+            registerBowlFood("alpha_pressed_sushi", KSFFBlocks.ALPHA_PRESSED_SUSHI, KSFFFoods.ALPHA_PRESSED_SUSHI);
+    /** 古海腔棘煲 */
+    DeferredItem<BowlFoodBlockItem> COELACANTH_CLAYPOT =
+            registerBowlFood("coelacanth_claypot", KSFFBlocks.COELACANTH_CLAYPOT, KSFFFoods.COELACANTH_CLAYPOT);
+    /** 寻虚流心包（单只可携带） */
+    DeferredItem<Item> VOIDSEEKER_BUN = ITEMS.register("voidseeker_bun", () ->
+            new Item(new Item.Properties().stacksTo(64).food(KSFFFoods.VOIDSEEKER_BUN)));
+    /** 寻虚流心包拼盘 */
+    DeferredItem<BowlFoodBlockItem> VOIDSEEKER_BUN_PLATE =
+            registerBowlFood("voidseeker_bun_plate", KSFFBlocks.VOIDSEEKER_BUN_PLATE, KSFFFoods.VOIDSEEKER_BUN);
 
     // ==================== 联动 ====================
     /** 酸菜魚 */

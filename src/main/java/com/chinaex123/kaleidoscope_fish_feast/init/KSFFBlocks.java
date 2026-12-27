@@ -89,6 +89,16 @@ public interface KSFFBlocks {
     // ==================== 传说鱼宴 ====================
     /** 龙鱼衔珠宴：与普通方块食物一样注册，只是分食份数为 6 */
     DeferredBlock<FoodBiteBlock> DRAGON_PEARL_BANQUET = largeDish("dragon_pearl_banquet", KSFFFoods.DRAGON_PEARL_BANQUET);
+    /** 蓝泉水晶冻 */
+    DeferredBlock<FoodBiteBlock> PUPFISH_CRYSTAL_ASPIC = smallPlate("pupfish_crystal_aspic", KSFFFoods.PUPFISH_CRYSTAL_ASPIC);
+    /** 点金菊花鱼 */
+    DeferredBlock<FoodBiteBlock> MIDAS_CHRYSANTHEMUM = smallPlate("midas_chrysanthemum", KSFFFoods.MIDAS_CHRYSANTHEMUM);
+    /** 初代青鳞押寿司 */
+    DeferredBlock<FoodBiteBlock> ALPHA_PRESSED_SUSHI = smallPlate("alpha_pressed_sushi", KSFFFoods.ALPHA_PRESSED_SUSHI);
+    /** 古海腔棘煲 */
+    DeferredBlock<FoodBiteBlock> COELACANTH_CLAYPOT = smallPlate("coelacanth_claypot", KSFFFoods.COELACANTH_CLAYPOT);
+    /** 寻虚流心包拼盘 */
+    DeferredBlock<FoodBiteBlock> VOIDSEEKER_BUN_PLATE = plate("voidseeker_bun_plate", KSFFFoods.VOIDSEEKER_BUN);
 
     // ==================== 联动 ====================
     /** 酸菜魚 */
@@ -149,6 +159,11 @@ public interface KSFFBlocks {
 
     private static DeferredBlock<FoodBiteBlock> largeDish(String name, FoodProperties food) {
         return registerFood(name, food, 6, false);
+    }
+
+    /** 三份装的小盘菜：模型阶段 0..3 与 bites 一一对应。 */
+    private static DeferredBlock<FoodBiteBlock> smallPlate(String name, FoodProperties food) {
+        return registerFood(name, food, 3, false);
     }
 
     private static DeferredBlock<FoodBiteBlock> registerFood(String name, FoodProperties food, int maxBites, boolean bowlShape) {
