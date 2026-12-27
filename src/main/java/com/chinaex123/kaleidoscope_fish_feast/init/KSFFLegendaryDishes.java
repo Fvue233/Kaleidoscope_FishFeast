@@ -1,18 +1,15 @@
 package com.chinaex123.kaleidoscope_fish_feast.init;
 
 import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
-import com.chinaex123.kaleidoscope_fish_feast.block.LegendaryDragonTable;
 import com.chinaex123.kaleidoscope_fish_feast.block.LegendaryTableDish;
 import com.chinaex123.kaleidoscope_fish_feast.block.VoidseekerBunTray;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -21,12 +18,10 @@ import java.util.List;
 
 /**
  * 传说鱼宴（六道 Tide 传说鱼料理）的方块与物品注册。
+ * 龙鱼衔珠宴已在 KSFFBlocks / KSFFItems 中按普通方块食物注册，这里只列其余菜品。
  */
 public interface KSFFLegendaryDishes {
 
-    /** 龙鱼衔珠宴 */
-    DeferredBlock<LegendaryDragonTable> DRAGON_PEARL_BANQUET =
-            KSFFBlocks.BLOCKS.register("dragon_pearl_banquet", LegendaryDragonTable::new);
     /** 蓝泉水晶冻 */
     DeferredBlock<LegendaryTableDish.Plate> PUPFISH_CRYSTAL_ASPIC =
             KSFFBlocks.BLOCKS.register("pupfish_crystal_aspic", () -> new LegendaryTableDish.Plate(4, 0.6F));
@@ -54,7 +49,6 @@ public interface KSFFLegendaryDishes {
     DeferredBlock<VoidseekerBunTray> VOIDSEEKER_BUN_PLATE =
             KSFFBlocks.BLOCKS.register("voidseeker_bun_plate", () -> new VoidseekerBunTray(() -> VOIDSEEKER_BUN.get()));
 
-    DeferredItem<BlockItem> DRAGON_PEARL_BANQUET_ITEM = dishItem("dragon_pearl_banquet", DRAGON_PEARL_BANQUET);
     DeferredItem<BlockItem> PUPFISH_CRYSTAL_ASPIC_ITEM = dishItem("pupfish_crystal_aspic", PUPFISH_CRYSTAL_ASPIC);
     DeferredItem<BlockItem> MIDAS_CHRYSANTHEMUM_ITEM = dishItem("midas_chrysanthemum", MIDAS_CHRYSANTHEMUM);
     DeferredItem<BlockItem> ALPHA_PRESSED_SUSHI_ITEM = dishItem("alpha_pressed_sushi", ALPHA_PRESSED_SUSHI);
@@ -68,7 +62,7 @@ public interface KSFFLegendaryDishes {
     /** 供创造模式标签使用的全部传说鱼宴物品。 */
     static Item[] creativeItems() {
         return new Item[]{
-                DRAGON_PEARL_BANQUET_ITEM.get(),
+                KSFFItems.DRAGON_PEARL_BANQUET.get(),
                 PUPFISH_CRYSTAL_ASPIC_ITEM.get(),
                 MIDAS_CHRYSANTHEMUM_ITEM.get(),
                 ALPHA_PRESSED_SUSHI_ITEM.get(),

@@ -86,6 +86,10 @@ public interface KSFFBlocks {
     /** 一盘鲜鱼烧麦 */
     DeferredBlock<FoodBiteBlock> FISH_SIU_MAI_PLATE = plate("fish_siu_mai_plate", KSFFFoods.FISH_SIU_MAI_PLATE);
 
+    // ==================== 传说鱼宴 ====================
+    /** 龙鱼衔珠宴：与普通方块食物一样注册，只是分食份数为 6 */
+    DeferredBlock<FoodBiteBlock> DRAGON_PEARL_BANQUET = largeDish("dragon_pearl_banquet", KSFFFoods.DRAGON_PEARL_BANQUET);
+
     // ==================== 联动 ====================
     /** 酸菜魚 */
     DeferredBlock<FoodBiteBlock> SAUERKRAUT_FISH = dish("sauerkraut_fish", KSFFFoods.SAUERKRAUT_FISH);
@@ -141,6 +145,10 @@ public interface KSFFBlocks {
 
     private static DeferredBlock<FoodBiteBlock> plate(String name, FoodProperties food) {
         return registerFood(name, food, 5, true);
+    }
+
+    private static DeferredBlock<FoodBiteBlock> largeDish(String name, FoodProperties food) {
+        return registerFood(name, food, 6, false);
     }
 
     private static DeferredBlock<FoodBiteBlock> registerFood(String name, FoodProperties food, int maxBites, boolean bowlShape) {

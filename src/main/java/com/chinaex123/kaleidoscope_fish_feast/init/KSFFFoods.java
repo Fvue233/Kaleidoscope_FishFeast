@@ -118,4 +118,8 @@ public interface KSFFFoods {
     FoodProperties CONCH_FISH_SOUP = FoodBuilderHelper.simple(9, 1.6F);
     /** 章鱼水母双拼 */
     FoodProperties PENTAPUS_JELLYFISH_PLATTER = FoodBuilderHelper.simple(12, 1.4F);
+
+    // ==================== 传说鱼宴 ====================
+    /** 龙鱼衔珠宴（每份） */
+    FoodProperties DRAGON_PEARL_BANQUET = FoodBuilderHelper.simple(8, 0.8F);
 }

@@ -195,6 +195,11 @@ public interface KSFFItems {
     DeferredItem<BowlFoodBlockItem> FISH_SIU_MAI_PLATE =
             registerBowlFood("fish_siu_mai_plate", KSFFBlocks.FISH_SIU_MAI_PLATE, KSFFFoods.FISH_SIU_MAI_PLATE);
 
+    // ==================== 传说鱼宴 ====================
+    /** 龙鱼衔珠宴 */
+    DeferredItem<BowlFoodBlockItem> DRAGON_PEARL_BANQUET =
+            registerBowlFood("dragon_pearl_banquet", KSFFBlocks.DRAGON_PEARL_BANQUET, KSFFFoods.DRAGON_PEARL_BANQUET);
+
     // ==================== 联动 ====================
     /** 酸菜魚 */
     DeferredItem<BowlFoodBlockItem> SAUERKRAUT_FISH =

@@ -1,633 +1,528 @@
 {
   "variants": {
-    "bites=0,facing=north,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_0"
+    "bites=0,facing=north,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0"
     },
-    "bites=1,facing=north,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_1"
+    "bites=0,facing=north,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0"
     },
-    "bites=2,facing=north,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_2"
+    "bites=0,facing=north,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0"
     },
-    "bites=3,facing=north,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_3"
+    "bites=0,facing=north,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0"
     },
-    "bites=4,facing=north,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_4"
+    "bites=0,facing=north,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0"
     },
-    "bites=5,facing=north,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_5"
-    },
-    "bites=6,facing=north,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_6"
-    },
-    "bites=0,facing=north,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_0"
-    },
-    "bites=1,facing=north,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_1"
-    },
-    "bites=2,facing=north,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_2"
-    },
-    "bites=3,facing=north,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_3"
-    },
-    "bites=4,facing=north,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_4"
-    },
-    "bites=5,facing=north,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_5"
-    },
-    "bites=6,facing=north,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_6"
-    },
-    "bites=0,facing=north,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_0"
-    },
-    "bites=1,facing=north,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_1"
-    },
-    "bites=2,facing=north,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_2"
-    },
-    "bites=3,facing=north,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_3"
-    },
-    "bites=4,facing=north,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_4"
-    },
-    "bites=5,facing=north,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_5"
-    },
-    "bites=6,facing=north,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_6"
-    },
-    "bites=0,facing=north,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_0"
-    },
-    "bites=1,facing=north,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_1"
-    },
-    "bites=2,facing=north,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_2"
-    },
-    "bites=3,facing=north,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_3"
-    },
-    "bites=4,facing=north,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_4"
-    },
-    "bites=5,facing=north,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_5"
-    },
-    "bites=6,facing=north,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_6"
-    },
-    "bites=0,facing=north,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_0"
-    },
-    "bites=1,facing=north,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_1"
-    },
-    "bites=2,facing=north,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_2"
-    },
-    "bites=3,facing=north,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_3"
-    },
-    "bites=4,facing=north,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_4"
-    },
-    "bites=5,facing=north,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_5"
-    },
-    "bites=6,facing=north,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_6"
-    },
-    "bites=0,facing=north,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_0"
-    },
-    "bites=1,facing=north,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_1"
-    },
-    "bites=2,facing=north,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_2"
-    },
-    "bites=3,facing=north,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_3"
-    },
-    "bites=4,facing=north,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_4"
-    },
-    "bites=5,facing=north,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_5"
-    },
-    "bites=6,facing=north,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_6"
-    },
-    "bites=0,facing=east,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_0",
+    "bites=0,facing=east,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0",
       "y": 90
     },
-    "bites=1,facing=east,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_1",
+    "bites=0,facing=east,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0",
       "y": 90
     },
-    "bites=2,facing=east,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_2",
+    "bites=0,facing=east,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0",
       "y": 90
     },
-    "bites=3,facing=east,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_3",
+    "bites=0,facing=east,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0",
       "y": 90
     },
-    "bites=4,facing=east,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_4",
+    "bites=0,facing=east,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0",
       "y": 90
     },
-    "bites=5,facing=east,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_5",
-      "y": 90
-    },
-    "bites=6,facing=east,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_6",
-      "y": 90
-    },
-    "bites=0,facing=east,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_0",
-      "y": 90
-    },
-    "bites=1,facing=east,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_1",
-      "y": 90
-    },
-    "bites=2,facing=east,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_2",
-      "y": 90
-    },
-    "bites=3,facing=east,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_3",
-      "y": 90
-    },
-    "bites=4,facing=east,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_4",
-      "y": 90
-    },
-    "bites=5,facing=east,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_5",
-      "y": 90
-    },
-    "bites=6,facing=east,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_6",
-      "y": 90
-    },
-    "bites=0,facing=east,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_0",
-      "y": 90
-    },
-    "bites=1,facing=east,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_1",
-      "y": 90
-    },
-    "bites=2,facing=east,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_2",
-      "y": 90
-    },
-    "bites=3,facing=east,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_3",
-      "y": 90
-    },
-    "bites=4,facing=east,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_4",
-      "y": 90
-    },
-    "bites=5,facing=east,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_5",
-      "y": 90
-    },
-    "bites=6,facing=east,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_6",
-      "y": 90
-    },
-    "bites=0,facing=east,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_0",
-      "y": 90
-    },
-    "bites=1,facing=east,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_1",
-      "y": 90
-    },
-    "bites=2,facing=east,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_2",
-      "y": 90
-    },
-    "bites=3,facing=east,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_3",
-      "y": 90
-    },
-    "bites=4,facing=east,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_4",
-      "y": 90
-    },
-    "bites=5,facing=east,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_5",
-      "y": 90
-    },
-    "bites=6,facing=east,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_6",
-      "y": 90
-    },
-    "bites=0,facing=east,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_0",
-      "y": 90
-    },
-    "bites=1,facing=east,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_1",
-      "y": 90
-    },
-    "bites=2,facing=east,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_2",
-      "y": 90
-    },
-    "bites=3,facing=east,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_3",
-      "y": 90
-    },
-    "bites=4,facing=east,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_4",
-      "y": 90
-    },
-    "bites=5,facing=east,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_5",
-      "y": 90
-    },
-    "bites=6,facing=east,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_6",
-      "y": 90
-    },
-    "bites=0,facing=east,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_0",
-      "y": 90
-    },
-    "bites=1,facing=east,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_1",
-      "y": 90
-    },
-    "bites=2,facing=east,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_2",
-      "y": 90
-    },
-    "bites=3,facing=east,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_3",
-      "y": 90
-    },
-    "bites=4,facing=east,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_4",
-      "y": 90
-    },
-    "bites=5,facing=east,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_5",
-      "y": 90
-    },
-    "bites=6,facing=east,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_6",
-      "y": 90
-    },
-    "bites=0,facing=south,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_0",
+    "bites=0,facing=south,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0",
       "y": 180
     },
-    "bites=1,facing=south,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_1",
+    "bites=0,facing=south,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0",
       "y": 180
     },
-    "bites=2,facing=south,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_2",
+    "bites=0,facing=south,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0",
       "y": 180
     },
-    "bites=3,facing=south,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_3",
+    "bites=0,facing=south,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0",
       "y": 180
     },
-    "bites=4,facing=south,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_4",
+    "bites=0,facing=south,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0",
       "y": 180
     },
-    "bites=5,facing=south,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_5",
-      "y": 180
-    },
-    "bites=6,facing=south,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_6",
-      "y": 180
-    },
-    "bites=0,facing=south,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_0",
-      "y": 180
-    },
-    "bites=1,facing=south,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_1",
-      "y": 180
-    },
-    "bites=2,facing=south,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_2",
-      "y": 180
-    },
-    "bites=3,facing=south,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_3",
-      "y": 180
-    },
-    "bites=4,facing=south,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_4",
-      "y": 180
-    },
-    "bites=5,facing=south,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_5",
-      "y": 180
-    },
-    "bites=6,facing=south,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_6",
-      "y": 180
-    },
-    "bites=0,facing=south,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_0",
-      "y": 180
-    },
-    "bites=1,facing=south,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_1",
-      "y": 180
-    },
-    "bites=2,facing=south,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_2",
-      "y": 180
-    },
-    "bites=3,facing=south,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_3",
-      "y": 180
-    },
-    "bites=4,facing=south,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_4",
-      "y": 180
-    },
-    "bites=5,facing=south,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_5",
-      "y": 180
-    },
-    "bites=6,facing=south,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_6",
-      "y": 180
-    },
-    "bites=0,facing=south,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_0",
-      "y": 180
-    },
-    "bites=1,facing=south,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_1",
-      "y": 180
-    },
-    "bites=2,facing=south,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_2",
-      "y": 180
-    },
-    "bites=3,facing=south,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_3",
-      "y": 180
-    },
-    "bites=4,facing=south,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_4",
-      "y": 180
-    },
-    "bites=5,facing=south,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_5",
-      "y": 180
-    },
-    "bites=6,facing=south,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_6",
-      "y": 180
-    },
-    "bites=0,facing=south,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_0",
-      "y": 180
-    },
-    "bites=1,facing=south,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_1",
-      "y": 180
-    },
-    "bites=2,facing=south,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_2",
-      "y": 180
-    },
-    "bites=3,facing=south,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_3",
-      "y": 180
-    },
-    "bites=4,facing=south,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_4",
-      "y": 180
-    },
-    "bites=5,facing=south,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_5",
-      "y": 180
-    },
-    "bites=6,facing=south,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_6",
-      "y": 180
-    },
-    "bites=0,facing=south,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_0",
-      "y": 180
-    },
-    "bites=1,facing=south,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_1",
-      "y": 180
-    },
-    "bites=2,facing=south,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_2",
-      "y": 180
-    },
-    "bites=3,facing=south,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_3",
-      "y": 180
-    },
-    "bites=4,facing=south,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_4",
-      "y": 180
-    },
-    "bites=5,facing=south,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_5",
-      "y": 180
-    },
-    "bites=6,facing=south,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_6",
-      "y": 180
-    },
-    "bites=0,facing=west,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_0",
+    "bites=0,facing=west,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0",
       "y": 270
     },
-    "bites=1,facing=west,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_1",
+    "bites=0,facing=west,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0",
       "y": 270
     },
-    "bites=2,facing=west,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_2",
+    "bites=0,facing=west,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0",
       "y": 270
     },
-    "bites=3,facing=west,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_3",
+    "bites=0,facing=west,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0",
       "y": 270
     },
-    "bites=4,facing=west,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_4",
+    "bites=0,facing=west,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_0",
       "y": 270
     },
-    "bites=5,facing=west,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_5",
+    "bites=1,facing=north,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1"
+    },
+    "bites=1,facing=north,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1"
+    },
+    "bites=1,facing=north,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1"
+    },
+    "bites=1,facing=north,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1"
+    },
+    "bites=1,facing=north,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1"
+    },
+    "bites=1,facing=east,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1",
+      "y": 90
+    },
+    "bites=1,facing=east,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1",
+      "y": 90
+    },
+    "bites=1,facing=east,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1",
+      "y": 90
+    },
+    "bites=1,facing=east,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1",
+      "y": 90
+    },
+    "bites=1,facing=east,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1",
+      "y": 90
+    },
+    "bites=1,facing=south,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1",
+      "y": 180
+    },
+    "bites=1,facing=south,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1",
+      "y": 180
+    },
+    "bites=1,facing=south,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1",
+      "y": 180
+    },
+    "bites=1,facing=south,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1",
+      "y": 180
+    },
+    "bites=1,facing=south,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1",
+      "y": 180
+    },
+    "bites=1,facing=west,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1",
       "y": 270
     },
-    "bites=6,facing=west,part=0": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z0_6",
+    "bites=1,facing=west,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1",
       "y": 270
     },
-    "bites=0,facing=west,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_0",
+    "bites=1,facing=west,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1",
       "y": 270
     },
-    "bites=1,facing=west,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_1",
+    "bites=1,facing=west,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1",
       "y": 270
     },
-    "bites=2,facing=west,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_2",
+    "bites=1,facing=west,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_1",
       "y": 270
     },
-    "bites=3,facing=west,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_3",
+    "bites=2,facing=north,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2"
+    },
+    "bites=2,facing=north,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2"
+    },
+    "bites=2,facing=north,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2"
+    },
+    "bites=2,facing=north,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2"
+    },
+    "bites=2,facing=north,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2"
+    },
+    "bites=2,facing=east,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2",
+      "y": 90
+    },
+    "bites=2,facing=east,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2",
+      "y": 90
+    },
+    "bites=2,facing=east,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2",
+      "y": 90
+    },
+    "bites=2,facing=east,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2",
+      "y": 90
+    },
+    "bites=2,facing=east,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2",
+      "y": 90
+    },
+    "bites=2,facing=south,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2",
+      "y": 180
+    },
+    "bites=2,facing=south,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2",
+      "y": 180
+    },
+    "bites=2,facing=south,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2",
+      "y": 180
+    },
+    "bites=2,facing=south,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2",
+      "y": 180
+    },
+    "bites=2,facing=south,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2",
+      "y": 180
+    },
+    "bites=2,facing=west,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2",
       "y": 270
     },
-    "bites=4,facing=west,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_4",
+    "bites=2,facing=west,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2",
       "y": 270
     },
-    "bites=5,facing=west,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_5",
+    "bites=2,facing=west,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2",
       "y": 270
     },
-    "bites=6,facing=west,part=1": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z0_6",
+    "bites=2,facing=west,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2",
       "y": 270
     },
-    "bites=0,facing=west,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_0",
+    "bites=2,facing=west,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_2",
       "y": 270
     },
-    "bites=1,facing=west,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_1",
+    "bites=3,facing=north,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3"
+    },
+    "bites=3,facing=north,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3"
+    },
+    "bites=3,facing=north,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3"
+    },
+    "bites=3,facing=north,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3"
+    },
+    "bites=3,facing=north,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3"
+    },
+    "bites=3,facing=east,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3",
+      "y": 90
+    },
+    "bites=3,facing=east,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3",
+      "y": 90
+    },
+    "bites=3,facing=east,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3",
+      "y": 90
+    },
+    "bites=3,facing=east,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3",
+      "y": 90
+    },
+    "bites=3,facing=east,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3",
+      "y": 90
+    },
+    "bites=3,facing=south,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3",
+      "y": 180
+    },
+    "bites=3,facing=south,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3",
+      "y": 180
+    },
+    "bites=3,facing=south,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3",
+      "y": 180
+    },
+    "bites=3,facing=south,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3",
+      "y": 180
+    },
+    "bites=3,facing=south,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3",
+      "y": 180
+    },
+    "bites=3,facing=west,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3",
       "y": 270
     },
-    "bites=2,facing=west,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_2",
+    "bites=3,facing=west,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3",
       "y": 270
     },
-    "bites=3,facing=west,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_3",
+    "bites=3,facing=west,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3",
       "y": 270
     },
-    "bites=4,facing=west,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_4",
+    "bites=3,facing=west,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3",
       "y": 270
     },
-    "bites=5,facing=west,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_5",
+    "bites=3,facing=west,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_3",
       "y": 270
     },
-    "bites=6,facing=west,part=2": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z0_6",
+    "bites=4,facing=north,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4"
+    },
+    "bites=4,facing=north,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4"
+    },
+    "bites=4,facing=north,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4"
+    },
+    "bites=4,facing=north,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4"
+    },
+    "bites=4,facing=north,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4"
+    },
+    "bites=4,facing=east,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4",
+      "y": 90
+    },
+    "bites=4,facing=east,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4",
+      "y": 90
+    },
+    "bites=4,facing=east,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4",
+      "y": 90
+    },
+    "bites=4,facing=east,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4",
+      "y": 90
+    },
+    "bites=4,facing=east,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4",
+      "y": 90
+    },
+    "bites=4,facing=south,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4",
+      "y": 180
+    },
+    "bites=4,facing=south,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4",
+      "y": 180
+    },
+    "bites=4,facing=south,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4",
+      "y": 180
+    },
+    "bites=4,facing=south,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4",
+      "y": 180
+    },
+    "bites=4,facing=south,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4",
+      "y": 180
+    },
+    "bites=4,facing=west,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4",
       "y": 270
     },
-    "bites=0,facing=west,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_0",
+    "bites=4,facing=west,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4",
       "y": 270
     },
-    "bites=1,facing=west,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_1",
+    "bites=4,facing=west,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4",
       "y": 270
     },
-    "bites=2,facing=west,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_2",
+    "bites=4,facing=west,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4",
       "y": 270
     },
-    "bites=3,facing=west,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_3",
+    "bites=4,facing=west,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_4",
       "y": 270
     },
-    "bites=4,facing=west,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_4",
+    "bites=5,facing=north,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5"
+    },
+    "bites=5,facing=north,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5"
+    },
+    "bites=5,facing=north,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5"
+    },
+    "bites=5,facing=north,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5"
+    },
+    "bites=5,facing=north,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5"
+    },
+    "bites=5,facing=east,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5",
+      "y": 90
+    },
+    "bites=5,facing=east,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5",
+      "y": 90
+    },
+    "bites=5,facing=east,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5",
+      "y": 90
+    },
+    "bites=5,facing=east,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5",
+      "y": 90
+    },
+    "bites=5,facing=east,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5",
+      "y": 90
+    },
+    "bites=5,facing=south,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5",
+      "y": 180
+    },
+    "bites=5,facing=south,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5",
+      "y": 180
+    },
+    "bites=5,facing=south,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5",
+      "y": 180
+    },
+    "bites=5,facing=south,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5",
+      "y": 180
+    },
+    "bites=5,facing=south,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5",
+      "y": 180
+    },
+    "bites=5,facing=west,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5",
       "y": 270
     },
-    "bites=5,facing=west,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_5",
+    "bites=5,facing=west,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5",
       "y": 270
     },
-    "bites=6,facing=west,part=3": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x0_z1_6",
+    "bites=5,facing=west,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5",
       "y": 270
     },
-    "bites=0,facing=west,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_0",
+    "bites=5,facing=west,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5",
       "y": 270
     },
-    "bites=1,facing=west,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_1",
+    "bites=5,facing=west,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_5",
       "y": 270
     },
-    "bites=2,facing=west,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_2",
+    "bites=6,facing=north,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6"
+    },
+    "bites=6,facing=north,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6"
+    },
+    "bites=6,facing=north,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6"
+    },
+    "bites=6,facing=north,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6"
+    },
+    "bites=6,facing=north,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6"
+    },
+    "bites=6,facing=east,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6",
+      "y": 90
+    },
+    "bites=6,facing=east,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6",
+      "y": 90
+    },
+    "bites=6,facing=east,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6",
+      "y": 90
+    },
+    "bites=6,facing=east,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6",
+      "y": 90
+    },
+    "bites=6,facing=east,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6",
+      "y": 90
+    },
+    "bites=6,facing=south,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6",
+      "y": 180
+    },
+    "bites=6,facing=south,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6",
+      "y": 180
+    },
+    "bites=6,facing=south,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6",
+      "y": 180
+    },
+    "bites=6,facing=south,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6",
+      "y": 180
+    },
+    "bites=6,facing=south,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6",
+      "y": 180
+    },
+    "bites=6,facing=west,quality=0": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6",
       "y": 270
     },
-    "bites=3,facing=west,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_3",
+    "bites=6,facing=west,quality=1": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6",
       "y": 270
     },
-    "bites=4,facing=west,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_4",
+    "bites=6,facing=west,quality=2": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6",
       "y": 270
     },
-    "bites=5,facing=west,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_5",
+    "bites=6,facing=west,quality=3": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6",
       "y": 270
     },
-    "bites=6,facing=west,part=4": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x1_z1_6",
-      "y": 270
-    },
-    "bites=0,facing=west,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_0",
-      "y": 270
-    },
-    "bites=1,facing=west,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_1",
-      "y": 270
-    },
-    "bites=2,facing=west,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_2",
-      "y": 270
-    },
-    "bites=3,facing=west,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_3",
-      "y": 270
-    },
-    "bites=4,facing=west,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_4",
-      "y": 270
-    },
-    "bites=5,facing=west,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_5",
-      "y": 270
-    },
-    "bites=6,facing=west,part=5": {
-      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_x2_z1_6",
+    "bites=6,facing=west,quality=4": {
+      "model": "kaleidoscope_fish_feast:block/food/dragon_pearl_banquet/dragon_pearl_banquet_6",
       "y": 270
     }
   }
