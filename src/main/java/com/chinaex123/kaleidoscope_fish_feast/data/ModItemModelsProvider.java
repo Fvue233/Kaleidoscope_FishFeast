@@ -36,7 +36,7 @@ public class ModItemModelsProvider extends ItemModelProvider {
 
         // ==================== 小食与工具 ====================
         basicItem(KSFFItems.FISH_SIU_MAI.get());
-        handheldItem(KSFFItems.FRYING_SKIMMER.get());
+        // frying_skimmer 使用手写分视角模型：手持 3D、物品栏 2D，不走 datagen
     }
 
     private void foodItem(Item item) {

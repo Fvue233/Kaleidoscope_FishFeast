@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kaleidoscope_fish_feast:block/frying_skimmer"
+    },
+    "facing=east": {
+      "model": "kaleidoscope_fish_feast:block/frying_skimmer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kaleidoscope_fish_feast:block/frying_skimmer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kaleidoscope_fish_feast:block/frying_skimmer",
+      "y": 270
+    }
+  }
+}

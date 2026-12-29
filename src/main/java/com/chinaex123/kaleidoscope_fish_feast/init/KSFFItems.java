@@ -5,10 +5,15 @@ import com.chinaex123.kaleidoscope_fish_feast.item.FryingSkimmerItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.BowlFoodBlockItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.CandiedSkewerItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.FruitSkewerItem;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -87,9 +92,16 @@ public interface KSFFItems {
     DeferredItem<Item> CANDIED_INCANDESCENT_LARVA_SKEWER = ITEMS.register("candied_incandescent_larva_skewer",
             () -> new CandiedSkewerItem(KSFFBlocks.CANDIED_INCANDESCENT_LARVA_SKEWER_UPRIGHT,
                     KSFFBlocks.CANDIED_INCANDESCENT_LARVA_SKEWER_SIDE, KSFFFoods.CANDIED_INCANDESCENT_LARVA_SKEWER));
-    /** 油炸漏网 */
+    /** 油炸漏网：可装备在头上，属性同锁链头盔（+2 护甲，165 耐久）。 */
     DeferredItem<Item> FRYING_SKIMMER = ITEMS.register("frying_skimmer",
-            () -> new FryingSkimmerItem(new Item.Properties()));
+            () -> new FryingSkimmerItem(KSFFBlocks.FRYING_SKIMMER.get(), new Item.Properties()
+                    .durability(ArmorItem.Type.HELMET.getDurability(15))
+                    .attributes(ItemAttributeModifiers.builder()
+                            .add(Attributes.ARMOR,
+                                    new AttributeModifier(KaleidoscopeFishFeast.id("armor.frying_skimmer"),
+                                            2.0, AttributeModifier.Operation.ADD_VALUE),
+                                    EquipmentSlotGroup.HEAD)
+                            .build())));
     /** 油炸锅 */
     DeferredItem<BlockItem> DEEP_FRYER = ITEMS.register("deep_fryer",
             () -> new BlockItem(KSFFBlocks.DEEP_FRYER.get(), new Item.Properties()));

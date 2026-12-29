@@ -2,11 +2,15 @@ package com.chinaex123.kaleidoscope_fish_feast.init;
 
 import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
 import com.chinaex123.kaleidoscope_fish_feast.block.DeepFryerBlock;
+import com.chinaex123.kaleidoscope_fish_feast.block.FryingSkimmerBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.decoration.CandiedSkewerBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBiteBlock;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -127,23 +131,30 @@ public interface KSFFBlocks {
     /** 基岩虫糖葫芦（直立） */
     DeferredBlock<Block> CANDIED_BEDROCK_BUG_SKEWER_UPRIGHT = candiedSkewer(
             "candied_bedrock_bug_skewer_upright", 12, true,
-            () -> KSFFItems.CANDIED_BEDROCK_BUG_SKEWER.get(), 8);
+            KSFFItems.CANDIED_BEDROCK_BUG_SKEWER, 8);
     /** 基岩虫糖葫芦（横放） */
     DeferredBlock<Block> CANDIED_BEDROCK_BUG_SKEWER_SIDE = candiedSkewer(
             "candied_bedrock_bug_skewer_side", 5, false,
-            () -> KSFFItems.CANDIED_BEDROCK_BUG_SKEWER.get(), 8);
+            KSFFItems.CANDIED_BEDROCK_BUG_SKEWER, 8);
     /** 白炽幼虫糖葫芦（直立） */
     DeferredBlock<Block> CANDIED_INCANDESCENT_LARVA_SKEWER_UPRIGHT = candiedSkewer(
             "candied_incandescent_larva_skewer_upright", 12, true,
-            () -> KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER.get(), 8);
+            KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER, 8);
     /** 白炽幼虫糖葫芦（横放） */
     DeferredBlock<Block> CANDIED_INCANDESCENT_LARVA_SKEWER_SIDE = candiedSkewer(
             "candied_incandescent_larva_skewer_side", 5, false,
-            () -> KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER.get(), 8);
+            KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER, 8);
 
     // ==================== 厨具 ====================
     /** 油炸锅 */
     DeferredBlock<DeepFryerBlock> DEEP_FRYER = BLOCKS.register("deep_fryer", DeepFryerBlock::new);
+    /** 油炸漏网 */
+    DeferredBlock<FryingSkimmerBlock> FRYING_SKIMMER = BLOCKS.register("frying_skimmer",
+            () -> new FryingSkimmerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(1.0F)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()));
 
     private static DeferredBlock<FoodBiteBlock> dish(String name, FoodProperties food) {
         return registerFood(name, food, 4, false);
