@@ -2,6 +2,7 @@ package com.chinaex123.kaleidoscope_fish_feast.init;
 
 import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
 import com.chinaex123.kaleidoscope_fish_feast.block.DeepFryerBlock;
+import com.chinaex123.kaleidoscope_fish_feast.block.DragonPearlBanquetBlock;
 import com.chinaex123.kaleidoscope_fish_feast.block.FryingSkimmerBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.decoration.CandiedSkewerBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.decoration.PlateBlock;
@@ -94,8 +95,9 @@ public interface KSFFBlocks {
             () -> KSFFItems.FISH_SIU_MAI.get());
 
     // ==================== 传说鱼宴 ====================
-    /** 龙鱼衔珠宴：与普通方块食物一样注册，只是分食份数为 6 */
-    DeferredBlock<FoodBiteBlock> DRAGON_PEARL_BANQUET = largeDish("dragon_pearl_banquet", KSFFFoods.DRAGON_PEARL_BANQUET);
+    /** 龙鱼衔珠宴 */
+    DeferredBlock<FoodBiteBlock> DRAGON_PEARL_BANQUET = BLOCKS.register("dragon_pearl_banquet",
+            () -> new DragonPearlBanquetBlock(KSFFFoods.DRAGON_PEARL_BANQUET, 6));
     /** 蓝泉水晶冻 */
     DeferredBlock<FoodBiteBlock> PUPFISH_CRYSTAL_ASPIC = smallPlate("pupfish_crystal_aspic", KSFFFoods.PUPFISH_CRYSTAL_ASPIC);
     /** 点金菊花鱼 */
