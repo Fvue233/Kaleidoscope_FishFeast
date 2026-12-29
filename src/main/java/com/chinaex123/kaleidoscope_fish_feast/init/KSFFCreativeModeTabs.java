@@ -48,7 +48,6 @@ public interface KSFFCreativeModeTabs {
             event.accept(KSFFItems.RAW_SCALLION_STEAMED_FISH.get());
             event.accept(KSFFItems.RAW_STEAMED_EGG_WITH_FISH_ROE.get());
             event.accept(KSFFItems.RAW_STARFISH_ROE_CUSTARD.get());
-            event.accept(KSFFItems.FISH_SIU_MAI.get());
             event.accept(KSFFItems.BEDROCK_BUG_SKEWER.get());
             event.accept(KSFFItems.INCANDESCENT_LARVA_SKEWER.get());
             event.accept(KSFFItems.CANDIED_BEDROCK_BUG_SKEWER.get());
@@ -94,6 +93,7 @@ public interface KSFFCreativeModeTabs {
             event.accept(KSFFItems.GRILLED_FISH_SKEWERS.get());
             event.accept(KSFFItems.ROE_FRIED_RICE.get());
             event.accept(KSFFItems.LETTUCE_FISH_WRAPS.get());
+            event.accept(KSFFItems.FISH_SIU_MAI.get());
             event.accept(KSFFItems.FISH_SIU_MAI_PLATE.get());
 
             // ==================== 联动 ====================

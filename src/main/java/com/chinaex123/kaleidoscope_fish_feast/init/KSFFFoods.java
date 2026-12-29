@@ -1,6 +1,12 @@
 package com.chinaex123.kaleidoscope_fish_feast.init;
 
+import com.chinaex123.kaleidoscope_fish_feast.util.EffectPair;
 import com.chinaex123.kaleidoscope_fish_feast.util.FoodBuilderHelper;
+import com.github.ysbbbbbb.kaleidoscopecookery.init.ModEffects;
+import net.minecraft.core.Holder;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 
 public interface KSFFFoods {
@@ -10,7 +16,9 @@ public interface KSFFFoods {
     FoodProperties FISH_PART = FoodBuilderHelper.simple(2, 0.4F);
     FoodProperties FISH_ROE_ITEM = FoodBuilderHelper.simple(2, 1.0F);
     FoodProperties RAW_FISH_BALL = FoodBuilderHelper.simple(2, 0.6F);
-    FoodProperties SIU_MAI = FoodBuilderHelper.simple(3, 0.8F);
+    /** 鲜鱼烧麦（单只）：从一盘鲜鱼烧麦右键取出，带原本拼盘的效果 */
+    FoodProperties SIU_MAI = FoodBuilderHelper.simple(3, 0.8F,
+            custom(ModEffects.PRESERVATION), vanilla(MobEffects.SATURATION), custom(KSFFEffect.LUCKY_CATCH));
     /** 海星籽 */
     FoodProperties STARFISH_ROE = FoodBuilderHelper.simple(2, 1.0F);
     /** 章鱼足 */
@@ -30,106 +38,162 @@ public interface KSFFFoods {
 
     // ==================== 传统鱼宴 ====================
     /** 糖醋鱼 */
-    FoodProperties SWEET_SOUR_FISH = FoodBuilderHelper.simple(12, 1.4F);
+    FoodProperties SWEET_SOUR_FISH = FoodBuilderHelper.simple(12, 1.4F,
+            custom(KSFFEffect.WARM_BELLY), custom(ModEffects.VIGOR));
     /** 剁椒鱼头 */
-    FoodProperties CHOP_BELL_PEPPER_FISH_HEAD = FoodBuilderHelper.simple(12, 1.4F);
+    FoodProperties CHOP_BELL_PEPPER_FISH_HEAD = FoodBuilderHelper.simple(12, 1.4F,
+            custom(ModEffects.HINDER), vanilla(MobEffects.DAMAGE_BOOST));
     /** 水煮鱼片 */
-    FoodProperties FILLETS_BOILED_IN_HOT_CHILI_OIL = FoodBuilderHelper.simple(13, 1.4F);
+    FoodProperties FILLETS_BOILED_IN_HOT_CHILI_OIL = FoodBuilderHelper.simple(13, 1.4F,
+            custom(ModEffects.HINDER), vanilla(MobEffects.DAMAGE_BOOST), custom(KSFFEffect.WARM_BELLY));
     /** 酸菜魚 */
-    FoodProperties SAUERKRAUT_FISH = FoodBuilderHelper.simple(12, 1.4F);
+    FoodProperties SAUERKRAUT_FISH = FoodBuilderHelper.simple(12, 1.4F,
+            custom(KSFFEffect.WARM_BELLY), custom(ModEffects.HINDER));
     /** 酸辣鱼头煲 */
-    FoodProperties SPICY_SOUR_FISH_HEAD_POT_SOUP = FoodBuilderHelper.simple(10, 1.6F);
+    FoodProperties SPICY_SOUR_FISH_HEAD_POT_SOUP = FoodBuilderHelper.simple(10, 1.6F,
+            custom(ModEffects.WARMTH), custom(KSFFEffect.WARM_BELLY));
     /** 豉汁蒸鱼头 */
-    FoodProperties BLACK_BEAN_FISH_HEAD = FoodBuilderHelper.simple(11, 1.4F);
+    FoodProperties BLACK_BEAN_FISH_HEAD = FoodBuilderHelper.simple(11, 1.4F,
+            custom(ModEffects.PRESERVATION), vanilla(MobEffects.REGENERATION));
     /** 葱油清蒸鱼 */
-    FoodProperties SCALLION_STEAMED_FISH = FoodBuilderHelper.simple(12, 1.4F);
+    FoodProperties SCALLION_STEAMED_FISH = FoodBuilderHelper.simple(12, 1.4F,
+            custom(ModEffects.PRESERVATION), vanilla(MobEffects.REGENERATION));
     /** 糟溜鱼片 */
-    FoodProperties WINE_SAUCE_FILLET = FoodBuilderHelper.simple(10, 1.4F);
+    FoodProperties WINE_SAUCE_FILLET = FoodBuilderHelper.simple(10, 1.4F,
+            custom(KSFFEffect.WARM_BELLY), vanilla(MobEffects.MOVEMENT_SPEED));
     /** 宋嫂鱼羹 */
-    FoodProperties SONG_SAO_FISH_SOUP = FoodBuilderHelper.simple(9, 1.6F);
+    FoodProperties SONG_SAO_FISH_SOUP = FoodBuilderHelper.simple(9, 1.6F,
+            custom(ModEffects.WARMTH), vanilla(MobEffects.REGENERATION), custom(KSFFEffect.WARM_BELLY));
     /** 福州鱼丸汤 */
-    FoodProperties FUZHOU_FISH_BALL_SOUP = FoodBuilderHelper.simple(9, 1.6F);
+    FoodProperties FUZHOU_FISH_BALL_SOUP = FoodBuilderHelper.simple(9, 1.6F,
+            custom(ModEffects.WARMTH), vanilla(MobEffects.SATURATION));
     /** 糯米鱼骨汤 */
-    FoodProperties FISH_BONE_CONGEE = FoodBuilderHelper.simple(8, 1.6F);
+    FoodProperties FISH_BONE_CONGEE = FoodBuilderHelper.simple(8, 1.6F,
+            custom(KSFFEffect.STURDY_BONES), custom(ModEffects.WARMTH));
     /** 顺德凉拌鱼皮 */
-    FoodProperties SHUNDE_FISH_SKIN = FoodBuilderHelper.simple(7, 1.2F);
+    FoodProperties SHUNDE_FISH_SKIN = FoodBuilderHelper.simple(7, 1.2F,
+            custom(ModEffects.PRESERVATION), vanilla(MobEffects.MOVEMENT_SPEED));
     /** 香酥炸鱼皮 */
-    FoodProperties CRISPY_FISH_SKIN = FoodBuilderHelper.simple(6, 1.2F);
+    FoodProperties CRISPY_FISH_SKIN = FoodBuilderHelper.simple(6, 1.2F,
+            custom(KSFFEffect.CRISPY_SHELL), custom(ModEffects.VIGOR));
     /** 鱼肉天妇罗 */
-    FoodProperties FISH_TEMPURA = FoodBuilderHelper.simple(8, 1.2F);
+    FoodProperties FISH_TEMPURA = FoodBuilderHelper.simple(8, 1.2F,
+            custom(KSFFEffect.CRISPY_SHELL), vanilla(MobEffects.MOVEMENT_SPEED));
     /** 椒盐鱼骨 */
-    FoodProperties SALT_PEPPER_FISH_BONES = FoodBuilderHelper.simple(6, 1.2F);
+    FoodProperties SALT_PEPPER_FISH_BONES = FoodBuilderHelper.simple(6, 1.2F,
+            custom(KSFFEffect.STURDY_BONES), custom(ModEffects.HINDER));
     /** 黄金炸鱼丸 */
-    FoodProperties GOLDEN_FISH_BALLS = FoodBuilderHelper.simple(8, 1.4F);
+    FoodProperties GOLDEN_FISH_BALLS = FoodBuilderHelper.simple(8, 1.4F,
+            custom(KSFFEffect.CRISPY_SHELL), vanilla(MobEffects.SATURATION));
     /** 泡椒鱼杂 */
-    FoodProperties PICKLED_PEPPER_FISH_OFFAL = FoodBuilderHelper.simple(9, 1.4F);
+    FoodProperties PICKLED_PEPPER_FISH_OFFAL = FoodBuilderHelper.simple(9, 1.4F,
+            custom(ModEffects.HINDER), custom(KSFFEffect.WARM_BELLY));
     /** 松鼠鳜鱼 */
-    FoodProperties SQUIRREL_MANDARIN_FISH = FoodBuilderHelper.simple(12, 1.4F);
+    FoodProperties SQUIRREL_MANDARIN_FISH = FoodBuilderHelper.simple(12, 1.4F,
+            custom(ModEffects.VIGOR), vanilla(MobEffects.MOVEMENT_SPEED), custom(KSFFEffect.LUCKY_CATCH));
     /** 香煎三文鱼 */
-    FoodProperties LIME_SEARED_SALMON = FoodBuilderHelper.simple(11, 1.4F);
+    FoodProperties LIME_SEARED_SALMON = FoodBuilderHelper.simple(11, 1.4F,
+            custom(ModEffects.WARMTH), custom(ModEffects.VIGOR), vanilla(MobEffects.WATER_BREATHING));
     /** 海苔刺身卷 */
-    FoodProperties NORI_COD_ROLLS = FoodBuilderHelper.simple(8, 1.2F);
+    FoodProperties NORI_COD_ROLLS = FoodBuilderHelper.simple(8, 1.2F,
+            custom(ModEffects.PRESERVATION), vanilla(MobEffects.WATER_BREATHING));
     /** 蒲烧鳗鱼饭 */
-    FoodProperties KABAYAKI_EEL_RICE = FoodBuilderHelper.simple(13, 1.4F);
+    FoodProperties KABAYAKI_EEL_RICE = FoodBuilderHelper.simple(13, 1.4F,
+            custom(KSFFEffect.WARM_BELLY), vanilla(MobEffects.SATURATION), custom(ModEffects.VIGOR));
     /** 番茄龙利鱼 */
-    FoodProperties TOMATO_SOLE_FILLET = FoodBuilderHelper.simple(10, 1.4F);
+    FoodProperties TOMATO_SOLE_FILLET = FoodBuilderHelper.simple(10, 1.4F,
+            custom(ModEffects.WARMTH), vanilla(MobEffects.REGENERATION));
     /** 鱼籽蒸水蛋 */
-    FoodProperties STEAMED_EGG_WITH_FISH_ROE = FoodBuilderHelper.simple(9, 1.4F);
+    FoodProperties STEAMED_EGG_WITH_FISH_ROE = FoodBuilderHelper.simple(9, 1.4F,
+            custom(ModEffects.PRESERVATION), vanilla(MobEffects.REGENERATION));
     /** 砂锅鲫鱼豆腐汤 */
-    FoodProperties CRUCIAN_CARP_TOFU_SOUP = FoodBuilderHelper.simple(9, 1.6F);
+    FoodProperties CRUCIAN_CARP_TOFU_SOUP = FoodBuilderHelper.simple(9, 1.6F,
+            custom(ModEffects.WARMTH), custom(KSFFEffect.STURDY_BONES), vanilla(MobEffects.REGENERATION));
     /** 蜜汁鱼排 */
-    FoodProperties HONEY_GLAZED_COD = FoodBuilderHelper.simple(11, 1.4F);
+    FoodProperties HONEY_GLAZED_COD = FoodBuilderHelper.simple(11, 1.4F,
+            vanilla(MobEffects.SATURATION), custom(ModEffects.VIGOR));
     /** 双椒炒鱼丁 */
-    FoodProperties TWIN_PEPPER_FISH = FoodBuilderHelper.simple(10, 1.4F);
+    FoodProperties TWIN_PEPPER_FISH = FoodBuilderHelper.simple(10, 1.4F,
+            custom(ModEffects.HINDER), vanilla(MobEffects.MOVEMENT_SPEED));
     /** 海苔鱼籽饭团 */
-    FoodProperties ROE_RICE_BALLS = FoodBuilderHelper.simple(9, 1.2F);
+    FoodProperties ROE_RICE_BALLS = FoodBuilderHelper.simple(9, 1.2F,
+            custom(ModEffects.PRESERVATION), vanilla(MobEffects.SATURATION));
     /** 三文鱼握寿司 */
-    FoodProperties SALMON_NIGIRI = FoodBuilderHelper.simple(8, 1.2F);
+    FoodProperties SALMON_NIGIRI = FoodBuilderHelper.simple(8, 1.2F,
+            custom(ModEffects.PRESERVATION), vanilla(MobEffects.WATER_BREATHING), custom(KSFFEffect.LUCKY_CATCH));
     /** 紫菜鱼丸面 */
-    FoodProperties FISH_BALL_NOODLES = FoodBuilderHelper.simple(10, 1.6F);
+    FoodProperties FISH_BALL_NOODLES = FoodBuilderHelper.simple(10, 1.6F,
+            custom(KSFFEffect.WARM_BELLY), vanilla(MobEffects.SATURATION));
     /** 金黄薯鱼饼 */
-    FoodProperties POTATO_FISH_CAKES = FoodBuilderHelper.simple(9, 1.4F);
+    FoodProperties POTATO_FISH_CAKES = FoodBuilderHelper.simple(9, 1.4F,
+            custom(KSFFEffect.CRISPY_SHELL), vanilla(MobEffects.SATURATION));
     /** 菌菇鱼片煲 */
-    FoodProperties MUSHROOM_FISH_POT = FoodBuilderHelper.simple(10, 1.6F);
+    FoodProperties MUSHROOM_FISH_POT = FoodBuilderHelper.simple(10, 1.6F,
+            custom(ModEffects.WARMTH), vanilla(MobEffects.REGENERATION));
     /** 香辣烤鱼串 */
-    FoodProperties GRILLED_FISH_SKEWERS = FoodBuilderHelper.simple(9, 1.4F);
+    FoodProperties GRILLED_FISH_SKEWERS = FoodBuilderHelper.simple(9, 1.4F,
+            custom(ModEffects.HINDER), vanilla(MobEffects.DAMAGE_BOOST));
     /** 鱼籽蛋炒饭 */
-    FoodProperties ROE_FRIED_RICE = FoodBuilderHelper.simple(11, 1.4F);
+    FoodProperties ROE_FRIED_RICE = FoodBuilderHelper.simple(11, 1.4F,
+            vanilla(MobEffects.SATURATION), custom(ModEffects.VIGOR));
     /** 生菜鱼松卷 */
-    FoodProperties LETTUCE_FISH_WRAPS = FoodBuilderHelper.simple(8, 1.2F);
-    /** 一盘鲜鱼烧麦 */
-    FoodProperties FISH_SIU_MAI_PLATE = FoodBuilderHelper.simple(10, 1.4F);
-
+    FoodProperties LETTUCE_FISH_WRAPS = FoodBuilderHelper.simple(8, 1.2F,
+            custom(ModEffects.PRESERVATION), vanilla(MobEffects.MOVEMENT_SPEED));
     /** 拔丝金海星 */
-    FoodProperties SUGAR_GLAZED_STARFISH = FoodBuilderHelper.simple(10, 1.4F);
+    FoodProperties SUGAR_GLAZED_STARFISH = FoodBuilderHelper.simple(10, 1.4F,
+            custom(KSFFEffect.WISHING_STAR), custom(KSFFEffect.LUCKY_CATCH));
     /** 海星籽蒸蛋 */
-    FoodProperties STARFISH_ROE_CUSTARD = FoodBuilderHelper.simple(9, 1.4F);
+    FoodProperties STARFISH_ROE_CUSTARD = FoodBuilderHelper.simple(9, 1.4F,
+            custom(ModEffects.PRESERVATION), vanilla(MobEffects.REGENERATION));
     /** 照烧章鱼足 */
-    FoodProperties TERIYAKI_PENTAPUS = FoodBuilderHelper.simple(11, 1.4F);
+    FoodProperties TERIYAKI_PENTAPUS = FoodBuilderHelper.simple(11, 1.4F,
+            vanilla(MobEffects.MOVEMENT_SPEED), vanilla(MobEffects.SATURATION));
     /** 章鱼小丸子 */
-    FoodProperties TAKOYAKI = FoodBuilderHelper.simple(9, 1.4F);
+    FoodProperties TAKOYAKI = FoodBuilderHelper.simple(9, 1.4F,
+            custom(KSFFEffect.CRISPY_SHELL), vanilla(MobEffects.SATURATION), vanilla(MobEffects.MOVEMENT_SPEED));
     /** 冰镇水母丝 */
-    FoodProperties ICED_JELLYFISH_RIBBONS = FoodBuilderHelper.simple(6, 1.0F);
+    FoodProperties ICED_JELLYFISH_RIBBONS = FoodBuilderHelper.simple(6, 1.0F,
+            custom(ModEffects.TUNDRA_STRIDER), custom(KSFFEffect.BUBBLE_BLOW));
     /** 夜光水母冻 */
-    FoodProperties LUMINOUS_JELLYFISH_JELLY = FoodBuilderHelper.simple(7, 1.0F);
+    FoodProperties LUMINOUS_JELLYFISH_JELLY = FoodBuilderHelper.simple(7, 1.0F,
+            vanilla(MobEffects.NIGHT_VISION), custom(KSFFEffect.BUBBLE_BLOW), custom(ModEffects.PRESERVATION));
     /** 蛋黄焗海螺 */
-    FoodProperties YOLK_BAKED_CONCH = FoodBuilderHelper.simple(10, 1.4F);
+    FoodProperties YOLK_BAKED_CONCH = FoodBuilderHelper.simple(10, 1.4F,
+            custom(KSFFEffect.STURDY_BONES), vanilla(MobEffects.SATURATION));
     /** 螺片鲜鱼汤 */
-    FoodProperties CONCH_FISH_SOUP = FoodBuilderHelper.simple(9, 1.6F);
+    FoodProperties CONCH_FISH_SOUP = FoodBuilderHelper.simple(9, 1.6F,
+            custom(ModEffects.WARMTH), vanilla(MobEffects.REGENERATION), custom(KSFFEffect.BUBBLE_BLOW));
     /** 章鱼水母双拼 */
-    FoodProperties PENTAPUS_JELLYFISH_PLATTER = FoodBuilderHelper.simple(12, 1.4F);
+    FoodProperties PENTAPUS_JELLYFISH_PLATTER = FoodBuilderHelper.simple(12, 1.4F,
+            custom(KSFFEffect.BUBBLE_BLOW), vanilla(MobEffects.MOVEMENT_SPEED), custom(ModEffects.PRESERVATION));
 
     // ==================== 传说鱼宴 ====================
     /** 龙鱼衔珠宴（每份） */
-    FoodProperties DRAGON_PEARL_BANQUET = FoodBuilderHelper.simple(8, 0.8F);
+    FoodProperties DRAGON_PEARL_BANQUET = FoodBuilderHelper.simple(8, 0.8F,
+            custom(KSFFEffect.VOID_WALK), custom(ModEffects.VIGOR));
     /** 蓝泉水晶冻 */
-    FoodProperties PUPFISH_CRYSTAL_ASPIC = FoodBuilderHelper.simple(4, 0.6F);
+    FoodProperties PUPFISH_CRYSTAL_ASPIC = FoodBuilderHelper.simple(4, 0.6F,
+            custom(KSFFEffect.BEWITCHED), custom(ModEffects.PROJECTILE_DODGE));
     /** 点金菊花鱼 */
-    FoodProperties MIDAS_CHRYSANTHEMUM = FoodBuilderHelper.simple(6, 0.8F);
+    FoodProperties MIDAS_CHRYSANTHEMUM = FoodBuilderHelper.simple(6, 0.8F,
+            custom(KSFFEffect.MIDAS_TOUCH), custom(KSFFEffect.LUCKY_CATCH));
     /** 初代青鳞押寿司 */
-    FoodProperties ALPHA_PRESSED_SUSHI = FoodBuilderHelper.simple(5, 0.75F);
+    FoodProperties ALPHA_PRESSED_SUSHI = FoodBuilderHelper.simple(5, 0.75F,
+            custom(KSFFEffect.BOUNTIFUL_TIDE), custom(ModEffects.PRESERVATION));
     /** 古海腔棘煲 */
-    FoodProperties COELACANTH_CLAYPOT = FoodBuilderHelper.simple(6, 0.75F);
-    /** 寻虚流心包（单只 / 拼盘每份） */
-    FoodProperties VOIDSEEKER_BUN = FoodBuilderHelper.simple(6, 0.7F);
+    FoodProperties COELACANTH_CLAYPOT = FoodBuilderHelper.simple(6, 0.75F,
+            custom(KSFFEffect.ANCIENT_SCALES), custom(KSFFEffect.STURDY_BONES));
+    /** 寻虚流心包（单只）：从寻虚流心包拼盘右键取出，专属效果加在单只上 */
+    FoodProperties VOIDSEEKER_BUN = FoodBuilderHelper.simple(6, 0.7F,
+            custom(KSFFEffect.VOID_TRANSIT), custom(ModEffects.PROJECTILE_DODGE));
+
+    /** 原版效果：等级 2（II）、120 秒。 */
+    static EffectPair vanilla(Holder<MobEffect> effect) {
+        return EffectPair.of(() -> new MobEffectInstance(effect, 2400, 1), 1.0F);
+    }
+
+    /** 本模组 / 森罗厨房效果：等级 1、90 秒。 */
+    static EffectPair custom(Holder<MobEffect> effect) {
+        return EffectPair.of(() -> new MobEffectInstance(effect, 1800, 0), 1.0F);
+    }
 }

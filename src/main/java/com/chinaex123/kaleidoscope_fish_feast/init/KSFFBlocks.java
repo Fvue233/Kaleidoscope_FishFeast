@@ -5,6 +5,7 @@ import com.chinaex123.kaleidoscope_fish_feast.block.DeepFryerBlock;
 import com.chinaex123.kaleidoscope_fish_feast.block.DragonPearlBanquetBlock;
 import com.chinaex123.kaleidoscope_fish_feast.block.FryingSkimmerBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.decoration.CandiedSkewerBlock;
+import com.github.ysbbbbbb.kaleidoscopecookery.block.decoration.PlateBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBiteBlock;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
@@ -16,6 +17,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 public interface KSFFBlocks {
@@ -88,8 +90,9 @@ public interface KSFFBlocks {
     DeferredBlock<FoodBiteBlock> ROE_FRIED_RICE = dish("roe_fried_rice", KSFFFoods.ROE_FRIED_RICE);
     /** 生菜鱼松卷 */
     DeferredBlock<FoodBiteBlock> LETTUCE_FISH_WRAPS = dish("lettuce_fish_wraps", KSFFFoods.LETTUCE_FISH_WRAPS);
-    /** 一盘鲜鱼烧麦 */
-    DeferredBlock<FoodBiteBlock> FISH_SIU_MAI_PLATE = plate("fish_siu_mai_plate", KSFFFoods.FISH_SIU_MAI_PLATE);
+    /** 一盘鲜鱼烧麦：右键取出一只鲜鱼烧麦。此处用 lambda 延迟取 item，避免 KSFFBlocks/KSFFItems 静态字段循环初始化。 */
+    DeferredBlock<PlateBlock> FISH_SIU_MAI_PLATE = plateBlock("fish_siu_mai_plate",
+            () -> KSFFItems.FISH_SIU_MAI.get());
 
     // ==================== 传说鱼宴 ====================
     /** 龙鱼衔珠宴 */
@@ -103,8 +106,9 @@ public interface KSFFBlocks {
     DeferredBlock<FoodBiteBlock> ALPHA_PRESSED_SUSHI = smallPlate("alpha_pressed_sushi", KSFFFoods.ALPHA_PRESSED_SUSHI);
     /** 古海腔棘煲 */
     DeferredBlock<FoodBiteBlock> COELACANTH_CLAYPOT = smallPlate("coelacanth_claypot", KSFFFoods.COELACANTH_CLAYPOT);
-    /** 寻虚流心包拼盘 */
-    DeferredBlock<FoodBiteBlock> VOIDSEEKER_BUN_PLATE = plate("voidseeker_bun_plate", KSFFFoods.VOIDSEEKER_BUN);
+    /** 寻虚流心包拼盘：右键取出一只寻虚流心包 */
+    DeferredBlock<PlateBlock> VOIDSEEKER_BUN_PLATE = plateBlock("voidseeker_bun_plate",
+            () -> KSFFItems.VOIDSEEKER_BUN.get());
 
     // ==================== 联动 ====================
     /** 酸菜魚 */
@@ -133,19 +137,19 @@ public interface KSFFBlocks {
     /** 基岩虫糖葫芦（直立） */
     DeferredBlock<Block> CANDIED_BEDROCK_BUG_SKEWER_UPRIGHT = candiedSkewer(
             "candied_bedrock_bug_skewer_upright", 12, true,
-            KSFFItems.CANDIED_BEDROCK_BUG_SKEWER, 8);
+            () -> KSFFItems.CANDIED_BEDROCK_BUG_SKEWER.get(), 8);
     /** 基岩虫糖葫芦（横放） */
     DeferredBlock<Block> CANDIED_BEDROCK_BUG_SKEWER_SIDE = candiedSkewer(
             "candied_bedrock_bug_skewer_side", 5, false,
-            KSFFItems.CANDIED_BEDROCK_BUG_SKEWER, 8);
+            () -> KSFFItems.CANDIED_BEDROCK_BUG_SKEWER.get(), 8);
     /** 白炽幼虫糖葫芦（直立） */
     DeferredBlock<Block> CANDIED_INCANDESCENT_LARVA_SKEWER_UPRIGHT = candiedSkewer(
             "candied_incandescent_larva_skewer_upright", 12, true,
-            KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER, 8);
+            () -> KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER.get(), 8);
     /** 白炽幼虫糖葫芦（横放） */
     DeferredBlock<Block> CANDIED_INCANDESCENT_LARVA_SKEWER_SIDE = candiedSkewer(
             "candied_incandescent_larva_skewer_side", 5, false,
-            KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER, 8);
+            () -> KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER.get(), 8);
 
     // ==================== 厨具 ====================
     /** 油炸锅 */
@@ -166,8 +170,9 @@ public interface KSFFBlocks {
         return registerFood(name, food, 4, true);
     }
 
-    private static DeferredBlock<FoodBiteBlock> plate(String name, FoodProperties food) {
-        return registerFood(name, food, 5, true);
+    /** 拼盘：放置时 5 份，右键取出一份对应食物；手持该食物右键可放回补满。 */
+    private static DeferredBlock<PlateBlock> plateBlock(String name, Supplier<Item> item) {
+        return BLOCKS.register(name, () -> new PlateBlock(5, List.<Supplier<Item>>of(item)));
     }
 
     private static DeferredBlock<FoodBiteBlock> largeDish(String name, FoodProperties food) {
