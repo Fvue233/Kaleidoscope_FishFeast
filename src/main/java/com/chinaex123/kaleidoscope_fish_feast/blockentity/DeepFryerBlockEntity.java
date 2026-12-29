@@ -119,7 +119,8 @@ public class DeepFryerBlockEntity extends BlockEntity implements Container {
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, DeepFryerBlockEntity be) {
-        if (level.isClientSide || be.duration == 0 || be.hasResult() || be.oil < be.requiredOil) {
+        // 无油时不进行任何加工或失败结算，避免原料在空锅中被烧成骨粉。
+        if (level.isClientSide || be.duration == 0 || be.hasResult() || be.oil <= 0 || be.oil < be.requiredOil) {
             return;
         }
         // 仅在原料变化时重新计时。补油、空手查看和满锅时的点击不影响倒计时。
@@ -328,7 +329,6 @@ public class DeepFryerBlockEntity extends BlockEntity implements Container {
         }
 
         if (!tag.contains("InputSlots")) {
-            // 旧存档中槽 1 是成品。旧版一次塞入的整叠物品原样退回，避免误炸成骨粉。
             this.items.set(RESULT_SLOT, ContainerHelper.takeItem(this.items, 1));
             ItemStack old = this.items.get(0);
             if (!old.isEmpty() && (old.getCount() > 1 || !KSFFFryingRecipe.isValidIngredient(old))) {
