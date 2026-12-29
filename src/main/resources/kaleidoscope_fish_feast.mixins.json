@@ -15,7 +15,8 @@
     "PlayerExhaustionMixin",
     "TideFishingHookMixin",
     "TideCrateSelectorMixin",
-    "TideFishDataMixin"
+    "TideFishDataMixin",
+    "BlockBehaviourRemoveMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -16,17 +16,19 @@ import com.chinaex123.kaleidoscope_fish_feast.init.KSFFEffect;
 import com.li64.tide.registries.entities.misc.fishing.TideFishingHook;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.storage.loot.LootParams;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Mixin(TideFishingHook.class)
@@ -44,8 +46,14 @@ public abstract class TideFishingHookMixin {
     @Shadow
     public abstract Player getPlayerOwner();
 
+    @Shadow
+    public abstract TideFishingHook.CatchType getCatchType();
+
     @Unique
     private boolean KSFF$pendingLureTimer;
+
+    @Unique
+    private boolean KSFF$bountifulDoubleCatchPending;
 
     /** 鱼来运转：钓鱼幸运值 +2。 */
     @Inject(method = "getLuck", at = @At("RETURN"), cancellable = true)
@@ -75,27 +83,71 @@ public abstract class TideFishingHookMixin {
         }
     }
 
-    /** 丰饶潮汐：收竿时每份渔获复制一份，使渔获数量翻倍。 */
+    /** 丰饶潮汐：记录本次收竿是否需要额外复制渔获。 */
     @Inject(
             method = "retrieve(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;)I",
             at = @At("HEAD")
     )
-    private void KSFF$bountifulTideDoubleCatch(ItemStack rod, ServerLevel level, Player player, CallbackInfoReturnable<Integer> cir) {
+    private void KSFF$markBountifulDoubleCatch(ItemStack rod, ServerLevel level, Player player, CallbackInfoReturnable<Integer> cir) {
         if (player == null || level == null || level.isClientSide() || this.hookedItems == null || this.hookedItems.isEmpty()) {
+            this.KSFF$bountifulDoubleCatchPending = false;
             return;
         }
-        if (!player.hasEffect(KSFFEffect.BOUNTIFUL_TIDE)) {
+        TideFishingHook.CatchType type = this.getCatchType();
+        this.KSFF$bountifulDoubleCatchPending = this.nibble > 0
+                && player.fishing != null
+                && player.hasEffect(KSFFEffect.BOUNTIFUL_TIDE)
+                && (type == TideFishingHook.CatchType.FISH || type == TideFishingHook.CatchType.ITEM);
+    }
+
+    /** 丰饶潮汐：收竿成功后额外生成一份渔获实体，不重复计算经验、统计和鱼饵消耗。 */
+    @Inject(
+            method = "retrieve(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;)I",
+            at = @At("RETURN")
+    )
+    private void KSFF$bountifulTideExtraCatch(ItemStack rod, ServerLevel level, Player player, CallbackInfoReturnable<Integer> cir) {
+        if (!this.KSFF$bountifulDoubleCatchPending) {
             return;
         }
-        List<ItemStack> doubled = new ArrayList<>(this.hookedItems.size() * BountifulTideEffect.CATCH_MULTIPLIER);
+        this.KSFF$bountifulDoubleCatchPending = false;
+        if (player == null || level == null || cir.getReturnValue() <= 0 || this.hookedItems == null || this.hookedItems.isEmpty()) {
+            return;
+        }
+        TideFishingHook hook = (TideFishingHook) (Object) this;
+        double dx = player.getX() - hook.getX();
+        double dy = player.getY() - hook.getY();
+        double dz = player.getZ() - hook.getZ();
         for (ItemStack stack : this.hookedItems) {
             if (stack.isEmpty()) {
                 continue;
             }
-            for (int i = 0; i < BountifulTideEffect.CATCH_MULTIPLIER; i++) {
-                doubled.add(stack.copy());
+            for (int i = 1; i < BountifulTideEffect.CATCH_MULTIPLIER; i++) {
+                ItemEntity extra = new ItemEntity(level, hook.getX(), hook.getY(), hook.getZ(), stack.copy()) {
+                    @Override
+                    public boolean displayFireAnimation() {
+                        return false;
+                    }
+
+                    @Override
+                    public void lavaHurt() {
+                    }
+                };
+                extra.setDeltaMovement(dx * 0.1, dy * 0.11 + Math.sqrt(Math.sqrt(dx * dx + dy * dy + dz * dz)) * 0.08, dz * 0.1);
+                level.addFreshEntity(extra);
             }
         }
-        this.hookedItems = doubled;
+    }
+
+    /** 鱼来运转：板条箱战利品开箱时的幸运值同样 +2。 */
+    @Redirect(
+            method = "retrieve(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;)I",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/storage/loot/LootParams$Builder;withLuck(F)Lnet/minecraft/world/level/storage/loot/LootParams$Builder;")
+    )
+    private LootParams.Builder KSFF$luckyCatchCrateLuck(LootParams.Builder builder, float luck) {
+        Player owner = this.getPlayerOwner();
+        if (owner != null && owner.hasEffect(KSFFEffect.LUCKY_CATCH)) {
+            luck += LuckyCatchEffect.LUCK_BONUS;
+        }
+        return builder.withLuck(luck);
     }
 }

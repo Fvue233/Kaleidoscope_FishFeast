@@ -1,9 +1,12 @@
 package com.chinaex123.kaleidoscope_fish_feast.event;
 
 import com.chinaex123.kaleidoscope_fish_feast.effect.BewitchedEffect;
+import com.chinaex123.kaleidoscope_fish_feast.effect.CrispyShellEffect;
+import com.chinaex123.kaleidoscope_fish_feast.effect.MidasTouchEffect;
 import com.chinaex123.kaleidoscope_fish_feast.effect.SturdyBonesEffect;
 import com.chinaex123.kaleidoscope_fish_feast.effect.VoidTransitEffect;
 import com.chinaex123.kaleidoscope_fish_feast.effect.VoidWalkEffect;
+import com.chinaex123.kaleidoscope_fish_feast.effect.WishingStarEffect;
 import com.chinaex123.kaleidoscope_fish_feast.init.KSFFEffect;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
@@ -122,10 +125,15 @@ public final class KSFFEffectEvents {
     @SubscribeEvent
     public static void onEffectExpired(MobEffectEvent.Expired event) {
         MobEffectInstance instance = event.getEffectInstance();
-        if (instance == null || !(event.getEntity() instanceof ServerPlayer player)) {
+        if (instance == null) {
             return;
         }
+        LivingEntity entity = event.getEntity();
         Holder<MobEffect> effect = instance.getEffect();
+        clearPeriodicTimers(entity, effect);
+        if (!(entity instanceof ServerPlayer player)) {
+            return;
+        }
         if (isSameEffect(effect, KSFFEffect.VOID_TRANSIT)) {
             VoidTransitEffect.returnToRecorded(player);
         } else if (isSameEffect(effect, KSFFEffect.VOID_WALK)) {
@@ -136,10 +144,12 @@ public final class KSFFEffectEvents {
     /** 效果被提前移除（牛奶、命令、死亡等）：虚空穿梭不返回；虚空行走收回飞行。 */
     @SubscribeEvent
     public static void onEffectRemoved(MobEffectEvent.Remove event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) {
+        LivingEntity entity = event.getEntity();
+        Holder<MobEffect> effect = event.getEffect();
+        clearPeriodicTimers(entity, effect);
+        if (!(entity instanceof ServerPlayer player)) {
             return;
         }
-        Holder<MobEffect> effect = event.getEffect();
         if (isSameEffect(effect, KSFFEffect.VOID_TRANSIT)) {
             VoidTransitEffect.clearRecord(player);
         } else if (isSameEffect(effect, KSFFEffect.VOID_WALK)) {
@@ -147,11 +157,22 @@ public final class KSFFEffectEvents {
         }
     }
 
-    /** 死亡克隆时清理虚空穿梭记录。 */
+    /** 仅在死亡克隆时清理虚空穿梭记录；末地返回等非死亡克隆需要保留。 */
     @SubscribeEvent
     public static void onPlayerClone(PlayerEvent.Clone event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
+        if (event.isWasDeath() && event.getEntity() instanceof ServerPlayer player) {
             VoidTransitEffect.clearRecord(player);
+        }
+    }
+
+    /** 清理周期性效果在实体持久数据里的已持续时间，避免下次获得效果时相位错位。 */
+    private static void clearPeriodicTimers(LivingEntity entity, Holder<MobEffect> effect) {
+        if (isSameEffect(effect, KSFFEffect.CRISPY_SHELL)) {
+            entity.getPersistentData().remove(CrispyShellEffect.TICK_KEY);
+        } else if (isSameEffect(effect, KSFFEffect.WISHING_STAR)) {
+            entity.getPersistentData().remove(WishingStarEffect.TICK_KEY);
+        } else if (isSameEffect(effect, KSFFEffect.MIDAS_TOUCH)) {
+            entity.getPersistentData().remove(MidasTouchEffect.TICK_KEY);
         }
     }
 

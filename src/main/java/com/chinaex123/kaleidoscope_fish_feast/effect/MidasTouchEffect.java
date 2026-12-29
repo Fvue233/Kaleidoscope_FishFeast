@@ -1,6 +1,7 @@
 package com.chinaex123.kaleidoscope_fish_feast.effect;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -10,6 +11,7 @@ import net.minecraft.world.level.block.Blocks;
 
 public class MidasTouchEffect extends MobEffect {
 
+    public static final String TICK_KEY = "ksff_midas_touch_ticks";
     private static final int INTERVAL_TICKS = 20;
     private static final int RADIUS = 4;
 
@@ -19,12 +21,18 @@ public class MidasTouchEffect extends MobEffect {
 
     @Override
     public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
-        return duration % INTERVAL_TICKS == 0;
+        return true;
     }
 
     @Override
     public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
         if (livingEntity.level() instanceof ServerLevel serverLevel) {
+            CompoundTag data = livingEntity.getPersistentData();
+            int elapsed = data.getInt(TICK_KEY) + 1;
+            data.putInt(TICK_KEY, elapsed);
+            if (elapsed % INTERVAL_TICKS != 0) {
+                return true;
+            }
             BlockPos origin = livingEntity.blockPosition();
             int radiusSq = RADIUS * RADIUS;
             for (BlockPos pos : BlockPos.betweenClosed(

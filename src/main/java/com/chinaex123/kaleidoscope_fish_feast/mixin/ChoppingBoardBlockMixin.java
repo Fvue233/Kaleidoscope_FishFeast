@@ -43,8 +43,26 @@ public abstract class ChoppingBoardBlockMixin extends HorizontalDirectionalBlock
         if (state == null) {
             return;
         }
+        if (KSFF$chainLengthWith(context.getLevel(), context.getClickedPos(), state.getValue(FACING)) > 3) {
+            cir.setReturnValue(null);
+            return;
+        }
         cir.setReturnValue(state.setValue(KSFF$BOARD_PART,
                 KSFF$computePart(context.getLevel(), context.getClickedPos(), state.getValue(FACING))));
+    }
+
+    @Unique
+    private static int KSFF$chainLengthWith(LevelAccessor level, BlockPos pos, Direction facing) {
+        int count = 1;
+        Direction left = facing.getCounterClockWise();
+        Direction right = facing.getClockWise();
+        for (BlockPos cursor = pos.relative(left); KSFF$isBoard(level.getBlockState(cursor), facing); cursor = cursor.relative(left)) {
+            count++;
+        }
+        for (BlockPos cursor = pos.relative(right); KSFF$isBoard(level.getBlockState(cursor), facing); cursor = cursor.relative(right)) {
+            count++;
+        }
+        return count;
     }
 
     @Inject(method = "updateShape", at = @At("RETURN"), cancellable = true)

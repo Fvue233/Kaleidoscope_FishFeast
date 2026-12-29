@@ -1,6 +1,7 @@
 package com.chinaex123.kaleidoscope_fish_feast.effect;
 
 import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -9,6 +10,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 
 public class CrispyShellEffect extends MobEffect {
 
+    public static final String TICK_KEY = "ksff_crispy_shell_ticks";
     public static final int MAX_HEARTS = 10;
     private static final float ABSORPTION_PER_HEART = 2.0F;
     private static final float MAX_ABSORPTION = MAX_HEARTS * ABSORPTION_PER_HEART;
@@ -26,15 +28,20 @@ public class CrispyShellEffect extends MobEffect {
 
     @Override
     public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
-        return duration % GENERATE_INTERVAL_TICKS == 0;
+        return true;
     }
 
     @Override
     public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
         if (!livingEntity.level().isClientSide) {
-            float current = livingEntity.getAbsorptionAmount();
-            if (current < MAX_ABSORPTION) {
-                livingEntity.setAbsorptionAmount(Math.min(MAX_ABSORPTION, current + ABSORPTION_PER_HEART));
+            CompoundTag data = livingEntity.getPersistentData();
+            int elapsed = data.getInt(TICK_KEY) + 1;
+            data.putInt(TICK_KEY, elapsed);
+            if (elapsed % GENERATE_INTERVAL_TICKS == 0) {
+                float current = livingEntity.getAbsorptionAmount();
+                if (current < MAX_ABSORPTION) {
+                    livingEntity.setAbsorptionAmount(Math.min(MAX_ABSORPTION, current + ABSORPTION_PER_HEART));
+                }
             }
         }
         return true;
