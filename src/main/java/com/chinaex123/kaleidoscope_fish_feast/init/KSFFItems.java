@@ -4,7 +4,9 @@ import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
 import com.chinaex123.kaleidoscope_fish_feast.item.FryingSkimmerItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.BowlFoodBlockItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.CandiedSkewerItem;
+import com.github.ysbbbbbb.kaleidoscopecookery.item.FoodWithEffectsItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.FruitSkewerItem;
+import com.github.ysbbbbbb.kaleidoscopecookery.item.PlateBlockItem;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -75,9 +77,9 @@ public interface KSFFItems {
             () -> new Item(new Item.Properties()));
 
     // ==================== 小食与工具 ====================
-    /** 鲜鱼烧麦 */
+    /** 鲜鱼烧麦：用前置 FoodWithEffectsItem，与包子一样在 tooltip 展示食物效果 */
     DeferredItem<Item> FISH_SIU_MAI = ITEMS.register("fish_siu_mai",
-            () -> new Item(new Item.Properties().food(KSFFFoods.SIU_MAI)));
+            () -> new FoodWithEffectsItem(KSFFFoods.SIU_MAI));
     /** 基岩虫串 */
     DeferredItem<Item> BEDROCK_BUG_SKEWER = ITEMS.register("bedrock_bug_skewer",
             () -> new FruitSkewerItem(KSFFFoods.BEDROCK_BUG_SKEWER));
@@ -206,9 +208,9 @@ public interface KSFFItems {
     /** 生菜鱼松卷 */
     DeferredItem<BowlFoodBlockItem> LETTUCE_FISH_WRAPS =
             registerBowlFood("lettuce_fish_wraps", KSFFBlocks.LETTUCE_FISH_WRAPS, KSFFFoods.LETTUCE_FISH_WRAPS);
-    /** 一盘鲜鱼烧麦 */
-    DeferredItem<BowlFoodBlockItem> FISH_SIU_MAI_PLATE =
-            registerBowlFood("fish_siu_mai_plate", KSFFBlocks.FISH_SIU_MAI_PLATE, KSFFFoods.FISH_SIU_MAI_PLATE);
+    /** 一盘鲜鱼烧麦：右键取出一只鲜鱼烧麦 */
+    DeferredItem<PlateBlockItem> FISH_SIU_MAI_PLATE =
+            registerPlate("fish_siu_mai_plate", KSFFBlocks.FISH_SIU_MAI_PLATE);
 
     // ==================== 传说鱼宴 ====================
     /** 龙鱼衔珠宴 */
@@ -226,12 +228,12 @@ public interface KSFFItems {
     /** 古海腔棘煲 */
     DeferredItem<BowlFoodBlockItem> COELACANTH_CLAYPOT =
             registerBowlFood("coelacanth_claypot", KSFFBlocks.COELACANTH_CLAYPOT, KSFFFoods.COELACANTH_CLAYPOT);
-    /** 寻虚流心包（单只可携带） */
+    /** 寻虚流心包（单只可携带）：同样用前置 FoodWithEffectsItem 展示效果 */
     DeferredItem<Item> VOIDSEEKER_BUN = ITEMS.register("voidseeker_bun", () ->
-            new Item(new Item.Properties().stacksTo(64).food(KSFFFoods.VOIDSEEKER_BUN)));
-    /** 寻虚流心包拼盘 */
-    DeferredItem<BowlFoodBlockItem> VOIDSEEKER_BUN_PLATE =
-            registerBowlFood("voidseeker_bun_plate", KSFFBlocks.VOIDSEEKER_BUN_PLATE, KSFFFoods.VOIDSEEKER_BUN);
+            new FoodWithEffectsItem(KSFFFoods.VOIDSEEKER_BUN));
+    /** 寻虚流心包拼盘：右键取出一只寻虚流心包 */
+    DeferredItem<PlateBlockItem> VOIDSEEKER_BUN_PLATE =
+            registerPlate("voidseeker_bun_plate", KSFFBlocks.VOIDSEEKER_BUN_PLATE);
 
     // ==================== 联动 ====================
     /** 酸菜魚 */
@@ -268,6 +270,10 @@ public interface KSFFItems {
 
     private static DeferredItem<BowlFoodBlockItem> registerBowlFood(String name, DeferredBlock<? extends Block> block, FoodProperties food) {
         return ITEMS.register(name, () -> new BowlFoodBlockItem(block.get(), food, Items.BOWL));
+    }
+
+    private static DeferredItem<PlateBlockItem> registerPlate(String name, DeferredBlock<? extends Block> block) {
+        return ITEMS.register(name, () -> new PlateBlockItem(block.get(), name));
     }
 
     static void register(IEventBus bus) {

@@ -68,7 +68,6 @@ public final class KSFFCreativeSections {
                 output.accept(KSFFItems.RAW_STARFISH_ROE_CUSTARD.get());
 
                 // ==================== 小食与工具 ====================
-                output.accept(KSFFItems.FISH_SIU_MAI.get());
                 output.accept(KSFFItems.BEDROCK_BUG_SKEWER.get());
                 output.accept(KSFFItems.INCANDESCENT_LARVA_SKEWER.get());
 
@@ -111,6 +110,7 @@ public final class KSFFCreativeSections {
                 output.accept(KSFFItems.GRILLED_FISH_SKEWERS.get());
                 output.accept(KSFFItems.ROE_FRIED_RICE.get());
                 output.accept(KSFFItems.LETTUCE_FISH_WRAPS.get());
+                output.accept(KSFFItems.FISH_SIU_MAI.get());
                 output.accept(KSFFItems.FISH_SIU_MAI_PLATE.get());
 
                 // ==================== 联动 ====================

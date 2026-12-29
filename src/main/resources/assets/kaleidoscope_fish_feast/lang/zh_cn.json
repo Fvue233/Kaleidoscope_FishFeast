@@ -104,6 +104,7 @@
   "tooltip.kaleidoscope_fish_feast.alpha_pressed_sushi.maxim": "竹帘压紧，留一截银鳍作尾。",
   "tooltip.kaleidoscope_fish_feast.coelacanth_claypot.maxim": "带骨同煨，砂锅里藏着三叶尾。",
   "tooltip.kaleidoscope_fish_feast.voidseeker_bun_plate.maxim": "乌青面皮收口处，透出一粒金黄。",
+  "tooltip.kaleidoscope_fish_feast.voidseeker_bun.maxim": "乌青面皮裹着鲜鱼茸，白面收口处透出一粒金黄的馅。",
   "tooltip.kaleidoscope_fish_feast.sugar_glazed_starfish.maxim": "糖丝拉得越长，越要趁热。",
   "tooltip.kaleidoscope_fish_feast.starfish_roe_custard.maxim": "海星籽铺面，蛋羹承鲜。",
   "tooltip.kaleidoscope_fish_feast.teriyaki_pentapus.maxim": "照烧收汁，章鱼足弹而不韧。",
@@ -261,5 +262,7 @@
   "effect.kaleidoscope_fish_feast.midas_touch": "点石成金",
   "effect.kaleidoscope_fish_feast.midas_touch.description": "将附近的黑石变成镶金黑石。",
   "effect.kaleidoscope_fish_feast.wishing_star": "许愿星",
-  "effect.kaleidoscope_fish_feast.wishing_star.description": "每隔一段时间掉落一次矿物。"
+  "effect.kaleidoscope_fish_feast.wishing_star.description": "每隔一段时间掉落一次矿物。",
+  "tooltip.kaleidoscope_cookery.fish_siu_mai_plate": "五只烧麦，趁热分着吃。",
+  "tooltip.kaleidoscope_cookery.voidseeker_bun_plate": "乌青面皮收口处，透出一粒金黄。"
 }
