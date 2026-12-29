@@ -9,6 +9,8 @@ import net.minecraft.world.item.Item;
 public interface KSFFItemTags {
 
     // ==================== 模组本体 ====================
+    /** 许愿星掉落池 */
+    TagKey<Item> WISHING_STAR_DROPS = modTag("wishing_star_drops");
 
     // ==================== neoforge ====================
     /** 鱼头 */

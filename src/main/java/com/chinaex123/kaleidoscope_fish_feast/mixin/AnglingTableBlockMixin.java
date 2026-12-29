@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(AnglingTableBlock.class)
 public abstract class AnglingTableBlockMixin implements EntityBlock {
@@ -20,6 +21,7 @@ public abstract class AnglingTableBlockMixin implements EntityBlock {
         return ((BlockEntityType<?>) KSFFBlockEntityTypes.ANGLING_TABLE_STORAGE.get()).create(pos, state);
     }
 
+    @Unique
     protected void KSFF$onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && !movedByPiston) {
             BlockEntity be = level.getBlockEntity(pos);

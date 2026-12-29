@@ -11,7 +11,11 @@
     "AnglingTableBlockMixin",
     "AnglingTableMenuMixin",
     "TideFishingRodItemAccessor",
-    "ChoppingBoardBlockMixin"
+    "ChoppingBoardBlockMixin",
+    "PlayerExhaustionMixin",
+    "TideFishingHookMixin",
+    "TideCrateSelectorMixin",
+    "TideFishDataMixin"
   ],
   "injectors": {
     "defaultRequire": 1

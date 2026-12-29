@@ -1,0 +1,161 @@
+package com.chinaex123.kaleidoscope_fish_feast.event;
+
+import com.chinaex123.kaleidoscope_fish_feast.effect.BewitchedEffect;
+import com.chinaex123.kaleidoscope_fish_feast.effect.SturdyBonesEffect;
+import com.chinaex123.kaleidoscope_fish_feast.effect.VoidTransitEffect;
+import com.chinaex123.kaleidoscope_fish_feast.effect.VoidWalkEffect;
+import com.chinaex123.kaleidoscope_fish_feast.init.KSFFEffect;
+import net.minecraft.core.Holder;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.common.EffectCures;
+import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+
+public final class KSFFEffectEvents {
+
+    /** 硬骨头：低于阈值的伤害完全免疫。 */
+    @SubscribeEvent
+    public static void onIncomingDamage(LivingIncomingDamageEvent event) {
+        LivingEntity entity = event.getEntity();
+        if (event.getAmount() < SturdyBonesEffect.IMMUNITY_THRESHOLD
+                && entity.hasEffect(KSFFEffect.STURDY_BONES)
+                && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            event.setCanceled(true);
+        }
+    }
+
+    /** 吐泡泡：停止氧气消耗。 */
+    @SubscribeEvent
+    public static void onLivingBreathe(LivingBreatheEvent event) {
+        if (event.getEntity().hasEffect(KSFFEffect.BUBBLE_BLOW)) {
+            event.setConsumeAirAmount(0);
+        }
+    }
+
+    /** 吐泡泡：移除水下挖掘减速。 */
+    @SubscribeEvent
+    public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
+        Player player = event.getEntity();
+        if (!player.hasEffect(KSFFEffect.BUBBLE_BLOW) || !player.isEyeInFluid(FluidTags.WATER)) {
+            return;
+        }
+        AttributeInstance submergedSpeed = player.getAttribute(Attributes.SUBMERGED_MINING_SPEED);
+        if (submergedSpeed == null) {
+            return;
+        }
+        float multiplier = (float) submergedSpeed.getValue();
+        if (multiplier > 0.0F && multiplier < 1.0F) {
+            event.setNewSpeed(event.getNewSpeed() / multiplier);
+        }
+    }
+
+    /** 暖胃：免疫饥饿效果。 */
+    @SubscribeEvent
+    public static void onEffectApplicable(MobEffectEvent.Applicable event) {
+        MobEffectInstance instance = event.getEffectInstance();
+        if (instance.is(MobEffects.HUNGER) && event.getEntity().hasEffect(KSFFEffect.WARM_BELLY)) {
+            event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+        }
+    }
+
+    /** 魔化：击杀续时长；古鳞：濒死触发图腾并清除自身。 */
+    @SubscribeEvent
+    public static void onLivingDeath(LivingDeathEvent event) {
+        LivingEntity victim = event.getEntity();
+        if (victim.level().isClientSide) {
+            return;
+        }
+
+        // 古鳞优先：触发复活时不算真正死亡
+        if (victim.hasEffect(KSFFEffect.ANCIENT_SCALES)
+                && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            event.setCanceled(true);
+            triggerAncientScales(victim);
+            return;
+        }
+
+        // 魔化：击杀者每击杀一个生物延长 2 秒
+        Entity killer = event.getSource().getEntity();
+        if (killer instanceof ServerPlayer player) {
+            MobEffectInstance bewitched = player.getEffect(KSFFEffect.BEWITCHED);
+            if (bewitched != null && !bewitched.isInfiniteDuration()) {
+                int newDuration = bewitched.getDuration() + BewitchedEffect.KILL_EXTENSION_TICKS;
+                player.addEffect(new MobEffectInstance(
+                        KSFFEffect.BEWITCHED,
+                        newDuration,
+                        bewitched.getAmplifier(),
+                        bewitched.isAmbient(),
+                        bewitched.isVisible(),
+                        bewitched.showIcon()
+                ));
+            }
+        }
+    }
+
+    /** 复刻原版不死图腾效果，并额外清除古鳞效果。 */
+    private static void triggerAncientScales(LivingEntity entity) {
+        entity.removeEffect(KSFFEffect.ANCIENT_SCALES);
+        entity.setHealth(1.0F);
+        entity.removeEffectsCuredBy(EffectCures.PROTECTED_BY_TOTEM);
+        entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 900, 1));
+        entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 100, 1));
+        entity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 800, 0));
+        entity.level().broadcastEntityEvent(entity, (byte) 35);
+        entity.fallDistance = 0.0F;
+    }
+
+    /** 效果自然结束：虚空穿梭返回记录坐标；虚空行走收回飞行。 */
+    @SubscribeEvent
+    public static void onEffectExpired(MobEffectEvent.Expired event) {
+        MobEffectInstance instance = event.getEffectInstance();
+        if (instance == null || !(event.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
+        Holder<MobEffect> effect = instance.getEffect();
+        if (isSameEffect(effect, KSFFEffect.VOID_TRANSIT)) {
+            VoidTransitEffect.returnToRecorded(player);
+        } else if (isSameEffect(effect, KSFFEffect.VOID_WALK)) {
+            VoidWalkEffect.revokeFlight(player);
+        }
+    }
+
+    /** 效果被提前移除（牛奶、命令、死亡等）：虚空穿梭不返回；虚空行走收回飞行。 */
+    @SubscribeEvent
+    public static void onEffectRemoved(MobEffectEvent.Remove event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
+        Holder<MobEffect> effect = event.getEffect();
+        if (isSameEffect(effect, KSFFEffect.VOID_TRANSIT)) {
+            VoidTransitEffect.clearRecord(player);
+        } else if (isSameEffect(effect, KSFFEffect.VOID_WALK)) {
+            VoidWalkEffect.revokeFlight(player);
+        }
+    }
+
+    /** 死亡克隆时清理虚空穿梭记录。 */
+    @SubscribeEvent
+    public static void onPlayerClone(PlayerEvent.Clone event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            VoidTransitEffect.clearRecord(player);
+        }
+    }
+
+    private static boolean isSameEffect(Holder<MobEffect> holder, Holder<MobEffect> expected) {
+        return holder.value() == expected.value();
+    }
+}

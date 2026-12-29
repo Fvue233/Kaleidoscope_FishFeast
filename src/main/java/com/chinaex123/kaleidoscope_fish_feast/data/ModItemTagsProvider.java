@@ -8,7 +8,9 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagEntry;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -32,6 +34,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(KSFFItemTags.C_FISH_ROE).add(KSFFItems.FISH_ROE.get());
         tag(KSFFItemTags.C_FISH_SKIN).add(KSFFItems.FISH_SKIN.get());
         tag(KSFFItemTags.C_FISH_BALL).add(KSFFItems.FISH_BALL.get());
+        tag(KSFFItemTags.WISHING_STAR_DROPS)
+                .addTag(Tags.Items.ORES);
 
     }
 }
