@@ -1,0 +1,54 @@
+﻿# 森罗物语：鱼宴 菜品对照（共 50 道，命名空间 kaleidoscope_fish_feast）
+# 列：中文名 / 英文 ID（资源文件名）/ 英文名
+# **食材** 前缀 = 传说鱼专属食材对应的菜品（该鱼自带专属 buff）
+中文名	英文 ID	英文名
+糖醋鱼	sweet_sour_fish	Sweet and Sour Fish
+剁椒鱼头	chop_bell_pepper_fish_head	Fish Head with Chopped Chili
+水煮鱼片	fillets_boiled_in_hot_chili_oil	Boiled Fish Fillets in Chili Oil
+酸辣鱼头煲	spicy_sour_fish_head_pot_soup	Hot and Sour Fish Head Pot
+豉汁蒸鱼头	black_bean_fish_head	Steamed Fish Head with Black Beans
+葱油清蒸鱼	scallion_steamed_fish	Steamed Fish with Scallion Oil
+糟溜鱼片	wine_sauce_fillet	Fish Fillet in Wine Sauce
+宋嫂鱼羹	song_sao_fish_soup	Song Sao Fish Soup
+福州鱼丸汤	fuzhou_fish_ball_soup	Fuzhou Fish Ball Soup
+糯米鱼骨汤	fish_bone_congee	Glutinous Rice Fish Bone Soup
+顺德凉拌鱼皮	shunde_fish_skin	Shunde Cold Fish Skin
+香酥炸鱼皮	crispy_fish_skin	Crispy Fried Fish Skin
+鱼肉天妇罗	fish_tempura	Fish Tempura
+椒盐鱼骨	salt_pepper_fish_bones	Salt and Pepper Fish Bones
+黄金炸鱼丸	golden_fish_balls	Golden Fried Fish Balls
+泡椒鱼杂	pickled_pepper_fish_offal	Fish Offal with Pickled Peppers
+松鼠鳜鱼	squirrel_mandarin_fish	Squirrel Mandarin Fish
+香煎三文鱼	lime_seared_salmon	Pan-Seared Salmon
+海苔刺身卷	nori_cod_rolls	Nori Sashimi Rolls
+蒲烧鳗鱼饭	kabayaki_eel_rice	Kabayaki Eel Rice
+番茄龙利鱼	tomato_sole_fillet	Tomato Sole Fillet
+鱼籽蒸水蛋	steamed_egg_with_fish_roe	Steamed Egg with Fish Roe
+砂锅鲫鱼豆腐汤	crucian_carp_tofu_soup	Crucian Carp Tofu Soup
+蜜汁鱼排	honey_glazed_cod	Honey-Glazed Fish Steak
+双椒炒鱼丁	twin_pepper_fish	Diced Fish with Two Peppers
+海苔鱼籽饭团	roe_rice_balls	Nori and Roe Rice Balls
+三文鱼握寿司	salmon_nigiri	Salmon Nigiri
+紫菜鱼丸面	fish_ball_noodles	Fish Ball Noodles with Seaweed
+金黄薯鱼饼	potato_fish_cakes	Golden Potato Fish Cakes
+菌菇鱼片煲	mushroom_fish_pot	Mushroom and Fish Casserole
+香辣烤鱼串	grilled_fish_skewers	Spicy Grilled Fish Skewers
+鱼籽蛋炒饭	roe_fried_rice	Fish Roe Fried Rice
+生菜鱼松卷	lettuce_fish_wraps	Lettuce Wraps with Flaked Fish
+一盘鲜鱼烧麦	fish_siu_mai_plate	Plate of Fresh Fish Siu Mai
+**食材**龙鱼衔珠宴	dragon_pearl_banquet	Dragon Pearl Banquet
+**食材**蓝泉水晶冻	pupfish_crystal_aspic	Sapphire Spring Aspic
+**食材**点金菊花鱼	midas_chrysanthemum	Midas Chrysanthemum Fish
+**食材**初代青鳞押寿司	alpha_pressed_sushi	Alpha Pressed Sushi
+**食材**古海腔棘煲	coelacanth_claypot	Ancient Sea Claypot
+**食材**寻虚流心包拼盘	voidseeker_bun_plate	Voidseeker Bun Platter
+酸菜魚	sauerkraut_fish	Fish with Pickled Mustard Greens
+**食材**拔丝金海星	sugar_glazed_starfish	Caramelized Starfish
+海星籽蒸蛋	starfish_roe_custard	Steamed Egg with Starfish Roe
+照烧章鱼足	teriyaki_pentapus	Teriyaki Pentapus
+章鱼小丸子	takoyaki	Takoyaki
+冰镇水母丝	iced_jellyfish_ribbons	Iced Jellyfish Ribbons
+夜光水母冻	luminous_jellyfish_jelly	Luminous Jellyfish Jelly
+蛋黄焗海螺	yolk_baked_conch	Egg Yolk Baked Conch
+螺片鲜鱼汤	conch_fish_soup	Conch and Cod Soup
+章鱼水母双拼	pentapus_jellyfish_platter	Pentapus and Jellyfish Platter
