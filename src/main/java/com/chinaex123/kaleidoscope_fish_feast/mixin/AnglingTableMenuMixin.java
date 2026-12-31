@@ -77,53 +77,34 @@ public abstract class AnglingTableMenuMixin extends ItemCombinerMenu {
 
     @Override
     public void clicked(int slotId, int button, ClickType clickType, Player player) {
-        if (slotId == KSFFAnglingTableLayout.BAIT_SLOT && player != null
-                && (clickType == ClickType.PICKUP || clickType == ClickType.SWAP)) {
-            if (player.level().isClientSide) {
-                return;
-            }
-            if (clickType == ClickType.PICKUP && (button == 0 || button == 1)) {
-                ItemStack rod = KSFFAnglingTableLogic.getRod((AbstractContainerMenu) this);
-                if (!rod.isEmpty()) {
-                    ItemStack carried = this.getCarried();
-                    if (!carried.isEmpty()) {
-                        if (KSFFAnglingTableLogic.isBait(carried)) {
-                            int want = button == 0 ? carried.getCount() : 1;
-                            ItemStack insert = carried.copyWithCount(want);
-                            KSFFAnglingTableLogic.insertBait(rod, insert);
-                            int inserted = want - insert.getCount();
-                            if (inserted > 0) {
-                                this.setCarried(inserted >= carried.getCount()
-                                        ? ItemStack.EMPTY : carried.copyWithCount(carried.getCount() - inserted));
-                                this.KSFF$markChanged();
-                            }
-                        }
-                    } else {
-                        ItemStack top = KSFFAnglingTableLogic.lastBait(rod);
-                        if (!top.isEmpty()) {
-                            int amount = button == 0 ? top.getCount() : (top.getCount() + 1) / 2;
-                            ItemStack taken = KSFFAnglingTableLogic.popBait(rod, amount);
-                            if (!taken.isEmpty()) {
-                                this.setCarried(taken);
-                                this.KSFF$markChanged();
-                            }
-                        }
-                    }
+        if (slotId == KSFFAnglingTableLayout.BAIT_SLOT && player != null) {
+            if (clickType == ClickType.QUICK_MOVE) {
+                if (!player.level().isClientSide) {
+                    this.quickMoveStack(player, slotId);
                 }
                 return;
             }
-            if (clickType == ClickType.SWAP && (button >= 0 && button < 9 || button == 40)) {
+            if (clickType == ClickType.PICKUP && (button == 0 || button == 1)) {
+                if (!player.level().isClientSide) {
+                    this.KSFF$handleBaitPickup(button);
+                }
+                return;
+            }
+            if (clickType == ClickType.SWAP && ((button >= 0 && button < 9) || button == 40)) {
                 Inventory inv = player.getInventory();
                 ItemStack hotbar = inv.getItem(button);
                 if (!hotbar.isEmpty() && KSFFAnglingTableLogic.isBait(hotbar)) {
-                    ItemStack rod = KSFFAnglingTableLogic.getRod((AbstractContainerMenu) this);
-                    if (!rod.isEmpty()) {
-                        ItemStack rest = hotbar.copy();
-                        KSFFAnglingTableLogic.insertBait(rod, rest);
-                        int inserted = hotbar.getCount() - rest.getCount();
-                        if (inserted > 0) {
-                            inv.setItem(button, rest.isEmpty() ? ItemStack.EMPTY : rest);
-                            this.KSFF$markChanged();
+                    if (!player.level().isClientSide) {
+                        ItemStack rod = KSFFAnglingTableLogic.getRod((AbstractContainerMenu) this);
+                        if (!rod.isEmpty()) {
+                            ItemStack rest = hotbar.copy();
+                            KSFFAnglingTableLogic.insertBait(rod, rest);
+                            int inserted = hotbar.getCount() - rest.getCount();
+                            if (inserted > 0) {
+                                inv.setItem(button, rest.isEmpty() ? ItemStack.EMPTY : rest);
+                                this.KSFF$markChanged();
+                                this.broadcastChanges();
+                            }
                         }
                     }
                     return;
@@ -131,6 +112,101 @@ public abstract class AnglingTableMenuMixin extends ItemCombinerMenu {
             }
         }
         super.clicked(slotId, button, clickType, player);
+    }
+
+    @Unique
+    private void KSFF$handleBaitPickup(int button) {
+        ItemStack rod = KSFFAnglingTableLogic.getRod((AbstractContainerMenu) this);
+        if (rod.isEmpty()) {
+            return;
+        }
+        ItemStack carried = this.getCarried();
+        if (!carried.isEmpty()) {
+            if (!KSFFAnglingTableLogic.isBait(carried)) {
+                return;
+            }
+            int want = button == 0 ? carried.getCount() : 1;
+            ItemStack insert = carried.copyWithCount(want);
+            KSFFAnglingTableLogic.insertBait(rod, insert);
+            int inserted = want - insert.getCount();
+            if (inserted > 0) {
+                this.setCarried(inserted >= carried.getCount()
+                        ? ItemStack.EMPTY : carried.copyWithCount(carried.getCount() - inserted));
+                this.KSFF$markChanged();
+                this.broadcastChanges();
+            }
+            return;
+        }
+        ItemStack top = KSFFAnglingTableLogic.lastBait(rod);
+        if (!top.isEmpty()) {
+            int amount = button == 0 ? top.getCount() : (top.getCount() + 1) / 2;
+            ItemStack taken = KSFFAnglingTableLogic.popBait(rod, amount);
+            if (!taken.isEmpty()) {
+                this.setCarried(taken);
+                this.KSFF$markChanged();
+                this.broadcastChanges();
+            }
+        }
+    }
+
+    @Override
+    public ItemStack quickMoveStack(Player player, int index) {
+        if (index >= 0 && index < this.slots.size()) {
+            if (index == KSFFAnglingTableLayout.BAIT_SLOT) {
+                if (player.level().isClientSide) {
+                    return ItemStack.EMPTY;
+                }
+                ItemStack taken = KSFFAnglingTableLogic.quickMoveBaitOut(
+                        (AbstractContainerMenu) this,
+                        moving -> this.moveItemStackTo(moving, KSFFAnglingTableLayout.INVENTORY_SLOT_START,
+                                KSFFAnglingTableLayout.INVENTORY_SLOT_START + KSFFAnglingTableLayout.INVENTORY_SLOT_COUNT, false));
+                if (!taken.isEmpty()) {
+                    this.KSFF$markChanged();
+                    this.broadcastChanges();
+                }
+                return taken;
+            }
+            boolean fromInventory = index >= KSFFAnglingTableLayout.INVENTORY_SLOT_START;
+            boolean fromStorage = index < KSFFAnglingTableLayout.STORAGE_COUNT;
+            if (fromInventory || fromStorage) {
+                Slot slot = this.slots.get(index);
+                if (slot != null && slot.hasItem()) {
+                    ItemStack stack = slot.getItem();
+                    ItemStack rod = KSFFAnglingTableLogic.getRod((AbstractContainerMenu) this);
+                    if (!rod.isEmpty() && KSFFAnglingTableLogic.isBait(stack)
+                            && KSFFAnglingTableLogic.canInsertBait(rod, stack)) {
+                        if (player.level().isClientSide) {
+                            return ItemStack.EMPTY;
+                        }
+                        ItemStack original = stack.copy();
+                        int before = stack.getCount();
+                        KSFFAnglingTableLogic.insertBait(rod, stack);
+                        boolean changed = stack.getCount() < before;
+                        if (!stack.isEmpty()) {
+                            boolean movedRest = fromInventory
+                                    ? this.moveItemStackTo(stack, 0, KSFFAnglingTableLayout.STORAGE_COUNT, false)
+                                    : this.moveItemStackTo(stack, KSFFAnglingTableLayout.INVENTORY_SLOT_START,
+                                            KSFFAnglingTableLayout.INVENTORY_SLOT_START + KSFFAnglingTableLayout.INVENTORY_SLOT_COUNT, false);
+                            if (movedRest) {
+                                changed = true;
+                            }
+                        }
+                        if (changed) {
+                            if (stack.isEmpty()) {
+                                slot.setByPlayer(ItemStack.EMPTY);
+                            } else {
+                                slot.setChanged();
+                            }
+                            this.KSFF$markChanged();
+                            this.broadcastChanges();
+                            return original;
+                        }
+                        return ItemStack.EMPTY;
+                    }
+                }
+            }
+        }
+        return super.quickMoveStack(player, index);
     }
 
     @Unique
@@ -149,14 +225,19 @@ public abstract class AnglingTableMenuMixin extends ItemCombinerMenu {
         if (KSFFAnglingTableLogic.isBait(stack) && KSFFAnglingTableLogic.canInsertBait(rod, stack)) {
             return KSFFAnglingTableLayout.BAIT_SLOT;
         }
-        if (stack.is(TideTags.Items.LINES)) {
-            return KSFFAnglingTableLayout.LINE_SLOT;
-        }
-        if (stack.is(TideTags.Items.BOBBERS)) {
-            return KSFFAnglingTableLayout.BOBBER_SLOT;
-        }
-        if (stack.is(TideTags.Items.HOOKS)) {
-            return KSFFAnglingTableLayout.HOOK_SLOT;
+        if (!rod.isEmpty() && this.slots.size() > KSFFAnglingTableLayout.HOOK_SLOT) {
+            if (stack.is(TideTags.Items.LINES)
+                    && this.slots.get(KSFFAnglingTableLayout.LINE_SLOT).getItem().isEmpty()) {
+                return KSFFAnglingTableLayout.LINE_SLOT;
+            }
+            if (stack.is(TideTags.Items.BOBBERS)
+                    && this.slots.get(KSFFAnglingTableLayout.BOBBER_SLOT).getItem().isEmpty()) {
+                return KSFFAnglingTableLayout.BOBBER_SLOT;
+            }
+            if (stack.is(TideTags.Items.HOOKS)
+                    && this.slots.get(KSFFAnglingTableLayout.HOOK_SLOT).getItem().isEmpty()) {
+                return KSFFAnglingTableLayout.HOOK_SLOT;
+            }
         }
         return 0;
     }

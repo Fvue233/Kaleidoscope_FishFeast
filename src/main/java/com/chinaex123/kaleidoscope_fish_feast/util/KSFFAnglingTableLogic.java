@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 public final class KSFFAnglingTableLogic {
@@ -67,12 +68,16 @@ public final class KSFFAnglingTableLogic {
         if (items.size() < capacity) {
             return bait.getMaxStackSize();
         }
+        int space = 0;
         for (ItemStack item : items) {
             if (ItemStack.isSameItemSameComponents(item, bait) && item.getCount() < item.getMaxStackSize()) {
-                return item.getMaxStackSize() - item.getCount();
+                space += item.getMaxStackSize() - item.getCount();
+                if (space >= bait.getMaxStackSize()) {
+                    return bait.getMaxStackSize();
+                }
             }
         }
-        return 0;
+        return space;
     }
 
     public static boolean canInsertBait(ItemStack rod, ItemStack bait) {
@@ -88,31 +93,37 @@ public final class KSFFAnglingTableLogic {
         for (ItemStack stack : getBaits(rod)) {
             items.add(stack.copy());
         }
-        int merge = -1;
+        int inserted = 0;
+        int remaining = bait.getCount();
+        int lastMergedIndex = -1;
         if (bait.isStackable()) {
-            for (int i = 0; i < items.size(); i++) {
-                if (ItemStack.isSameItemSameComponents(items.get(i), bait)) {
-                    merge = i;
-                    break;
+            for (int i = 0; i < items.size() && remaining > 0; i++) {
+                ItemStack current = items.get(i);
+                if (ItemStack.isSameItemSameComponents(current, bait)
+                        && current.getCount() < current.getMaxStackSize()) {
+                    int amount = Math.min(current.getMaxStackSize() - current.getCount(), remaining);
+                    if (amount > 0) {
+                        current.grow(amount);
+                        remaining -= amount;
+                        inserted += amount;
+                        lastMergedIndex = i;
+                    }
                 }
             }
         }
-        int inserted = 0;
-        if (merge >= 0) {
-            ItemStack current = items.get(merge);
-            int amount = Math.min(current.getMaxStackSize() - current.getCount(), bait.getCount());
-            if (amount > 0) {
-                current.grow(amount);
-                inserted = amount;
-                items.remove(merge);
-                items.add(current);
+        boolean appendedNewSlot = false;
+        while (remaining > 0 && items.size() < capacity) {
+            int amount = Math.min(bait.getMaxStackSize(), remaining);
+            if (amount <= 0) {
+                break;
             }
-        } else {
-            int amount = Math.min(bait.getMaxStackSize(), bait.getCount());
-            if (items.size() < capacity && amount > 0) {
-                items.add(bait.copyWithCount(amount));
-                inserted = amount;
-            }
+            items.add(bait.copyWithCount(amount));
+            remaining -= amount;
+            inserted += amount;
+            appendedNewSlot = true;
+        }
+        if (lastMergedIndex >= 0 && !appendedNewSlot) {
+            items.add(items.remove(lastMergedIndex));
         }
         if (inserted > 0) {
             bait.shrink(inserted);
@@ -140,6 +151,25 @@ public final class KSFFAnglingTableLogic {
         return taken;
     }
 
+    public static ItemStack quickMoveBaitOut(AbstractContainerMenu menu, Predicate<ItemStack> mover) {
+        ItemStack rod = getRod(menu);
+        if (rod.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack top = lastBait(rod);
+        if (top.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        int originalCount = top.getCount();
+        ItemStack moving = top.copy();
+        mover.test(moving);
+        int moved = originalCount - moving.getCount();
+        if (moved <= 0) {
+            return ItemStack.EMPTY;
+        }
+        return popBait(rod, moved);
+    }
+
     private static void setBaits(ItemStack rod, List<ItemStack> items) {
         items.removeIf(ItemStack::isEmpty);
         TideItemData.BAIT_CONTENTS.set(rod, new BaitContents(List.copyOf(items)));
@@ -154,7 +184,6 @@ public final class KSFFAnglingTableLogic {
                 if (be instanceof AnglingTableStorageBlockEntity storageBe) {
                     holder[0] = storageBe;
                 } else {
-                    // 旧存档里的钓鱼台没有收纳 BE，首次打开时补挂一个，避免物品丢失
                     AnglingTableStorageBlockEntity created =
                             new AnglingTableStorageBlockEntity(pos, level.getBlockState(pos));
                     level.setBlockEntity(created);

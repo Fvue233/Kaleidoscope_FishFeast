@@ -1,43 +1,22 @@
 package com.chinaex123.kaleidoscope_fish_feast.effect;
 
-import net.minecraft.server.level.ServerPlayer;
+import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Abilities;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.neoforged.neoforge.common.NeoForgeMod;
 
 public class VoidWalkEffect extends MobEffect {
 
+    private static final double CREATIVE_FLIGHT_BONUS = 1.0;
+
     public VoidWalkEffect(MobEffectCategory category, int color) {
         super(category, color);
-    }
-
-    @Override
-    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
-        return true;
-    }
-
-    @Override
-    public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
-        if (livingEntity instanceof ServerPlayer player) {
-            Abilities abilities = player.getAbilities();
-            if (!abilities.mayfly) {
-                abilities.mayfly = true;
-                player.onUpdateAbilities();
-            }
-        }
-        return true;
-    }
-
-    public static void revokeFlight(ServerPlayer player) {
-        if (player.isCreative() || player.isSpectator()) {
-            return;
-        }
-        Abilities abilities = player.getAbilities();
-        if (abilities.mayfly || abilities.flying) {
-            abilities.mayfly = false;
-            abilities.flying = false;
-            player.onUpdateAbilities();
-        }
+        this.addAttributeModifier(
+                NeoForgeMod.CREATIVE_FLIGHT,
+                KaleidoscopeFishFeast.id("effect.void_walk.creative_flight"),
+                AttributeModifier.Operation.ADD_VALUE,
+                amplifier -> CREATIVE_FLIGHT_BONUS
+        );
     }
 }

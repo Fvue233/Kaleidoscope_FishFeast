@@ -96,7 +96,8 @@ public final class KSFFAnglingTableSlots {
             ItemStack rod = this.rodSupplier.get();
             ItemStack top = KSFFAnglingTableLogic.lastBait(rod);
             if (!top.isEmpty() && ItemStack.isSameItemSameComponents(top, stack)) {
-                return top.getCount();
+                return Math.min(top.getMaxStackSize(),
+                        top.getCount() + KSFFAnglingTableLogic.maxInsertable(rod, stack));
             }
             return KSFFAnglingTableLogic.maxInsertable(rod, stack);
         }

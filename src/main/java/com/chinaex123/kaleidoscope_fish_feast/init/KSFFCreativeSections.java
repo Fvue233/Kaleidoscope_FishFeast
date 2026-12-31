@@ -43,6 +43,12 @@ public final class KSFFCreativeSections {
      * 全部分区定义，顺序即按钮与物品显示顺序。
      */
     private static final List<Section> SECTIONS = List.of(
+            /* 工具分区 */
+            new Section("tools", () -> new ItemStack(KSFFItems.FRYING_SKIMMER.get()), output -> {
+                // ==================== 厨具 ====================
+                output.accept(KSFFItems.FRYING_SKIMMER.get());
+                output.accept(KSFFItems.DEEP_FRYER.get());
+            }),
             /* 食材分区 */
             new Section("ingredients", () -> new ItemStack(KSFFItems.FISH_HEAD.get()), output -> {
                 // ==================== 食材 ====================
@@ -67,12 +73,9 @@ public final class KSFFCreativeSections {
                 output.accept(KSFFItems.RAW_STEAMED_EGG_WITH_FISH_ROE.get());
                 output.accept(KSFFItems.RAW_STARFISH_ROE_CUSTARD.get());
 
-                // ==================== 小食与工具 ====================
+                // ==================== 小食 ====================
                 output.accept(KSFFItems.BEDROCK_BUG_SKEWER.get());
                 output.accept(KSFFItems.INCANDESCENT_LARVA_SKEWER.get());
-
-                output.accept(KSFFItems.FRYING_SKIMMER.get());
-                output.accept(KSFFItems.DEEP_FRYER.get());
             }),
             /* 食物分区 */
             new Section("foods", () -> new ItemStack(KSFFItems.SWEET_SOUR_FISH.get()), output -> {

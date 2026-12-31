@@ -4,12 +4,20 @@ import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBiteThreeByThreeBl
 import com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen.NinePart;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.Collections;
+import java.util.List;
 
 public class DragonPearlBanquetBlock extends FoodBiteThreeByThreeBlock {
 
@@ -53,5 +61,14 @@ public class DragonPearlBanquetBlock extends FoodBiteThreeByThreeBlock {
         NinePart part = state.getValue(PART);
         int facingIndex = state.getValue(FACING).get2DDataValue();
         return SHAPES[facingIndex][part.ordinal()];
+    }
+
+    @Override
+    public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
+        Entity entity = builder.getOptionalParameter(LootContextParams.THIS_ENTITY);
+        if (entity instanceof Player player && player.isCreative()) {
+            return Collections.emptyList();
+        }
+        return super.getDrops(state, builder);
     }
 }

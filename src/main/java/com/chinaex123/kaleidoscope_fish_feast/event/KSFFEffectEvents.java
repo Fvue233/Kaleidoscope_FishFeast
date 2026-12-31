@@ -1,14 +1,10 @@
 package com.chinaex123.kaleidoscope_fish_feast.event;
 
-import com.chinaex123.kaleidoscope_fish_feast.effect.BewitchedEffect;
-import com.chinaex123.kaleidoscope_fish_feast.effect.CrispyShellEffect;
-import com.chinaex123.kaleidoscope_fish_feast.effect.MidasTouchEffect;
-import com.chinaex123.kaleidoscope_fish_feast.effect.SturdyBonesEffect;
-import com.chinaex123.kaleidoscope_fish_feast.effect.VoidTransitEffect;
-import com.chinaex123.kaleidoscope_fish_feast.effect.VoidWalkEffect;
-import com.chinaex123.kaleidoscope_fish_feast.effect.WishingStarEffect;
+import com.chinaex123.kaleidoscope_fish_feast.effect.*;
 import com.chinaex123.kaleidoscope_fish_feast.init.KSFFEffect;
 import net.minecraft.core.Holder;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.FluidTags;
@@ -121,7 +117,7 @@ public final class KSFFEffectEvents {
         entity.fallDistance = 0.0F;
     }
 
-    /** 效果自然结束：虚空穿梭返回记录坐标；虚空行走收回飞行。 */
+    /** 效果自然结束：虚空穿梭返回记录坐标。 */
     @SubscribeEvent
     public static void onEffectExpired(MobEffectEvent.Expired event) {
         MobEffectInstance instance = event.getEffectInstance();
@@ -136,12 +132,10 @@ public final class KSFFEffectEvents {
         }
         if (isSameEffect(effect, KSFFEffect.VOID_TRANSIT)) {
             VoidTransitEffect.returnToRecorded(player);
-        } else if (isSameEffect(effect, KSFFEffect.VOID_WALK)) {
-            VoidWalkEffect.revokeFlight(player);
         }
     }
 
-    /** 效果被提前移除（牛奶、命令、死亡等）：虚空穿梭不返回；虚空行走收回飞行。 */
+    /** 效果被提前移除（牛奶、命令、死亡等）：虚空穿梭不返回。 */
     @SubscribeEvent
     public static void onEffectRemoved(MobEffectEvent.Remove event) {
         LivingEntity entity = event.getEntity();
@@ -152,20 +146,36 @@ public final class KSFFEffectEvents {
         }
         if (isSameEffect(effect, KSFFEffect.VOID_TRANSIT)) {
             VoidTransitEffect.clearRecord(player);
-        } else if (isSameEffect(effect, KSFFEffect.VOID_WALK)) {
-            VoidWalkEffect.revokeFlight(player);
         }
     }
 
-    /** 仅在死亡克隆时清理虚空穿梭记录；末地返回等非死亡克隆需要保留。 */
     @SubscribeEvent
     public static void onPlayerClone(PlayerEvent.Clone event) {
-        if (event.isWasDeath() && event.getEntity() instanceof ServerPlayer player) {
-            VoidTransitEffect.clearRecord(player);
+        if (!(event.getEntity() instanceof ServerPlayer cloned)) {
+            return;
+        }
+        if (event.isWasDeath()) {
+            VoidTransitEffect.clearRecord(cloned);
+        } else if (event.getOriginal() instanceof ServerPlayer original) {
+            VoidTransitEffect.copyRecord(original, cloned);
+            copyPeriodicTimers(original, cloned);
         }
     }
 
-    /** 清理周期性效果在实体持久数据里的已持续时间，避免下次获得效果时相位错位。 */
+    private static void copyPeriodicTimers(ServerPlayer original, ServerPlayer cloned) {
+        CompoundTag from = original.getPersistentData();
+        CompoundTag to = cloned.getPersistentData();
+        copyIntTag(from, to, CrispyShellEffect.TICK_KEY);
+        copyIntTag(from, to, WishingStarEffect.TICK_KEY);
+        copyIntTag(from, to, MidasTouchEffect.TICK_KEY);
+    }
+
+    private static void copyIntTag(CompoundTag from, CompoundTag to, String key) {
+        if (from.contains(key, Tag.TAG_INT)) {
+            to.putInt(key, from.getInt(key));
+        }
+    }
+
     private static void clearPeriodicTimers(LivingEntity entity, Holder<MobEffect> effect) {
         if (isSameEffect(effect, KSFFEffect.CRISPY_SHELL)) {
             entity.getPersistentData().remove(CrispyShellEffect.TICK_KEY);
