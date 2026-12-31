@@ -28,6 +28,7 @@ public class KSFFJeiPlugin implements IModPlugin {
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(KSFFItems.DEEP_FRYER.get(), KSFFFryingRecipeCategory.TYPE);
+        registration.addRecipeCatalyst(KSFFItems.FRYING_SKIMMER.get(), KSFFFryingRecipeCategory.TYPE);
     }
 
     @Override
