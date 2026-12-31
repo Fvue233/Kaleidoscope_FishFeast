@@ -28,6 +28,9 @@ public abstract class ChoppingBoardBlockMixin extends HorizontalDirectionalBlock
     private static final EnumProperty<KSFFChoppingBoardPart> KSFF$BOARD_PART =
             EnumProperty.create("board_part", KSFFChoppingBoardPart.class);
 
+    @Unique
+    private static final int KSFF$MAX_CHAIN_LENGTH = 3;
+
     private ChoppingBoardBlockMixin(Properties properties) {
         super(properties);
     }
@@ -40,15 +43,16 @@ public abstract class ChoppingBoardBlockMixin extends HorizontalDirectionalBlock
     @Inject(method = "getStateForPlacement", at = @At("RETURN"), cancellable = true)
     private void KSFF$placementPart(BlockPlaceContext context, CallbackInfoReturnable<BlockState> cir) {
         BlockState state = cir.getReturnValue();
-        if (state == null) {
+        if (!KSFF$hasBoardProperties(state)) {
             return;
         }
-        if (KSFF$chainLengthWith(context.getLevel(), context.getClickedPos(), state.getValue(FACING)) > 3) {
+        Direction facing = state.getValue(FACING);
+        if (KSFF$chainLengthWith(context.getLevel(), context.getClickedPos(), facing) > KSFF$MAX_CHAIN_LENGTH) {
             cir.setReturnValue(null);
             return;
         }
         cir.setReturnValue(state.setValue(KSFF$BOARD_PART,
-                KSFF$computePart(context.getLevel(), context.getClickedPos(), state.getValue(FACING))));
+                KSFF$computePart(context.getLevel(), context.getClickedPos(), facing, true)));
     }
 
     @Unique
@@ -56,10 +60,14 @@ public abstract class ChoppingBoardBlockMixin extends HorizontalDirectionalBlock
         int count = 1;
         Direction left = facing.getCounterClockWise();
         Direction right = facing.getClockWise();
-        for (BlockPos cursor = pos.relative(left); KSFF$isBoard(level.getBlockState(cursor), facing); cursor = cursor.relative(left)) {
+        for (BlockPos cursor = pos.relative(left);
+             count <= KSFF$MAX_CHAIN_LENGTH && KSFF$isBoard(level.getBlockState(cursor), facing);
+             cursor = cursor.relative(left)) {
             count++;
         }
-        for (BlockPos cursor = pos.relative(right); KSFF$isBoard(level.getBlockState(cursor), facing); cursor = cursor.relative(right)) {
+        for (BlockPos cursor = pos.relative(right);
+             count <= KSFF$MAX_CHAIN_LENGTH && KSFF$isBoard(level.getBlockState(cursor), facing);
+             cursor = cursor.relative(right)) {
             count++;
         }
         return count;
@@ -70,29 +78,29 @@ public abstract class ChoppingBoardBlockMixin extends HorizontalDirectionalBlock
                                    LevelAccessor level, BlockPos pos, BlockPos neighborPos,
                                    CallbackInfoReturnable<BlockState> cir) {
         BlockState updated = cir.getReturnValue();
-        if (updated == null) {
+        if (!KSFF$hasBoardProperties(updated)) {
             return;
         }
         Direction facing = updated.getValue(FACING);
-        cir.setReturnValue(updated.setValue(KSFF$BOARD_PART, KSFF$computePart(level, pos, facing)));
+        cir.setReturnValue(updated.setValue(KSFF$BOARD_PART, KSFF$computePart(level, pos, facing, false)));
         KSFF$refreshRun(level, pos, facing);
     }
 
     @Unique
-    private static List<BlockPos> KSFF$findRun(LevelAccessor level, BlockPos pos, Direction facing) {
+    private static List<BlockPos> KSFF$findRun(LevelAccessor level, BlockPos pos, Direction facing, boolean includeSelf) {
         Direction left = facing.getCounterClockWise();
         Direction right = facing.getClockWise();
         BlockPos start = pos;
-        for (int i = 0; i < 16; i++) {
+        for (int i = 0; i < KSFF$MAX_CHAIN_LENGTH - 1; i++) {
             BlockPos candidate = start.relative(left);
-            if (!KSFF$isBoard(level.getBlockState(candidate), facing)) {
+            if (!KSFF$isBoardOrSelf(level, candidate, pos, facing, includeSelf)) {
                 break;
             }
             start = candidate;
         }
-        List<BlockPos> run = new ArrayList<>();
+        List<BlockPos> run = new ArrayList<>(KSFF$MAX_CHAIN_LENGTH);
         BlockPos cursor = start;
-        for (int i = 0; i < 3 && KSFF$isBoard(level.getBlockState(cursor), facing); i++) {
+        for (int i = 0; i < KSFF$MAX_CHAIN_LENGTH && KSFF$isBoardOrSelf(level, cursor, pos, facing, includeSelf); i++) {
             run.add(cursor);
             cursor = cursor.relative(right);
         }
@@ -100,8 +108,8 @@ public abstract class ChoppingBoardBlockMixin extends HorizontalDirectionalBlock
     }
 
     @Unique
-    private static KSFFChoppingBoardPart KSFF$computePart(LevelAccessor level, BlockPos pos, Direction facing) {
-        List<BlockPos> run = KSFF$findRun(level, pos, facing);
+    private static KSFFChoppingBoardPart KSFF$computePart(LevelAccessor level, BlockPos pos, Direction facing, boolean includeSelf) {
+        List<BlockPos> run = KSFF$findRun(level, pos, facing, includeSelf);
         int index = run.indexOf(pos);
         if (index < 0 || run.size() < 2) {
             return KSFFChoppingBoardPart.SINGLE;
@@ -118,7 +126,7 @@ public abstract class ChoppingBoardBlockMixin extends HorizontalDirectionalBlock
 
     @Unique
     private static void KSFF$refreshRun(LevelAccessor level, BlockPos pos, Direction facing) {
-        List<BlockPos> run = KSFF$findRun(level, pos, facing);
+        List<BlockPos> run = KSFF$findRun(level, pos, facing, false);
         if (run.size() < 2) {
             return;
         }
@@ -127,7 +135,7 @@ public abstract class ChoppingBoardBlockMixin extends HorizontalDirectionalBlock
             if (!KSFF$isBoard(state, facing)) {
                 continue;
             }
-            KSFFChoppingBoardPart part = KSFF$computePart(level, target, facing);
+            KSFFChoppingBoardPart part = KSFF$computePart(level, target, facing, false);
             if (state.getValue(KSFF$BOARD_PART) != part) {
                 level.setBlock(target, state.setValue(KSFF$BOARD_PART, part), Block.UPDATE_CLIENTS);
             }
@@ -135,7 +143,24 @@ public abstract class ChoppingBoardBlockMixin extends HorizontalDirectionalBlock
     }
 
     @Unique
+    private static boolean KSFF$hasBoardProperties(BlockState state) {
+        return state != null
+                && state.getBlock() instanceof ChoppingBoardBlock
+                && state.hasProperty(FACING)
+                && state.hasProperty(KSFF$BOARD_PART);
+    }
+
+    @Unique
     private static boolean KSFF$isBoard(BlockState state, Direction facing) {
-        return state.getBlock() instanceof ChoppingBoardBlock && state.getValue(FACING) == facing;
+        return KSFF$hasBoardProperties(state) && state.getValue(FACING) == facing;
+    }
+
+    @Unique
+    private static boolean KSFF$isBoardOrSelf(LevelAccessor level, BlockPos cursor, BlockPos selfPos,
+                                              Direction facing, boolean includeSelf) {
+        if (includeSelf && cursor.equals(selfPos)) {
+            return true;
+        }
+        return KSFF$isBoard(level.getBlockState(cursor), facing);
     }
 }

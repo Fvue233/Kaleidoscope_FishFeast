@@ -11,10 +11,6 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 
-/**
- * 虚空穿梭：获得效果时记录当前坐标与维度，不立即传送；
- * 效果自然结束时返回记录坐标。喝牛奶或其他方式提前移除时不触发返回。
- */
 public class VoidTransitEffect extends MobEffect {
 
     public static final String DATA_KEY = "ksff_void_transit";
@@ -30,7 +26,6 @@ public class VoidTransitEffect extends MobEffect {
         }
     }
 
-    /** 首次获得效果时记录坐标；效果被刷新时不重复记录。 */
     public static void recordPosition(ServerPlayer player) {
         if (player.getPersistentData().contains(DATA_KEY)) {
             return;
@@ -73,7 +68,6 @@ public class VoidTransitEffect extends MobEffect {
         player.fallDistance = 0.0F;
     }
 
-    /** 喝牛奶或其它方式移除效果：只清除记录，不传送。 */
     public static void clearRecord(ServerPlayer player) {
         player.getPersistentData().remove(DATA_KEY);
     }

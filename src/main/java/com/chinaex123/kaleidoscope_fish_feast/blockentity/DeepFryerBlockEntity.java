@@ -35,7 +35,6 @@ public class DeepFryerBlockEntity extends BlockEntity implements Container {
     public static final int OIL_PER_SERVING = 125;
     private static final int RESULT_SLOT = KSFFFryingRecipe.MAX_INGREDIENTS;
 
-    // 0 至 8 各放一件原料，9 只存放成品。
     private final NonNullList<ItemStack> items = NonNullList.withSize(RESULT_SLOT + 1, ItemStack.EMPTY);
     private final List<ItemStack> inputs = this.items.subList(0, RESULT_SLOT);
     private final List<ItemStack> pendingDrops = new ArrayList<>();
@@ -224,7 +223,6 @@ public class DeepFryerBlockEntity extends BlockEntity implements Container {
 
     @Override
     public boolean canTakeItem(Container target, int index, ItemStack stack) {
-        // 需要容器或附带副产物时，由玩家一次性取走。
         return index == RESULT_SLOT && !this.resultRequiresContainer && this.pendingDrops.isEmpty();
     }
 
@@ -330,7 +328,7 @@ public class DeepFryerBlockEntity extends BlockEntity implements Container {
 
         if (!tag.contains("InputSlots")) {
             this.items.set(RESULT_SLOT, ContainerHelper.takeItem(this.items, 1));
-            ItemStack old = this.items.get(0);
+            ItemStack old = this.items.getFirst();
             if (!old.isEmpty() && (old.getCount() > 1 || !KSFFFryingRecipe.isValidIngredient(old))) {
                 this.items.set(0, ItemStack.EMPTY);
                 if (this.hasResult()) {

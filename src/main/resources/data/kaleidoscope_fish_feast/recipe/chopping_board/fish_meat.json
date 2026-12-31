@@ -4,7 +4,7 @@
   "ingredient": {
     "item": "kaleidoscope_fish_feast:fish_meat"
   },
-  "model_id": "kaleidoscope_fish_feast:tide/fish_meat",
+  "model_id": "kaleidoscope_fish_feast:fish_meat",
   "result": [
     {
       "count": 2,
