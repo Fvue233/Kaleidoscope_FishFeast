@@ -36,13 +36,11 @@ public class ModItemModelsProvider extends ItemModelProvider {
 
         // ==================== 小食与工具 ====================
         basicItem(KSFFItems.FISH_SIU_MAI.get());
-        // frying_skimmer 使用手写分视角模型：手持 3D、物品栏 2D，不走 datagen
-    }
 
-    private void foodItem(Item item) {
-        ResourceLocation key = BuiltInRegistries.ITEM.getKey(item);
-        String itemName = key.getPath();
-        ItemModelBuilder builder = withExistingParent(itemName, ResourceLocation.withDefaultNamespace("item/generated"));
-        builder.texture("layer0", KaleidoscopeFishFeast.id("item/food/" + itemName));
+        // ==================== Tide 钓鱼配件 ====================
+        basicItem(KSFFItems.AUTO_HOOK.get());
+        basicItem(KSFFItems.TANDEM_HOOK.get());
+        basicItem(KSFFItems.BARBED_HOOK.get());
+        basicItem(KSFFItems.CATERPILLAR_BAIT.get());
     }
 }

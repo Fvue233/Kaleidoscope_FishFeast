@@ -48,6 +48,12 @@ public final class KSFFCreativeSections {
                 // ==================== 厨具 ====================
                 output.accept(KSFFItems.FRYING_SKIMMER.get());
                 output.accept(KSFFItems.DEEP_FRYER.get());
+
+                // ==================== Tide 钓鱼配件 ====================
+                output.accept(KSFFItems.AUTO_HOOK.get());
+                output.accept(KSFFItems.TANDEM_HOOK.get());
+                output.accept(KSFFItems.BARBED_HOOK.get());
+                output.accept(KSFFItems.CATERPILLAR_BAIT.get());
             }),
             /* 食材分区 */
             new Section("ingredients", () -> new ItemStack(KSFFItems.FISH_HEAD.get()), output -> {

@@ -7,6 +7,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.item.CandiedSkewerItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.FoodWithEffectsItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.FruitSkewerItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.PlateBlockItem;
+import com.li64.tide.registries.items.FishingHookItem;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -63,7 +64,7 @@ public interface KSFFItems {
     /** 生鲜鱼烧麦 */
     DeferredItem<Item> RAW_FISH_SIU_MAI = ITEMS.register("raw_fish_siu_mai",
             () -> new Item(new Item.Properties()));
-    /** 生寻觅流心包voidseeker_bun */
+    /** 生寻觅流心包 */
     DeferredItem<Item> RAW_VOIDSEEKER_BUN = ITEMS.register("raw_voidseeker_bun",
             () -> new Item(new Item.Properties()));
     /** 待蒸葱油鱼 */
@@ -77,7 +78,7 @@ public interface KSFFItems {
             () -> new Item(new Item.Properties()));
 
     // ==================== 小食与工具 ====================
-    /** 鲜鱼烧麦：用前置 FoodWithEffectsItem，与包子一样在 tooltip 展示食物效果 */
+    /** 鲜鱼烧麦 */
     DeferredItem<Item> FISH_SIU_MAI = ITEMS.register("fish_siu_mai",
             () -> new FoodWithEffectsItem(KSFFFoods.SIU_MAI));
     /** 基岩虫串 */
@@ -94,7 +95,7 @@ public interface KSFFItems {
     DeferredItem<Item> CANDIED_INCANDESCENT_LARVA_SKEWER = ITEMS.register("candied_incandescent_larva_skewer",
             () -> new CandiedSkewerItem(KSFFBlocks.CANDIED_INCANDESCENT_LARVA_SKEWER_UPRIGHT,
                     KSFFBlocks.CANDIED_INCANDESCENT_LARVA_SKEWER_SIDE, KSFFFoods.CANDIED_INCANDESCENT_LARVA_SKEWER));
-    /** 油炸漏网：可装备在头上，属性同锁链头盔（+2 护甲，165 耐久）。 */
+    /** 油炸漏网。 */
     DeferredItem<Item> FRYING_SKIMMER = ITEMS.register("frying_skimmer",
             () -> new FryingSkimmerItem(KSFFBlocks.FRYING_SKIMMER.get(), new Item.Properties()
                     .durability(ArmorItem.Type.HELMET.getDurability(15))
@@ -107,6 +108,20 @@ public interface KSFFItems {
     /** 油炸锅 */
     DeferredItem<BlockItem> DEEP_FRYER = ITEMS.register("deep_fryer",
             () -> new BlockItem(KSFFBlocks.DEEP_FRYER.get(), new Item.Properties()));
+
+    // ==================== Tide 钓鱼配件 ====================
+    /** 自动钩：鱼咬钩后自动收竿 */
+    DeferredItem<Item> AUTO_HOOK = ITEMS.register("auto_hook",
+            () -> new FishingHookItem(new Item.Properties(), "item.kaleidoscope_fish_feast.auto_hook.desc"));
+    /** 双联钩：50% 概率额外钓到一条鱼 */
+    DeferredItem<Item> TANDEM_HOOK = ITEMS.register("tandem_hook",
+            () -> new FishingHookItem(new Item.Properties(), "item.kaleidoscope_fish_feast.tandem_hook.desc"));
+    /** 倒刺钩：上鱼难度降低 40% */
+    DeferredItem<Item> BARBED_HOOK = ITEMS.register("barbed_hook",
+            () -> new FishingHookItem(new Item.Properties(), "item.kaleidoscope_fish_feast.barbed_hook.desc"));
+    /** 猪儿虫鱼饵：作为鱼饵时幸运 +3 */
+    DeferredItem<Item> CATERPILLAR_BAIT = ITEMS.register("caterpillar_bait",
+            () -> new Item(new Item.Properties()));
 
     // ==================== 食物 ====================
     /** 糖醋鱼 */

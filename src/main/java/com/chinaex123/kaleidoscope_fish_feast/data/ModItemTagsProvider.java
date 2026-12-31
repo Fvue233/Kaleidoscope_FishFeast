@@ -3,6 +3,7 @@ package com.chinaex123.kaleidoscope_fish_feast.data;
 import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
 import com.chinaex123.kaleidoscope_fish_feast.init.KSFFItemTags;
 import com.chinaex123.kaleidoscope_fish_feast.init.KSFFItems;
+import com.li64.tide.data.TideTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
@@ -36,6 +37,13 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(KSFFItemTags.C_FISH_BALL).add(KSFFItems.FISH_BALL.get());
         tag(KSFFItemTags.WISHING_STAR_DROPS)
                 .addTag(Tags.Items.ORES);
+
+        // ==================== Tide 钓鱼配件 ====================
+        tag(TideTags.Items.HOOKS)
+                .add(KSFFItems.AUTO_HOOK.get())
+                .add(KSFFItems.TANDEM_HOOK.get())
+                .add(KSFFItems.BARBED_HOOK.get());
+        tag(TideTags.Items.BAIT_ITEMS).add(KSFFItems.CATERPILLAR_BAIT.get());
 
     }
 }

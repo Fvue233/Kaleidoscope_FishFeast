@@ -13,6 +13,8 @@ package com.chinaex123.kaleidoscope_fish_feast.mixin;
 import com.chinaex123.kaleidoscope_fish_feast.effect.BountifulTideEffect;
 import com.chinaex123.kaleidoscope_fish_feast.effect.LuckyCatchEffect;
 import com.chinaex123.kaleidoscope_fish_feast.init.KSFFEffect;
+import com.chinaex123.kaleidoscope_fish_feast.init.KSFFItems;
+import com.chinaex123.kaleidoscope_fish_feast.util.KSFFTideFishingConstants;
 import com.li64.tide.registries.entities.misc.fishing.TideFishingHook;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -55,6 +57,9 @@ public abstract class TideFishingHookMixin {
     @Unique
     private boolean KSFF$bountifulDoubleCatchPending;
 
+    @Unique
+    private boolean KSFF$tandemHookExtraPending;
+
     /** 鱼来运转：钓鱼幸运值 +2。 */
     @Inject(method = "getLuck", at = @At("RETURN"), cancellable = true)
     private void KSFF$luckyCatchLuck(CallbackInfoReturnable<Integer> cir) {
@@ -83,59 +88,100 @@ public abstract class TideFishingHookMixin {
         }
     }
 
-    /** 丰饶潮汐：记录本次收竿是否需要额外复制渔获。 */
+    /** 自动钩：鱼咬钩后自动执行一次收竿。 */
+    @Inject(method = "catchingFish", at = @At("TAIL"))
+    private void KSFF$autoHookReel(BlockPos pos, CallbackInfo ci) {
+        if (this.nibble <= 0) {
+            return;
+        }
+        TideFishingHook hook = (TideFishingHook) (Object) this;
+        if (hook.isRemoved() || hook.getPlayerOwner() == null || hook.getRodItem() == null) {
+            return;
+        }
+        if (hook.getHook().is(KSFFItems.AUTO_HOOK.get())) {
+            hook.retrieve(false);
+        }
+    }
+
+    /** 记录本次收竿是否需要额外复制渔获（丰饶潮汐翻倍 / 双联钩 50% 额外一条鱼）。 */
     @Inject(
             method = "retrieve(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;)I",
             at = @At("HEAD")
     )
     private void KSFF$markBountifulDoubleCatch(ItemStack rod, ServerLevel level, Player player, CallbackInfoReturnable<Integer> cir) {
+        this.KSFF$bountifulDoubleCatchPending = false;
+        this.KSFF$tandemHookExtraPending = false;
         if (player == null || level == null || level.isClientSide() || this.hookedItems == null || this.hookedItems.isEmpty()) {
-            this.KSFF$bountifulDoubleCatchPending = false;
             return;
         }
         TideFishingHook.CatchType type = this.getCatchType();
-        this.KSFF$bountifulDoubleCatchPending = this.nibble > 0
-                && player.fishing != null
+        boolean success = this.nibble > 0 && player.fishing != null;
+        this.KSFF$bountifulDoubleCatchPending = success
                 && player.hasEffect(KSFFEffect.BOUNTIFUL_TIDE)
                 && (type == TideFishingHook.CatchType.FISH || type == TideFishingHook.CatchType.ITEM);
+        if (success && type == TideFishingHook.CatchType.FISH) {
+            TideFishingHook hook = (TideFishingHook) (Object) this;
+            if (hook.getHook().is(KSFFItems.TANDEM_HOOK.get())
+                    && level.random.nextFloat() < KSFFTideFishingConstants.TANDEM_HOOK_EXTRA_CHANCE) {
+                this.KSFF$tandemHookExtraPending = true;
+            }
+        }
     }
 
-    /** 丰饶潮汐：收竿成功后额外生成一份渔获实体，不重复计算经验、统计和鱼饵消耗。 */
+    /** 丰饶潮汐/双联钩：收竿成功后额外生成渔获实体，不重复计算经验、统计和鱼饵消耗。 */
     @Inject(
             method = "retrieve(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;)I",
             at = @At("RETURN")
     )
     private void KSFF$bountifulTideExtraCatch(ItemStack rod, ServerLevel level, Player player, CallbackInfoReturnable<Integer> cir) {
-        if (!this.KSFF$bountifulDoubleCatchPending) {
-            return;
-        }
+        boolean bountiful = this.KSFF$bountifulDoubleCatchPending;
+        boolean tandem = this.KSFF$tandemHookExtraPending;
         this.KSFF$bountifulDoubleCatchPending = false;
-        if (player == null || level == null || cir.getReturnValue() <= 0 || this.hookedItems == null || this.hookedItems.isEmpty()) {
+        this.KSFF$tandemHookExtraPending = false;
+        if ((!bountiful && !tandem)
+                || player == null || level == null || cir.getReturnValue() <= 0
+                || this.hookedItems == null || this.hookedItems.isEmpty()) {
             return;
         }
         TideFishingHook hook = (TideFishingHook) (Object) this;
+        if (bountiful) {
+            for (ItemStack stack : this.hookedItems) {
+                if (stack.isEmpty()) {
+                    continue;
+                }
+                for (int i = 1; i < BountifulTideEffect.CATCH_MULTIPLIER; i++) {
+                    KSFF$spawnExtraCatch(level, hook, player, stack);
+                }
+            }
+        }
+        if (tandem) {
+            // 双联钩只额外复制一条鱼，不放大其他附加渔获
+            for (ItemStack stack : this.hookedItems) {
+                if (!stack.isEmpty()) {
+                    KSFF$spawnExtraCatch(level, hook, player, stack);
+                    break;
+                }
+            }
+        }
+    }
+
+    @Unique
+    private static void KSFF$spawnExtraCatch(ServerLevel level, TideFishingHook hook, Player player, ItemStack stack) {
         double dx = player.getX() - hook.getX();
         double dy = player.getY() - hook.getY();
         double dz = player.getZ() - hook.getZ();
-        for (ItemStack stack : this.hookedItems) {
-            if (stack.isEmpty()) {
-                continue;
+        ItemEntity extra = new ItemEntity(level, hook.getX(), hook.getY(), hook.getZ(), stack.copy()) {
+            @Override
+            public boolean displayFireAnimation() {
+                return false;
             }
-            for (int i = 1; i < BountifulTideEffect.CATCH_MULTIPLIER; i++) {
-                ItemEntity extra = new ItemEntity(level, hook.getX(), hook.getY(), hook.getZ(), stack.copy()) {
-                    @Override
-                    public boolean displayFireAnimation() {
-                        return false;
-                    }
 
-                    @Override
-                    public void lavaHurt() {
-                    }
-                };
-                extra.setDeltaMovement(dx * 0.1, dy * 0.11 + Math.sqrt(Math.sqrt(dx * dx + dy * dy + dz * dz)) * 0.08, dz * 0.1);
-                level.addFreshEntity(extra);
+            @Override
+            public void lavaHurt() {
             }
-        }
+        };
+        extra.setDeltaMovement(dx * 0.1, dy * 0.11 + Math.sqrt(Math.sqrt(dx * dx + dy * dy + dz * dz)) * 0.08, dz * 0.1);
+        level.addFreshEntity(extra);
     }
 
     /** 鱼来运转：板条箱战利品开箱时的幸运值同样 +2。 */

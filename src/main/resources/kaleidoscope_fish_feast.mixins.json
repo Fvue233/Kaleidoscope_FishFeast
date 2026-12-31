@@ -16,6 +16,8 @@
     "TideFishingHookMixin",
     "TideCrateSelectorMixin",
     "TideFishDataMixin",
+    "BaitUtilsMixin",
+    "FishCatchMinigameMixin",
     "BlockBehaviourRemoveMixin"
   ],
   "injectors": {
