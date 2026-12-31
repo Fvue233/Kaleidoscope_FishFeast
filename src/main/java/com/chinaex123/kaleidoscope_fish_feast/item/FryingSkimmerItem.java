@@ -3,7 +3,9 @@ package com.chinaex123.kaleidoscope_fish_feast.item;
 import com.chinaex123.kaleidoscope_fish_feast.block.DeepFryerBlock;
 import com.chinaex123.kaleidoscope_fish_feast.init.KSFFBlocks;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen.StockpotBlock;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -12,15 +14,15 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Equipable;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.extensions.IItemExtension;
 import net.minecraft.core.Holder;
+
+import java.util.List;
 
 public class FryingSkimmerItem extends BlockItem implements IItemExtension, Equipable {
 
@@ -84,4 +86,14 @@ public class FryingSkimmerItem extends BlockItem implements IItemExtension, Equi
         }
         return InteractionResult.PASS;
     }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context,
+                                List<Component> tooltip, TooltipFlag flag) {
+        // BlockItem 会追加方块的 tooltip，先保留原有内容
+        super.appendHoverText(stack, context, tooltip, flag);
+        tooltip.add(Component.translatable("item.kaleidoscope_fish_feast.frying_skimmer.tooltip")
+                .withStyle(ChatFormatting.GRAY));
+    }
+
 }

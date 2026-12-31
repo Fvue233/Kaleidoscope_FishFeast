@@ -22,6 +22,7 @@
   "item.kaleidoscope_fish_feast.frying_skimmer": "油炸漏网",
   "block.kaleidoscope_fish_feast.frying_skimmer": "油炸漏网",
   "block.kaleidoscope_fish_feast.deep_fryer": "油炸锅",
+  "item.kaleidoscope_fish_feast.frying_skimmer.tooltip": "右键汤锅转为油炸锅",
   "item.kaleidoscope_fish_feast.deep_fryer": "油炸锅",
   "block.kaleidoscope_fish_feast.deep_fryer_base": "油炸锅底座",
   "_comment.item_foods": "食物（菜品物品）",
