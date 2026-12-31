@@ -141,7 +141,7 @@ public interface KSFFFoods {
             custom(ModEffects.PRESERVATION), vanilla(MobEffects.MOVEMENT_SPEED));
     /** 拔丝金海星 */
     FoodProperties SUGAR_GLAZED_STARFISH = FoodBuilderHelper.simple(10, 1.4F,
-            custom(KSFFEffect.WISHING_STAR), custom(KSFFEffect.LUCKY_CATCH));
+            exclusive(KSFFEffect.WISHING_STAR), custom(KSFFEffect.LUCKY_CATCH));
     /** 海星籽蒸蛋 */
     FoodProperties STARFISH_ROE_CUSTARD = FoodBuilderHelper.simple(9, 1.4F,
             custom(ModEffects.PRESERVATION), vanilla(MobEffects.REGENERATION));
@@ -170,30 +170,35 @@ public interface KSFFFoods {
     // ==================== 传说鱼宴 ====================
     /** 龙鱼衔珠宴（每份） */
     FoodProperties DRAGON_PEARL_BANQUET = FoodBuilderHelper.simple(8, 0.8F,
-            custom(KSFFEffect.VOID_WALK), custom(ModEffects.VIGOR));
+            exclusive(KSFFEffect.VOID_WALK), custom(ModEffects.VIGOR));
     /** 蓝泉水晶冻 */
     FoodProperties PUPFISH_CRYSTAL_ASPIC = FoodBuilderHelper.simple(4, 0.6F,
-            custom(KSFFEffect.BEWITCHED), custom(ModEffects.PROJECTILE_DODGE));
+            exclusive(KSFFEffect.BEWITCHED), custom(ModEffects.PROJECTILE_DODGE));
     /** 点金菊花鱼 */
     FoodProperties MIDAS_CHRYSANTHEMUM = FoodBuilderHelper.simple(6, 0.8F,
-            custom(KSFFEffect.MIDAS_TOUCH), custom(KSFFEffect.LUCKY_CATCH));
+            exclusive(KSFFEffect.MIDAS_TOUCH), custom(KSFFEffect.LUCKY_CATCH));
     /** 初代青鳞押寿司 */
     FoodProperties ALPHA_PRESSED_SUSHI = FoodBuilderHelper.simple(5, 0.75F,
-            custom(KSFFEffect.BOUNTIFUL_TIDE), custom(ModEffects.PRESERVATION));
+            exclusive(KSFFEffect.BOUNTIFUL_TIDE), custom(ModEffects.PRESERVATION));
     /** 古海腔棘煲 */
     FoodProperties COELACANTH_CLAYPOT = FoodBuilderHelper.simple(6, 0.75F,
-            custom(KSFFEffect.ANCIENT_SCALES), custom(KSFFEffect.STURDY_BONES));
+            exclusive(KSFFEffect.ANCIENT_SCALES), custom(KSFFEffect.STURDY_BONES));
     /** 寻虚流心包（单只）：从寻虚流心包拼盘右键取出，专属效果加在单只上 */
     FoodProperties VOIDSEEKER_BUN = FoodBuilderHelper.simple(6, 0.7F,
-            custom(KSFFEffect.VOID_TRANSIT), custom(ModEffects.PROJECTILE_DODGE));
+            exclusive(KSFFEffect.VOID_TRANSIT), custom(ModEffects.PROJECTILE_DODGE));
 
-    /** 原版效果：等级 2（II）、120 秒。 */
+    /** 原版效果：等级 2（II）、5 分钟（6000 ticks）。 */
     static EffectPair vanilla(Holder<MobEffect> effect) {
-        return EffectPair.of(() -> new MobEffectInstance(effect, 2400, 1), 1.0F);
+        return EffectPair.of(() -> new MobEffectInstance(effect, 6000, 1), 1.0F);
     }
 
-    /** 本模组 / 森罗厨房效果：等级 1、90 秒。 */
+    /** 本模组 / 森罗厨房效果：等级 1、3 分钟（3600 ticks）。 */
     static EffectPair custom(Holder<MobEffect> effect) {
-        return EffectPair.of(() -> new MobEffectInstance(effect, 1800, 0), 1.0F);
+        return EffectPair.of(() -> new MobEffectInstance(effect, 3600, 0), 1.0F);
+    }
+
+    /** 传说鱼专属效果：等级 1、8 分钟（9600 ticks）。 */
+    static EffectPair exclusive(Holder<MobEffect> effect) {
+        return EffectPair.of(() -> new MobEffectInstance(effect, 9600, 0), 1.0F);
     }
 }

@@ -1,0 +1,36 @@
+{
+  "type": "kaleidoscope_fish_feast:frying",
+  "duration": 40,
+  "container": {
+    "item": "minecraft:bowl"
+  },
+  "requires_container": true,
+  "oil_cost": 100,
+  "ingredients": [
+    {
+      "tag": "c:fish_bone"
+    },
+    {
+      "tag": "c:fish_bone"
+    },
+    {
+      "tag": "c:fish_bone"
+    },
+    {
+      "tag": "c:fish_bone"
+    },
+    {
+      "tag": "c:flours/wheat"
+    },
+    {
+      "tag": "c:crops/chilipepper"
+    },
+    {
+      "tag": "c:crops/chilipepper"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fish_feast:salt_pepper_fish_bones"
+  }
+}
