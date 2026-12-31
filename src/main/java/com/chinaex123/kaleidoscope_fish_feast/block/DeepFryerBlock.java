@@ -65,13 +65,17 @@ public class DeepFryerBlock extends StockpotBlock {
         if (level.isClientSide) {
             return ItemInteractionResult.SUCCESS;
         }
-        // 油脂只走加油分支。即使油已满或锅里有成品，也不能拿它投料或取餐。
         if (stack.is(ModItems.OIL.get())) {
             if (be.addOil(DeepFryerBlockEntity.OIL_PER_SERVING) > 0) {
                 stack.consume(1, player);
             }
         } else if (be.hasResult()) {
-            if (!be.takeResult(player, hand)) {
+            InteractionHand containerHand = hand;
+            if (!be.matchesResultContainer(player.getItemInHand(containerHand))
+                    && be.matchesResultContainer(player.getOffhandItem())) {
+                containerHand = InteractionHand.OFF_HAND;
+            }
+            if (!be.takeResult(player, containerHand)) {
                 player.displayClientMessage(Component.translatableWithFallback(
                         "message.kaleidoscope_fish_feast.deep_fryer.need_container", "请手持配方所需的容器取餐"), true);
             }
@@ -104,30 +108,25 @@ public class DeepFryerBlock extends StockpotBlock {
     }
 
     @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!state.is(newState.getBlock()) && !level.isClientSide
+                && level.getBlockEntity(pos) instanceof DeepFryerBlockEntity fryer) {
+            fryer.dropContentsOnRemove(level, pos);
+            level.updateNeighbourForOutputSignal(pos, this);
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+
+    @Override
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder lootParamsBuilder) {
         List<ItemStack> drops = new ArrayList<>();
 
-        // 油炸锅本身不再掉落，改为归还厨锅 + 漏勺
         drops.add(new ItemStack(ModBlocks.STOCKPOT.get().asItem()));
-        drops.add(new ItemStack(KSFFItems.FRYING_SKIMMER.get()));
-
         BlockEntity be = lootParamsBuilder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
-        if (be instanceof DeepFryerBlockEntity fryer) {
-            // 容器内的物品
-            for (int i = 0; i < fryer.getContainerSize(); i++) {
-                ItemStack stack = fryer.getItem(i);
-                if (!stack.isEmpty()) {
-                    drops.add(stack.copy());
-                }
-            }
-            // 待掉落物（成品/残留）
-            drops.addAll(fryer.getPendingDrops());
-            // 剩余油量换算成油桶
-            int servings = (fryer.getOil() + DeepFryerBlockEntity.OIL_PER_SERVING - 1)
-                    / DeepFryerBlockEntity.OIL_PER_SERVING;
-            if (servings > 0) {
-                drops.add(new ItemStack(ModItems.OIL.get(), servings));
-            }
+        if (be instanceof DeepFryerBlockEntity fryer && !fryer.getSkimmerStack().isEmpty()) {
+            drops.add(fryer.getSkimmerStack().copy());
+        } else {
+            drops.add(new ItemStack(KSFFItems.FRYING_SKIMMER.get()));
         }
         return drops;
     }

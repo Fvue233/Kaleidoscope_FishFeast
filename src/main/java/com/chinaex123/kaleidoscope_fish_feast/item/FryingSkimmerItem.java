@@ -1,10 +1,13 @@
 package com.chinaex123.kaleidoscope_fish_feast.item;
 
 import com.chinaex123.kaleidoscope_fish_feast.block.DeepFryerBlock;
+import com.chinaex123.kaleidoscope_fish_feast.blockentity.DeepFryerBlockEntity;
 import com.chinaex123.kaleidoscope_fish_feast.init.KSFFBlocks;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen.StockpotBlock;
+import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.StockpotBlockEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -20,7 +23,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.extensions.IItemExtension;
-import net.minecraft.core.Holder;
 
 import java.util.List;
 
@@ -62,11 +64,32 @@ public class FryingSkimmerItem extends BlockItem implements IItemExtension, Equi
         }
 
         if (!level.isClientSide) {
+            if (level.getBlockEntity(pos) instanceof StockpotBlockEntity stockpot) {
+                boolean occupied = (state.hasProperty(StockpotBlock.HAS_LID)
+                        && state.getValue(StockpotBlock.HAS_LID))
+                        || stockpot.hasLid()
+                        || stockpot.getStatus() != 0
+                        || !stockpot.isEmpty()
+                        || !stockpot.getResult().isEmpty();
+                if (occupied) {
+                    if (player != null) {
+                        player.displayClientMessage(Component.translatableWithFallback(
+                                "message.kaleidoscope_fish_feast.deep_fryer.stockpot_not_empty",
+                                "请先清空汤锅并取下锅盖后再组装油炸锅"), true);
+                    }
+                    return InteractionResult.SUCCESS;
+                }
+            }
+
             BlockState newState = KSFFBlocks.DEEP_FRYER.get().defaultBlockState()
                     .setValue(StockpotBlock.FACING, state.getValue(StockpotBlock.FACING))
                     .setValue(StockpotBlock.WATERLOGGED, state.getValue(StockpotBlock.WATERLOGGED));
 
             level.setBlock(pos, newState, Block.UPDATE_ALL);
+
+            if (level.getBlockEntity(pos) instanceof DeepFryerBlockEntity fryer) {
+                fryer.setSkimmerStack(stack.copyWithCount(1));
+            }
 
             level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 0.8F, 1.0F);
 
