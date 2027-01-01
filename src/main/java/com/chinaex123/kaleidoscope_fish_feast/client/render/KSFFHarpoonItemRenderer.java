@@ -66,7 +66,6 @@ public class KSFFHarpoonItemRenderer extends BlockEntityWithoutLevelRenderer {
                 .setNormal(pose, 0.0F, 0.0F, 1.0F);
     }
 
-    /** 3D 渲染：按参考实现先套三叉戟物品坐标系，再把 -X 叉尖转到三叉戟的 -Y 朝向并对齐轴心。 */
     private void renderTridentModel(ItemStack stack, PoseStack poseStack, MultiBufferSource buffer,
                                     int packedLight, int packedOverlay) {
         ResourceLocation texture = this.KSFF$kind(stack).texture();

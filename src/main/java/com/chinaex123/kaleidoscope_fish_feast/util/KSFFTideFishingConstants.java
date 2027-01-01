@@ -10,5 +10,9 @@ public final class KSFFTideFishingConstants {
     public static final int CATERPILLAR_BAIT_LUCK_BONUS = 3;
 
     /** 鱼叉在对应介质中叉到鱼的概率。 */
-    public static final float HARPOON_CATCH_CHANCE = 0.30F;
+    public static final float HARPOON_CATCH_CHANCE = 0.15F;
+    /** 鱼叉每次投掷未捕到鱼时的耐久消耗（投出时扣）。 */
+    public static final int HARPOON_MISS_DURABILITY_COST = 1;
+    /** 鱼叉每次捕到鱼时的总耐久消耗（投出时已扣 1，捕获时补齐剩余部分）。 */
+    public static final int HARPOON_CATCH_DURABILITY_COST = 3;
 }

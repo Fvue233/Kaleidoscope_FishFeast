@@ -1,6 +1,7 @@
 package com.chinaex123.kaleidoscope_fish_feast.item;
 
 import com.chinaex123.kaleidoscope_fish_feast.entity.KSFFHarpoonEntity;
+import com.chinaex123.kaleidoscope_fish_feast.util.KSFFTideFishingConstants;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Position;
@@ -74,7 +75,7 @@ public class HarpoonItem extends TridentItem {
                         stack, EnchantmentEffectComponents.TRIDENT_SOUND)
                 .orElse(SoundEvents.TRIDENT_THROW);
         if (!level.isClientSide) {
-            stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(entityLiving.getUsedItemHand()));
+            stack.hurtAndBreak(KSFFTideFishingConstants.HARPOON_MISS_DURABILITY_COST, player, LivingEntity.getSlotForHand(entityLiving.getUsedItemHand()));
             if (spinStrength == 0.0F) {
                 KSFFHarpoonEntity harpoon = new KSFFHarpoonEntity(level, player, stack);
                 harpoon.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, THROWN_SPEED, 1.0F);

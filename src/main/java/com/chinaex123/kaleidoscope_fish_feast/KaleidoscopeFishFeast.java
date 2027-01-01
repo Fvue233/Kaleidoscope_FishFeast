@@ -1,6 +1,7 @@
 package com.chinaex123.kaleidoscope_fish_feast;
 
 import com.chinaex123.kaleidoscope_fish_feast.config.KSFFClientConfig;
+import com.chinaex123.kaleidoscope_fish_feast.config.KSFFServerConfig;
 import com.chinaex123.kaleidoscope_fish_feast.event.KSFFEffectEvents;
 import com.chinaex123.kaleidoscope_fish_feast.init.*;
 import com.mojang.logging.LogUtils;
@@ -19,6 +20,7 @@ public class KaleidoscopeFishFeast {
 
     public KaleidoscopeFishFeast(IEventBus modEventBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.CLIENT, KSFFClientConfig.SPEC);
+        modContainer.registerConfig(ModConfig.Type.SERVER, KSFFServerConfig.SPEC);
         KSFFItems.register(modEventBus);
         KSFFBlocks.register(modEventBus);
         KSFFEntityTypes.register(modEventBus);

@@ -1,5 +1,6 @@
 package com.chinaex123.kaleidoscope_fish_feast.entity;
 
+import com.chinaex123.kaleidoscope_fish_feast.config.KSFFServerConfig;
 import com.chinaex123.kaleidoscope_fish_feast.init.KSFFEntityTypes;
 import com.chinaex123.kaleidoscope_fish_feast.init.KSFFItems;
 import com.chinaex123.kaleidoscope_fish_feast.item.HarpoonItem;
@@ -26,12 +27,15 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.ThrownTrident;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public class KSFFHarpoonEntity extends ThrownTrident {
 
@@ -152,17 +156,33 @@ public class KSFFHarpoonEntity extends ThrownTrident {
             return;
         }
         this.KSFF$catchAttempted = true;
-        if (serverLevel.random.nextFloat() >= KSFFTideFishingConstants.HARPOON_CATCH_CHANCE) {
-            return;
-        }
         int luck = this.getOwner() instanceof Player player ? Mth.floor(player.getLuck()) : 0;
-        CatchResult result = KSFFHarpoonFishing.rollFish(serverLevel, kind, this.position(), pos,
-                this.getPickupItemStackOrigin(), luck);
-        if (!result.isPresent()) {
-            return;
+
+        if (serverLevel.random.nextFloat() < KSFFTideFishingConstants.HARPOON_CATCH_CHANCE) {
+            CatchResult result = KSFFHarpoonFishing.rollFish(serverLevel, kind, this.position(), pos,
+                    this.getPickupItemStackOrigin(), luck);
+            if (result.isPresent()
+                    && this.KSFF$spawnCatchItems(serverLevel, result.items(), true)) {
+                this.KSFF$onCaughtFish(serverLevel);
+                serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(),
+                        SoundEvents.FISHING_BOBBER_SPLASH, SoundSource.PLAYERS, 0.8F, 1.2F);
+                return;
+            }
         }
-        boolean caught = false;
-        for (ItemStack stack : result.items()) {
+
+        // 未叉到鱼时给一份 Tide 捕鱼垃圾
+        List<ItemStack> junk = KSFFHarpoonFishing.rollJunk(serverLevel, kind, this.position(), pos,
+                this.getPickupItemStackOrigin(), luck);
+        if (this.KSFF$spawnCatchItems(serverLevel, junk, false)) {
+            serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(),
+                    SoundEvents.FISHING_BOBBER_SPLASH, SoundSource.PLAYERS, 0.6F, 0.8F);
+        }
+    }
+
+    /** 在鱼叉位置生成渔获掉落物；logCatch 为 true 时同时记入 Tide 图鉴。 */
+    private boolean KSFF$spawnCatchItems(ServerLevel serverLevel, List<ItemStack> items, boolean logCatch) {
+        boolean spawned = false;
+        for (ItemStack stack : items) {
             if (stack.isEmpty()) {
                 continue;
             }
@@ -172,14 +192,34 @@ public class KSFFHarpoonEntity extends ThrownTrident {
             item.setDeltaMovement((serverLevel.random.nextDouble() - 0.5) * 0.1, 0.15,
                     (serverLevel.random.nextDouble() - 0.5) * 0.1);
             serverLevel.addFreshEntity(item);
-            if (this.getOwner() instanceof ServerPlayer player) {
+            if (logCatch && this.getOwner() instanceof ServerPlayer player) {
                 TideUtils.tryLogCatch(drop.copy(), player);
             }
-            caught = true;
+            spawned = true;
         }
-        if (caught) {
-            serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(),
-                    SoundEvents.FISHING_BOBBER_SPLASH, SoundSource.PLAYERS, 0.8F, 1.2F);
+        return spawned;
+    }
+
+    /** 捕到鱼后补齐耐久消耗（合计 3 点）并给投掷者施加捕获冷却。 */
+    private void KSFF$onCaughtFish(ServerLevel level) {
+        ItemStack weapon = this.getPickupItemStackOrigin();
+        Item item = weapon.getItem();
+        boolean hasWeapon = !weapon.isEmpty();
+        ServerPlayer owner = this.getOwner() instanceof ServerPlayer player ? player : null;
+
+        int extraDamage = KSFFTideFishingConstants.HARPOON_CATCH_DURABILITY_COST
+                - KSFFTideFishingConstants.HARPOON_MISS_DURABILITY_COST;
+        if (extraDamage > 0 && hasWeapon) {
+            weapon.hurtAndBreak(extraDamage, level, owner, broken -> level.playSound(null,
+                    this.getX(), this.getY(), this.getZ(), SoundEvents.ITEM_BREAK, SoundSource.PLAYERS,
+                    0.8F, 0.8F + level.random.nextFloat() * 0.4F));
+        }
+
+        if (owner != null && hasWeapon) {
+            int seconds = KSFFServerConfig.HARPOON_CATCH_COOLDOWN_SECONDS.get();
+            if (seconds > 0) {
+                owner.getCooldowns().addCooldown(item, seconds * 20);
+            }
         }
     }
 
