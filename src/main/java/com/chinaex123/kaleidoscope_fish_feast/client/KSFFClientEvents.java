@@ -2,8 +2,11 @@ package com.chinaex123.kaleidoscope_fish_feast.client;
 
 import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
 import com.chinaex123.kaleidoscope_fish_feast.client.hud.KSFFDeepFryerOverlay;
+import com.chinaex123.kaleidoscope_fish_feast.client.model.KSFFHarpoonProjectileModel;
 import com.chinaex123.kaleidoscope_fish_feast.client.render.KSFFDeepFryerRenderer;
+import com.chinaex123.kaleidoscope_fish_feast.client.render.KSFFHarpoonRenderer;
 import com.chinaex123.kaleidoscope_fish_feast.init.KSFFBlockEntityTypes;
+import com.chinaex123.kaleidoscope_fish_feast.init.KSFFEntityTypes;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -14,8 +17,14 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
 public final class KSFFClientEvents {
 
     @SubscribeEvent
+    public static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(KSFFHarpoonProjectileModel.LAYER_LOCATION, KSFFHarpoonProjectileModel::createBodyLayer);
+    }
+
+    @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(KSFFBlockEntityTypes.DEEP_FRYER.get(), KSFFDeepFryerRenderer::new);
+        event.registerEntityRenderer(KSFFEntityTypes.HARPOON.get(), KSFFHarpoonRenderer::new);
     }
 
     @SubscribeEvent

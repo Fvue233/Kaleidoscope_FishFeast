@@ -21,6 +21,7 @@ public class KaleidoscopeFishFeast {
         modContainer.registerConfig(ModConfig.Type.CLIENT, KSFFClientConfig.SPEC);
         KSFFItems.register(modEventBus);
         KSFFBlocks.register(modEventBus);
+        KSFFEntityTypes.register(modEventBus);
         KSFFCreativeModeTabs.register(modEventBus);
         KSFFRecipes.register(modEventBus);
         KSFFEffect.register(modEventBus);

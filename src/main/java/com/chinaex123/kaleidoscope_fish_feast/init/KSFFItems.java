@@ -2,12 +2,15 @@ package com.chinaex123.kaleidoscope_fish_feast.init;
 
 import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
 import com.chinaex123.kaleidoscope_fish_feast.item.FryingSkimmerItem;
+import com.chinaex123.kaleidoscope_fish_feast.item.HarpoonItem;
+import com.chinaex123.kaleidoscope_fish_feast.item.HarpoonKind;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.BowlFoodBlockItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.CandiedSkewerItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.FoodWithEffectsItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.FruitSkewerItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.PlateBlockItem;
 import com.li64.tide.registries.items.FishingHookItem;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -16,6 +19,7 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
@@ -122,6 +126,17 @@ public interface KSFFItems {
     /** 猪儿虫鱼饵：作为鱼饵时幸运 +3 */
     DeferredItem<Item> CATERPILLAR_BAIT = ITEMS.register("caterpillar_bait",
             () -> new Item(new Item.Properties()));
+
+    // ==================== 鱼叉 ====================
+    /** 鱼叉：主世界水中概率叉鱼，投掷伤害 4，耐久 64 */
+    DeferredItem<HarpoonItem> HARPOON = ITEMS.register("harpoon",
+            () -> new HarpoonItem(harpoonProperties(HarpoonKind.HARPOON, 64), HarpoonKind.HARPOON));
+    /** 烈焰鱼叉：下界岩浆中概率叉鱼，近战 6 / 投掷 12 并点燃目标，耐久 128 */
+    DeferredItem<HarpoonItem> BLAZING_HARPOON = ITEMS.register("blazing_harpoon",
+            () -> new HarpoonItem(harpoonProperties(HarpoonKind.BLAZING, 128).fireResistant(), HarpoonKind.BLAZING));
+    /** 虚空鱼叉：末地虚空中概率叉鱼，近战 6 / 投掷 12，耐久 128 */
+    DeferredItem<HarpoonItem> VOID_HARPOON = ITEMS.register("void_harpoon",
+            () -> new HarpoonItem(harpoonProperties(HarpoonKind.VOID, 128), HarpoonKind.VOID));
 
     // ==================== 食物 ====================
     /** 糖醋鱼 */
@@ -282,6 +297,14 @@ public interface KSFFItems {
     /** 章鱼水母双拼 */
     DeferredItem<BowlFoodBlockItem> PENTAPUS_JELLYFISH_PLATTER =
             registerBowlFood("pentapus_jellyfish_platter", KSFFBlocks.PENTAPUS_JELLYFISH_PLATTER, KSFFFoods.PENTAPUS_JELLYFISH_PLATTER);
+
+    private static Item.Properties harpoonProperties(HarpoonKind kind, int durability) {
+        return new Item.Properties()
+                .stacksTo(1)
+                .durability(durability)
+                .attributes(HarpoonItem.createHarpoonAttributes(kind))
+                .component(DataComponents.TOOL, TridentItem.createToolProperties());
+    }
 
     private static DeferredItem<BowlFoodBlockItem> registerBowlFood(String name, DeferredBlock<? extends Block> block, FoodProperties food) {
         return ITEMS.register(name, () -> new BowlFoodBlockItem(block.get(), food, Items.BOWL));
