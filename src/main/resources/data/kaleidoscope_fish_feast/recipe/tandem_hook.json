@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tide:fishing_hook"
+    },
+    {
+      "item": "tide:fishing_hook"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fish_feast:tandem_hook"
+  }
+}

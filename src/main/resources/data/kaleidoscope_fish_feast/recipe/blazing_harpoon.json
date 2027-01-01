@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:magma_cream"
+    },
+    "B": {
+      "item": "minecraft:blaze_powder"
+    },
+    "C": {
+      "item": "kaleidoscope_fish_feast:harpoon"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fish_feast:blazing_harpoon"
+  }
+}

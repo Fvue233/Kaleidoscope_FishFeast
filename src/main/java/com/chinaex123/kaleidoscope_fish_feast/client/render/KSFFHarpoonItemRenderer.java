@@ -19,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 public class KSFFHarpoonItemRenderer extends BlockEntityWithoutLevelRenderer {
 
     private static final float FLAT_Z = 8.5F / 16.0F;
+    private static final float HELD_MODEL_SCALE = 0.82F;
 
     private final KSFFHarpoonProjectileModel model;
 
@@ -74,8 +75,9 @@ public class KSFFHarpoonItemRenderer extends BlockEntityWithoutLevelRenderer {
         poseStack.pushPose();
         try {
             poseStack.scale(1.0F, -1.0F, -1.0F);
-            float handOffsetY = (-4.0F - (-17.0F) * KSFFHarpoonProjectileModel.MODEL_SCALE) / 16.0F;
+            float handOffsetY = (-4.0F - KSFFHarpoonProjectileModel.SCALED_TIP_X * HELD_MODEL_SCALE) / 16.0F;
             poseStack.translate(0.0F, handOffsetY, 0.0F);
+            poseStack.scale(HELD_MODEL_SCALE, HELD_MODEL_SCALE, HELD_MODEL_SCALE);
             poseStack.mulPose(Axis.ZP.rotationDegrees(90.0F));
             this.model.renderToBuffer(poseStack, consumer, packedLight, packedOverlay, -1);
         } finally {

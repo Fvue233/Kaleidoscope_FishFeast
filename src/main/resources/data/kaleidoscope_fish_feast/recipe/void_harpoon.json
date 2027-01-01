@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:ender_eye"
+    },
+    "B": {
+      "item": "minecraft:popped_chorus_fruit"
+    },
+    "C": {
+      "item": "kaleidoscope_fish_feast:harpoon"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_fish_feast:void_harpoon"
+  }
+}
