@@ -10,11 +10,11 @@ public class KSFFServerConfig {
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
 
-        builder.comment("鱼叉配置 / Harpoon settings").push("harpoon");
+        builder.comment("鱼叉配置").push("Harpoon settings");
         HARPOON_CATCH_COOLDOWN_SECONDS = builder
-                .comment("鱼叉捕到鱼后的冷却时间（秒），0 表示不启用冷却")
+                .comment("鱼叉捕到鱼后的冷却时间（秒）")
                 .comment("Cooldown in seconds after a harpoon catches a fish. 0 disables the cooldown")
-                .defineInRange("catch_cooldown_seconds", 5, 0, 3600);
+                .defineInRange("catch_cooldown_seconds", 10, 0, 3600);
         builder.pop();
 
         SPEC = builder.build();

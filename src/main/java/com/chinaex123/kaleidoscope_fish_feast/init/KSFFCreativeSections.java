@@ -1,15 +1,21 @@
 package com.chinaex123.kaleidoscope_fish_feast.init;
 
 import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
-import java.util.function.Consumer;
+import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
 /**
@@ -27,7 +33,8 @@ public final class KSFFCreativeSections {
      * @param icon    分区图标
      * @param content 分区物品填充逻辑
      */
-    public record Section(String key, Supplier<ItemStack> icon, Consumer<CreativeModeTab.Output> content) {
+    public record Section(String key, Supplier<ItemStack> icon,
+                          BiConsumer<CreativeModeTab.ItemDisplayParameters, CreativeModeTab.Output> content) {
 
         /**
          * 取得分区名称。
@@ -44,7 +51,7 @@ public final class KSFFCreativeSections {
      */
     private static final List<Section> SECTIONS = List.of(
             /* 工具分区 */
-            new Section("tools", () -> new ItemStack(KSFFItems.FRYING_SKIMMER.get()), output -> {
+            new Section("tools", () -> new ItemStack(KSFFItems.FRYING_SKIMMER.get()), (parameters, output) -> {
                 // ==================== 厨具 ====================
                 output.accept(KSFFItems.FRYING_SKIMMER.get());
                 output.accept(KSFFItems.DEEP_FRYER.get());
@@ -57,9 +64,17 @@ public final class KSFFCreativeSections {
                 output.accept(KSFFItems.HARPOON.get());
                 output.accept(KSFFItems.BLAZING_HARPOON.get());
                 output.accept(KSFFItems.VOID_HARPOON.get());
+                // ==================== 鱼叉附魔书 ====================
+                acceptEnchantmentBook(output, parameters.holders(), KSFFEnchantments.PLENTY_SCALE, 5);
+                acceptEnchantmentBook(output, parameters.holders(), KSFFEnchantments.FEAST_CATCH, 3);
+                acceptEnchantmentBook(output, parameters.holders(), KSFFEnchantments.QUICK_CAST, 3);
+                acceptEnchantmentBook(output, parameters.holders(), KSFFEnchantments.SCALE_GUARD, 3);
+                acceptEnchantmentBook(output, parameters.holders(), KSFFEnchantments.HOMING_HAUL, 1);
+                acceptEnchantmentBook(output, parameters.holders(), KSFFEnchantments.SCALE_BREAKER, 3);
+                acceptEnchantmentBook(output, parameters.holders(), KSFFEnchantments.TREASURE_SENSE, 3);
             }),
             /* 食材分区 */
-            new Section("ingredients", () -> new ItemStack(KSFFItems.FISH_HEAD.get()), output -> {
+            new Section("ingredients", () -> new ItemStack(KSFFItems.FISH_HEAD.get()), (parameters, output) -> {
                 // ==================== 食材 ====================
                 output.accept(KSFFItems.FISH_HEAD.get());
                 output.accept(KSFFItems.FISH_MEAT.get());
@@ -87,7 +102,7 @@ public final class KSFFCreativeSections {
                 output.accept(KSFFItems.INCANDESCENT_LARVA_SKEWER.get());
             }),
             /* 食物分区 */
-            new Section("foods", () -> new ItemStack(KSFFItems.SWEET_SOUR_FISH.get()), output -> {
+            new Section("foods", () -> new ItemStack(KSFFItems.SWEET_SOUR_FISH.get()), (parameters, output) -> {
                 // ==================== 传统鱼宴 ====================
                 output.accept(KSFFItems.SWEET_SOUR_FISH.get());
                 output.accept(KSFFItems.CHOP_BELL_PEPPER_FISH_HEAD.get());
@@ -213,16 +228,24 @@ public final class KSFFCreativeSections {
      *
      * @param output 物品栏输出
      */
-    public static void addItems(CreativeModeTab.Output output) {
+    public static void addItems(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) {
         List<Section> sections = new ArrayList<>(SECTIONS);
         for (int i = 0; i < sections.size(); i++) {
             Section section = sections.get(i);
             if (ACTIVE_SECTIONS.contains(i)) {
-                section.content().accept(output);
+                section.content().accept(parameters, output);
             } else {
-                section.content().accept(new SearchOnlyOutput(output));
+                section.content().accept(parameters, new SearchOnlyOutput(output));
             }
         }
+    }
+
+    /** 构造指定附魔与等级的附魔书，附魔缺失时跳过以避免创造栏构建崩溃。 */
+    private static void acceptEnchantmentBook(CreativeModeTab.Output output, HolderLookup.Provider lookup,
+                                              ResourceKey<Enchantment> key, int level) {
+        lookup.lookupOrThrow(Registries.ENCHANTMENT).get(key)
+                .ifPresent(holder -> output.accept(EnchantedBookItem.createForEnchantment(
+                        new EnchantmentInstance(holder, level))));
     }
 
     /**

@@ -128,15 +128,15 @@ public interface KSFFItems {
             () -> new Item(new Item.Properties()));
 
     // ==================== 鱼叉 ====================
-    /** 鱼叉：主世界水中概率叉鱼，投掷伤害 4，耐久 64 */
+    /** 鱼叉：主世界水中概率叉鱼 */
     DeferredItem<HarpoonItem> HARPOON = ITEMS.register("harpoon",
-            () -> new HarpoonItem(harpoonProperties(HarpoonKind.HARPOON, 64), HarpoonKind.HARPOON));
-    /** 烈焰鱼叉：下界岩浆中概率叉鱼，近战 6 / 投掷 12 并点燃目标，耐久 128 */
+            () -> new HarpoonItem(harpoonProperties(HarpoonKind.HARPOON, 32), HarpoonKind.HARPOON));
+    /** 烈焰鱼叉：下界岩浆中概率叉鱼 */
     DeferredItem<HarpoonItem> BLAZING_HARPOON = ITEMS.register("blazing_harpoon",
-            () -> new HarpoonItem(harpoonProperties(HarpoonKind.BLAZING, 128).fireResistant(), HarpoonKind.BLAZING));
-    /** 虚空鱼叉：末地虚空中概率叉鱼，近战 6 / 投掷 12，耐久 128 */
+            () -> new HarpoonItem(harpoonProperties(HarpoonKind.BLAZING, 64).fireResistant(), HarpoonKind.BLAZING));
+    /** 虚空鱼叉：末地虚空中概率叉鱼 */
     DeferredItem<HarpoonItem> VOID_HARPOON = ITEMS.register("void_harpoon",
-            () -> new HarpoonItem(harpoonProperties(HarpoonKind.VOID, 128), HarpoonKind.VOID));
+            () -> new HarpoonItem(harpoonProperties(HarpoonKind.VOID, 64), HarpoonKind.VOID));
 
     // ==================== 食物 ====================
     /** 糖醋鱼 */

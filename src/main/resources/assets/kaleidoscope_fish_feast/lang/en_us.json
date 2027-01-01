@@ -283,5 +283,20 @@
   "effect.kaleidoscope_fish_feast.wishing_star": "Wishing Star",
   "effect.kaleidoscope_fish_feast.wishing_star.description": "Periodically drops a random ore.",
   "tooltip.kaleidoscope_cookery.fish_siu_mai_plate": "Five freshly steamed siu mai to share.",
-  "tooltip.kaleidoscope_cookery.voidseeker_bun_plate": "Dark teal wrappers, a golden centre peeking at the pleats."
+  "tooltip.kaleidoscope_cookery.voidseeker_bun_plate": "Dark teal wrappers, a golden centre peeking at the pleats.",
+  "_comment.enchantment": "Enchantment",
+  "enchantment.kaleidoscope_fish_feast.plenty_scale": "Plenty Scale",
+  "enchantment.kaleidoscope_fish_feast.plenty_scale.desc": "Increases the chance of catching a fish",
+  "enchantment.kaleidoscope_fish_feast.feast_catch": "Feast Catch",
+  "enchantment.kaleidoscope_fish_feast.feast_catch.desc": "Chance to catch an extra fish",
+  "enchantment.kaleidoscope_fish_feast.quick_cast": "Quick Cast",
+  "enchantment.kaleidoscope_fish_feast.quick_cast.desc": "Reduces cooldown after a successful catch",
+  "enchantment.kaleidoscope_fish_feast.scale_guard": "Scale Guard",
+  "enchantment.kaleidoscope_fish_feast.scale_guard.desc": "Chance to not consume durability when catching a fish",
+  "enchantment.kaleidoscope_fish_feast.homing_haul": "Homing Haul",
+  "enchantment.kaleidoscope_fish_feast.homing_haul.desc": "Caught items go straight into your inventory when you retrieve the harpoon",
+  "enchantment.kaleidoscope_fish_feast.scale_breaker": "Scale Breaker",
+  "enchantment.kaleidoscope_fish_feast.scale_breaker.desc": "Deals extra damage to aquatic creatures and targets in water",
+  "enchantment.kaleidoscope_fish_feast.treasure_sense": "Treasure Sense",
+  "enchantment.kaleidoscope_fish_feast.treasure_sense.desc": "Increases the chance of rare fish and treasure"
 }

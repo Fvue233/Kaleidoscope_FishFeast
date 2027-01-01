@@ -11,6 +11,8 @@ public interface KSFFItemTags {
     // ==================== 模组本体 ====================
     /** 许愿星掉落池 */
     TagKey<Item> WISHING_STAR_DROPS = modTag("wishing_star_drops");
+    /** 鱼叉类物品 */
+    TagKey<Item> HARPOONS = modTag("harpoons");
 
     // ==================== neoforge ====================
     /** 鱼头 */

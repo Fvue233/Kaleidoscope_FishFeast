@@ -1,0 +1,22 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "translate": "enchantment.kaleidoscope_fish_feast.plenty_scale"
+  },
+  "exclusive_set": "#kaleidoscope_fish_feast:exclusive_set/harpoon_catch",
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 8
+  },
+  "max_level": 5,
+  "min_cost": {
+    "base": 8,
+    "per_level_above_first": 0
+  },
+  "primary_items": "#kaleidoscope_fish_feast:harpoons",
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#kaleidoscope_fish_feast:harpoons",
+  "weight": 5
+}

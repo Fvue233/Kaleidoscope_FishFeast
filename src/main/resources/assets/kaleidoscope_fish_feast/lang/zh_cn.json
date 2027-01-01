@@ -283,5 +283,20 @@
   "effect.kaleidoscope_fish_feast.wishing_star": "许愿星",
   "effect.kaleidoscope_fish_feast.wishing_star.description": "每隔一段时间掉落一次矿物。",
   "tooltip.kaleidoscope_cookery.fish_siu_mai_plate": "五只烧麦，趁热分着吃。",
-  "tooltip.kaleidoscope_cookery.voidseeker_bun_plate": "乌青面皮收口处，透出一粒金黄。"
+  "tooltip.kaleidoscope_cookery.voidseeker_bun_plate": "乌青面皮收口处，透出一粒金黄。",
+  "_comment.enchantment": "附魔",
+  "enchantment.kaleidoscope_fish_feast.plenty_scale": "丰鳞",
+  "enchantment.kaleidoscope_fish_feast.plenty_scale.desc": "增加抓到鱼的概率",
+  "enchantment.kaleidoscope_fish_feast.feast_catch": "宴获",
+  "enchantment.kaleidoscope_fish_feast.feast_catch.desc": "捕到鱼后有概率额外抓一条",
+  "enchantment.kaleidoscope_fish_feast.quick_cast": "迅投",
+  "enchantment.kaleidoscope_fish_feast.quick_cast.desc": "减少捕获成功后的冷却",
+  "enchantment.kaleidoscope_fish_feast.scale_guard": "鳞护",
+  "enchantment.kaleidoscope_fish_feast.scale_guard.desc": "捕到鱼时有概率不消耗耐久",
+  "enchantment.kaleidoscope_fish_feast.homing_haul": "归巢",
+  "enchantment.kaleidoscope_fish_feast.homing_haul.desc": "拾回鱼叉时，捕获的渔获直接收入背包",
+  "enchantment.kaleidoscope_fish_feast.scale_breaker": "破鳞",
+  "enchantment.kaleidoscope_fish_feast.scale_breaker.desc": "对水生生物及水中目标造成额外伤害",
+  "enchantment.kaleidoscope_fish_feast.treasure_sense": "寻宝",
+  "enchantment.kaleidoscope_fish_feast.treasure_sense.desc": "提升捕获稀有鱼与宝藏的概率"
 }

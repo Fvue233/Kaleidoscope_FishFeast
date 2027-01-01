@@ -3,6 +3,7 @@ package com.chinaex123.kaleidoscope_fish_feast;
 import com.chinaex123.kaleidoscope_fish_feast.config.KSFFClientConfig;
 import com.chinaex123.kaleidoscope_fish_feast.config.KSFFServerConfig;
 import com.chinaex123.kaleidoscope_fish_feast.event.KSFFEffectEvents;
+import com.chinaex123.kaleidoscope_fish_feast.event.KSFFHarpoonEnchantmentEvents;
 import com.chinaex123.kaleidoscope_fish_feast.init.*;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
@@ -28,6 +29,7 @@ public class KaleidoscopeFishFeast {
         KSFFRecipes.register(modEventBus);
         KSFFEffect.register(modEventBus);
         NeoForge.EVENT_BUS.register(KSFFEffectEvents.class);
+        NeoForge.EVENT_BUS.register(KSFFHarpoonEnchantmentEvents.class);
     }
 
     public static ResourceLocation id(String name) {

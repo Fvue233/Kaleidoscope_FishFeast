@@ -8,6 +8,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagEntry;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -37,6 +38,22 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(KSFFItemTags.C_FISH_BALL).add(KSFFItems.FISH_BALL.get());
         tag(KSFFItemTags.WISHING_STAR_DROPS)
                 .addTag(Tags.Items.ORES);
+        tag(KSFFItemTags.HARPOONS)
+                .add(KSFFItems.HARPOON.get())
+                .add(KSFFItems.BLAZING_HARPOON.get())
+                .add(KSFFItems.VOID_HARPOON.get());
+        tag(ItemTags.TRIDENT_ENCHANTABLE)
+                .add(KSFFItems.HARPOON.get())
+                .add(KSFFItems.BLAZING_HARPOON.get())
+                .add(KSFFItems.VOID_HARPOON.get());
+        tag(ItemTags.DURABILITY_ENCHANTABLE)
+                .add(KSFFItems.HARPOON.get())
+                .add(KSFFItems.BLAZING_HARPOON.get())
+                .add(KSFFItems.VOID_HARPOON.get());
+        tag(Tags.Items.ENCHANTABLES)
+                .add(KSFFItems.HARPOON.get())
+                .add(KSFFItems.BLAZING_HARPOON.get())
+                .add(KSFFItems.VOID_HARPOON.get());
 
         // ==================== Tide 钓鱼配件 ====================
         tag(TideTags.Items.HOOKS)

@@ -1,0 +1,21 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "translate": "enchantment.kaleidoscope_fish_feast.scale_breaker"
+  },
+  "max_cost": {
+    "base": 22,
+    "per_level_above_first": 8
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 10,
+    "per_level_above_first": 0
+  },
+  "primary_items": "#kaleidoscope_fish_feast:harpoons",
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#kaleidoscope_fish_feast:harpoons",
+  "weight": 5
+}
