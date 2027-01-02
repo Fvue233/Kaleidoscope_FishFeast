@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kaleidoscope_fish_feast:item/luminous_jellyfish_jelly"
+  }
+}

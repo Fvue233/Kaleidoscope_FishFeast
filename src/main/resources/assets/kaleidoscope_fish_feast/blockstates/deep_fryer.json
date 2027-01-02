@@ -1,0 +1,244 @@
+{
+  "variants": {
+    "facing=east,has_base=false,has_chains=false,has_lid=false,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 90
+    },
+    "facing=east,has_base=false,has_chains=false,has_lid=false,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 90
+    },
+    "facing=east,has_base=false,has_chains=false,has_lid=true,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 90
+    },
+    "facing=east,has_base=false,has_chains=false,has_lid=true,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 90
+    },
+    "facing=east,has_base=false,has_chains=true,has_lid=false,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 90
+    },
+    "facing=east,has_base=false,has_chains=true,has_lid=false,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 90
+    },
+    "facing=east,has_base=false,has_chains=true,has_lid=true,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 90
+    },
+    "facing=east,has_base=false,has_chains=true,has_lid=true,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 90
+    },
+    "facing=east,has_base=true,has_chains=false,has_lid=false,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 90
+    },
+    "facing=east,has_base=true,has_chains=false,has_lid=false,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 90
+    },
+    "facing=east,has_base=true,has_chains=false,has_lid=true,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 90
+    },
+    "facing=east,has_base=true,has_chains=false,has_lid=true,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 90
+    },
+    "facing=east,has_base=true,has_chains=true,has_lid=false,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 90
+    },
+    "facing=east,has_base=true,has_chains=true,has_lid=false,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 90
+    },
+    "facing=east,has_base=true,has_chains=true,has_lid=true,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 90
+    },
+    "facing=east,has_base=true,has_chains=true,has_lid=true,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 90
+    },
+    "facing=north,has_base=false,has_chains=false,has_lid=false,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer"
+    },
+    "facing=north,has_base=false,has_chains=false,has_lid=false,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer"
+    },
+    "facing=north,has_base=false,has_chains=false,has_lid=true,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer"
+    },
+    "facing=north,has_base=false,has_chains=false,has_lid=true,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer"
+    },
+    "facing=north,has_base=false,has_chains=true,has_lid=false,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer"
+    },
+    "facing=north,has_base=false,has_chains=true,has_lid=false,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer"
+    },
+    "facing=north,has_base=false,has_chains=true,has_lid=true,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer"
+    },
+    "facing=north,has_base=false,has_chains=true,has_lid=true,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer"
+    },
+    "facing=north,has_base=true,has_chains=false,has_lid=false,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base"
+    },
+    "facing=north,has_base=true,has_chains=false,has_lid=false,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base"
+    },
+    "facing=north,has_base=true,has_chains=false,has_lid=true,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base"
+    },
+    "facing=north,has_base=true,has_chains=false,has_lid=true,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base"
+    },
+    "facing=north,has_base=true,has_chains=true,has_lid=false,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base"
+    },
+    "facing=north,has_base=true,has_chains=true,has_lid=false,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base"
+    },
+    "facing=north,has_base=true,has_chains=true,has_lid=true,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base"
+    },
+    "facing=north,has_base=true,has_chains=true,has_lid=true,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base"
+    },
+    "facing=south,has_base=false,has_chains=false,has_lid=false,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 180
+    },
+    "facing=south,has_base=false,has_chains=false,has_lid=false,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 180
+    },
+    "facing=south,has_base=false,has_chains=false,has_lid=true,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 180
+    },
+    "facing=south,has_base=false,has_chains=false,has_lid=true,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 180
+    },
+    "facing=south,has_base=false,has_chains=true,has_lid=false,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 180
+    },
+    "facing=south,has_base=false,has_chains=true,has_lid=false,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 180
+    },
+    "facing=south,has_base=false,has_chains=true,has_lid=true,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 180
+    },
+    "facing=south,has_base=false,has_chains=true,has_lid=true,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 180
+    },
+    "facing=south,has_base=true,has_chains=false,has_lid=false,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 180
+    },
+    "facing=south,has_base=true,has_chains=false,has_lid=false,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 180
+    },
+    "facing=south,has_base=true,has_chains=false,has_lid=true,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 180
+    },
+    "facing=south,has_base=true,has_chains=false,has_lid=true,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 180
+    },
+    "facing=south,has_base=true,has_chains=true,has_lid=false,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 180
+    },
+    "facing=south,has_base=true,has_chains=true,has_lid=false,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 180
+    },
+    "facing=south,has_base=true,has_chains=true,has_lid=true,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 180
+    },
+    "facing=south,has_base=true,has_chains=true,has_lid=true,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 180
+    },
+    "facing=west,has_base=false,has_chains=false,has_lid=false,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 270
+    },
+    "facing=west,has_base=false,has_chains=false,has_lid=false,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 270
+    },
+    "facing=west,has_base=false,has_chains=false,has_lid=true,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 270
+    },
+    "facing=west,has_base=false,has_chains=false,has_lid=true,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 270
+    },
+    "facing=west,has_base=false,has_chains=true,has_lid=false,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 270
+    },
+    "facing=west,has_base=false,has_chains=true,has_lid=false,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 270
+    },
+    "facing=west,has_base=false,has_chains=true,has_lid=true,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 270
+    },
+    "facing=west,has_base=false,has_chains=true,has_lid=true,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer",
+      "y": 270
+    },
+    "facing=west,has_base=true,has_chains=false,has_lid=false,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 270
+    },
+    "facing=west,has_base=true,has_chains=false,has_lid=false,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 270
+    },
+    "facing=west,has_base=true,has_chains=false,has_lid=true,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 270
+    },
+    "facing=west,has_base=true,has_chains=false,has_lid=true,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 270
+    },
+    "facing=west,has_base=true,has_chains=true,has_lid=false,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 270
+    },
+    "facing=west,has_base=true,has_chains=true,has_lid=false,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 270
+    },
+    "facing=west,has_base=true,has_chains=true,has_lid=true,waterlogged=false": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 270
+    },
+    "facing=west,has_base=true,has_chains=true,has_lid=true,waterlogged=true": {
+      "model": "kaleidoscope_fish_feast:block/deep_fryer_base",
+      "y": 270
+    }
+  }
+}

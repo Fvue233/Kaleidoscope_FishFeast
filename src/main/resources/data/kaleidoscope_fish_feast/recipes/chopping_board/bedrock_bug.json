@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 4,
+  "ingredient": {
+    "item": "tide:bedrock_bug"
+  },
+  "model_id": "kaleidoscope_fish_feast:tide/bedrock_bug",
+  "result": [
+    {
+      "count": 1,
+      "item": "minecraft:bedrock"
+    }
+  ]
+}

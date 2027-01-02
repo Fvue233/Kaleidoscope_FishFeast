@@ -1,0 +1,24 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "carrier": {
+    "item": "minecraft:bowl"
+  },
+  "ingredients": [
+    {
+      "item": "kaleidoscope_fish_feast:fish_meat"
+    },
+    {
+      "item": "kaleidoscope_fish_feast:fish_meat"
+    },
+    {
+      "item": "minecraft:honey_bottle"
+    },
+    {
+      "item": "kaleidoscope_cookery:lettuce"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "kaleidoscope_fish_feast:honey_glazed_cod"
+  }
+}

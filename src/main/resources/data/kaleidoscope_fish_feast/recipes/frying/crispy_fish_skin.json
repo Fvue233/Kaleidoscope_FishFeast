@@ -1,0 +1,42 @@
+{
+  "type": "kaleidoscope_fish_feast:frying",
+  "duration": 40,
+  "container": {
+    "item": "minecraft:bowl"
+  },
+  "requires_container": false,
+  "oil_cost": 100,
+  "ingredients": [
+    {
+      "tag": "c:fish_skin"
+    },
+    {
+      "tag": "c:fish_skin"
+    },
+    {
+      "tag": "c:fish_skin"
+    },
+    {
+      "tag": "c:fish_skin"
+    },
+    {
+      "tag": "forge:flour/wheat"
+    },
+    {
+      "tag": "forge:crops/chilipepper"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "kaleidoscope_fish_feast:crispy_fish_skin"
+  },
+  "extra_outputs": [
+    {
+      "item": {
+        "count": 1,
+        "item": "kaleidoscope_fish_feast:fish_bone"
+      },
+      "chance": 0.25
+    }
+  ]
+}

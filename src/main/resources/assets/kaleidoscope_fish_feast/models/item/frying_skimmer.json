@@ -1,0 +1,18 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "kaleidoscope_fish_feast:block/deep_fryer"
+  },
+  "base": {
+    "parent": "kaleidoscope_fish_feast:block/frying_skimmer"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "kaleidoscope_fish_feast:item/frying_skimmer"
+      }
+    }
+  }
+}

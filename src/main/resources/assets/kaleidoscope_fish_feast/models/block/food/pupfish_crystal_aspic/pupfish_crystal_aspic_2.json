@@ -1,0 +1,30 @@
+{
+  "credit": "Tide Feast • 蓝泉水晶冻",
+  "texture_size": [64,64],
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {"0":"kaleidoscope_fish_feast:block/pupfish_crystal_aspic","particle":"#0"},
+  "elements": [
+    {"name":"圈足","from":[4,0,4],"to":[12,1,12],"faces":{"north":{"uv":[7,2,9,2.25],"texture":"#0"},"south":{"uv":[7,2,9,2.25],"texture":"#0"},"west":{"uv":[7,2,9,2.25],"texture":"#0"},"east":{"uv":[7,2,9,2.25],"texture":"#0"},"down":{"uv":[13.5,2.75,15.5,4.75],"texture":"#0"}}},
+    {"name":"高足","from":[3,1,3],"to":[13,2,13],"faces":{"north":{"uv":[13.5,2.5,16,2.75],"texture":"#0"},"south":{"uv":[13.5,2.5,16,2.75],"texture":"#0"},"west":{"uv":[13.5,2.5,16,2.75],"texture":"#0"},"east":{"uv":[13.5,2.5,16,2.75],"texture":"#0"},"down":{"uv":[13.5,0,16,2.5],"texture":"#0"}}},
+    {"name":"盏腹","from":[2,2,2],"to":[14,4,14],"faces":{"north":{"uv":[7,0.25,10,0.75],"texture":"#0"},"south":{"uv":[7,0.25,10,0.75],"texture":"#0"},"west":{"uv":[7,0.25,10,0.75],"texture":"#0"},"east":{"uv":[7,0.25,10,0.75],"texture":"#0"},"down":{"uv":[10.5,0,13.5,3],"texture":"#0"}}},
+    {"name":"青花盘沿","from":[1,4,1],"to":[15,5,15],"faces":{"north":{"uv":[7,0,10.5,0.25],"texture":"#0"},"south":{"uv":[7,0,10.5,0.25],"texture":"#0"},"west":{"uv":[7,0,10.5,0.25],"texture":"#0"},"east":{"uv":[7,0,10.5,0.25],"texture":"#0"},"up":{"uv":[0,0,3.5,3.5],"texture":"#0"},"down":{"uv":[3.5,0,7,3.5],"texture":"#0"}}},
+    {"name":"蓝泉凝冻","from":[5,5,2],"to":[11,10,7],"faces":{"north":{"uv":[8.75,2.25,10.25,3.5],"texture":"#0"},"south":{"uv":[8.75,2.25,10.25,3.5],"texture":"#0"},"west":{"uv":[11.75,3,13,4.25],"texture":"#0"},"east":{"uv":[11.75,3,13,4.25],"texture":"#0"},"up":{"uv":[10.25,3,11.75,4.25],"texture":"#0"}}},
+    {"name":"冰晶","from":[6,10,3],"to":[10,11,6],"faces":{"north":{"uv":[11.25,5,12.25,5.25],"texture":"#0"},"south":{"uv":[11.25,5,12.25,5.25],"texture":"#0"},"west":{"uv":[14,4.75,14.75,5],"texture":"#0"},"east":{"uv":[14,4.75,14.75,5],"texture":"#0"},"up":{"uv":[11.25,4.25,12.25,5],"texture":"#0"}}},
+    {"name":"魔穴鳉形冰雕","from":[4,11,4.5],"to":[12,16,4.5],"rotation":{"angle":-22.5,"axis":"y","origin":[8,11,4.5]},"faces":{"north":{"uv":[7,0.75,9,2],"texture":"#0"},"south":{"uv":[9,0.75,7,2],"texture":"#0"}}},
+    {"name":"薄荷叶","from":[1,5,2.5],"to":[8,11,2.5],"rotation":{"angle":-22.5,"axis":"x","origin":[4,5,2.5]},"faces":{"north":{"uv":[7,2.25,8.75,3.75],"texture":"#0"},"south":{"uv":[8.75,2.25,7,3.75],"texture":"#0"}}},
+    {"name":"香柠","from":[2,5,4],"to":[4,7,7],"faces":{"north":{"uv":[10,0.25,10.5,0.75],"texture":"#0"},"south":{"uv":[10,0.25,10.5,0.75],"texture":"#0"},"west":{"uv":[11.25,5.25,12,5.75],"texture":"#0"},"east":{"uv":[11.25,5.25,12,5.75],"texture":"#0"},"up":{"uv":[13,3,13.5,3.75],"texture":"#0"}}},
+    {"name":"冰橘","from":[11,5,2],"to":[14,8,6],"faces":{"north":{"uv":[12.25,5,13,5.75],"texture":"#0"},"south":{"uv":[12.25,5,13,5.75],"texture":"#0"},"east":{"uv":[12.25,4.25,13.25,5],"texture":"#0"},"up":{"uv":[13.25,4.75,14,5.75],"texture":"#0"}}},
+    {"name":"冰橘切片","from":[10,6,4],"to":[16,12,4],"rotation":{"angle":-22.5,"axis":"x","origin":[13,6,4]},"faces":{"north":{"uv":[9,0.75,10.5,2.25],"texture":"#0"},"south":{"uv":[10.5,0.75,9,2.25],"texture":"#0"}}}
+  ],
+  "display": {
+    "gui": {"rotation":[30,205,0],"translation":[0,1,0],"scale":[0.72,0.72,0.72]},
+    "ground": {"scale":[0.3,0.3,0.3]},
+    "thirdperson_righthand": {"rotation":[75,45,0],"translation":[0,2.5,0],"scale":[0.375,0.375,0.375]},
+    "firstperson_righthand": {"rotation":[0,45,0],"scale":[0.4,0.4,0.4]}
+  },
+  "groups": [
+    {"name":"service","origin":[8,2,8],"color":0,"children":[0,1,2,3]},
+    {"name":"serving_3","origin":[8,2,8],"color":1,"children":[4,5,6,7,8,9,10]}
+  ]
+}

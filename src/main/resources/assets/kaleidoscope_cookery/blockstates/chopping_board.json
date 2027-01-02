@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "facing=north,waterlogged=false,board_part=single": {
+      "model": "kaleidoscope_cookery:block/chopping_board"
+    },
+    "facing=north,waterlogged=false,board_part=double_left": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/double_left"
+    },
+    "facing=north,waterlogged=false,board_part=double_right": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/double_right"
+    },
+    "facing=north,waterlogged=false,board_part=triple_left": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_left"
+    },
+    "facing=north,waterlogged=false,board_part=triple_middle": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_middle"
+    },
+    "facing=north,waterlogged=false,board_part=triple_right": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_right"
+    },
+    "facing=north,waterlogged=true,board_part=single": {
+      "model": "kaleidoscope_cookery:block/chopping_board"
+    },
+    "facing=north,waterlogged=true,board_part=double_left": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/double_left"
+    },
+    "facing=north,waterlogged=true,board_part=double_right": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/double_right"
+    },
+    "facing=north,waterlogged=true,board_part=triple_left": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_left"
+    },
+    "facing=north,waterlogged=true,board_part=triple_middle": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_middle"
+    },
+    "facing=north,waterlogged=true,board_part=triple_right": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_right"
+    },
+    "facing=east,waterlogged=false,board_part=single": {
+      "model": "kaleidoscope_cookery:block/chopping_board",
+      "y": 90
+    },
+    "facing=east,waterlogged=false,board_part=double_left": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/double_left",
+      "y": 90
+    },
+    "facing=east,waterlogged=false,board_part=double_right": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/double_right",
+      "y": 90
+    },
+    "facing=east,waterlogged=false,board_part=triple_left": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_left",
+      "y": 90
+    },
+    "facing=east,waterlogged=false,board_part=triple_middle": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_middle",
+      "y": 90
+    },
+    "facing=east,waterlogged=false,board_part=triple_right": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_right",
+      "y": 90
+    },
+    "facing=east,waterlogged=true,board_part=single": {
+      "model": "kaleidoscope_cookery:block/chopping_board",
+      "y": 90
+    },
+    "facing=east,waterlogged=true,board_part=double_left": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/double_left",
+      "y": 90
+    },
+    "facing=east,waterlogged=true,board_part=double_right": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/double_right",
+      "y": 90
+    },
+    "facing=east,waterlogged=true,board_part=triple_left": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_left",
+      "y": 90
+    },
+    "facing=east,waterlogged=true,board_part=triple_middle": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_middle",
+      "y": 90
+    },
+    "facing=east,waterlogged=true,board_part=triple_right": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_right",
+      "y": 90
+    },
+    "facing=south,waterlogged=false,board_part=single": {
+      "model": "kaleidoscope_cookery:block/chopping_board",
+      "y": 180
+    },
+    "facing=south,waterlogged=false,board_part=double_left": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/double_left",
+      "y": 180
+    },
+    "facing=south,waterlogged=false,board_part=double_right": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/double_right",
+      "y": 180
+    },
+    "facing=south,waterlogged=false,board_part=triple_left": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_left",
+      "y": 180
+    },
+    "facing=south,waterlogged=false,board_part=triple_middle": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_middle",
+      "y": 180
+    },
+    "facing=south,waterlogged=false,board_part=triple_right": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_right",
+      "y": 180
+    },
+    "facing=south,waterlogged=true,board_part=single": {
+      "model": "kaleidoscope_cookery:block/chopping_board",
+      "y": 180
+    },
+    "facing=south,waterlogged=true,board_part=double_left": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/double_left",
+      "y": 180
+    },
+    "facing=south,waterlogged=true,board_part=double_right": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/double_right",
+      "y": 180
+    },
+    "facing=south,waterlogged=true,board_part=triple_left": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_left",
+      "y": 180
+    },
+    "facing=south,waterlogged=true,board_part=triple_middle": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_middle",
+      "y": 180
+    },
+    "facing=south,waterlogged=true,board_part=triple_right": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_right",
+      "y": 180
+    },
+    "facing=west,waterlogged=false,board_part=single": {
+      "model": "kaleidoscope_cookery:block/chopping_board",
+      "y": 270
+    },
+    "facing=west,waterlogged=false,board_part=double_left": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/double_left",
+      "y": 270
+    },
+    "facing=west,waterlogged=false,board_part=double_right": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/double_right",
+      "y": 270
+    },
+    "facing=west,waterlogged=false,board_part=triple_left": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_left",
+      "y": 270
+    },
+    "facing=west,waterlogged=false,board_part=triple_middle": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_middle",
+      "y": 270
+    },
+    "facing=west,waterlogged=false,board_part=triple_right": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_right",
+      "y": 270
+    },
+    "facing=west,waterlogged=true,board_part=single": {
+      "model": "kaleidoscope_cookery:block/chopping_board",
+      "y": 270
+    },
+    "facing=west,waterlogged=true,board_part=double_left": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/double_left",
+      "y": 270
+    },
+    "facing=west,waterlogged=true,board_part=double_right": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/double_right",
+      "y": 270
+    },
+    "facing=west,waterlogged=true,board_part=triple_left": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_left",
+      "y": 270
+    },
+    "facing=west,waterlogged=true,board_part=triple_middle": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_middle",
+      "y": 270
+    },
+    "facing=west,waterlogged=true,board_part=triple_right": {
+      "model": "kaleidoscope_fish_feast:block/chopping_board/triple_right",
+      "y": 270
+    }
+  }
+}

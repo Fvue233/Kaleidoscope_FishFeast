@@ -1,0 +1,38 @@
+{
+  "credit": "Tide Feast • 古海腔棘煲",
+  "texture_size": [64,64],
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {"0":"kaleidoscope_fish_feast:block/coelacanth_claypot","particle":"#0"},
+  "elements": [
+    {"name":"藤垫","from":[1,0,1],"to":[15,1,15],"faces":{"north":{"uv":[7.5,0,11,0.25],"texture":"#0"},"south":{"uv":[7.5,0,11,0.25],"texture":"#0"},"west":{"uv":[7.5,0,11,0.25],"texture":"#0"},"east":{"uv":[7.5,0,11,0.25],"texture":"#0"},"up":{"uv":[4,0,7.5,3.5],"texture":"#0"},"down":{"uv":[4,0,7.5,3.5],"texture":"#0"}}},
+    {"name":"藤编流苏","from":[0,0.8,0],"to":[16,0.8,16],"faces":{"up":{"uv":[0,0,4,4],"texture":"#0"},"down":{"uv":[0,4,4,0],"texture":"#0"}}},
+    {"name":"煲底","from":[2,1,2],"to":[14,3,14],"faces":{"north":{"uv":[7.5,2.25,10.5,2.75],"texture":"#0"},"south":{"uv":[7.5,2.25,10.5,2.75],"texture":"#0"},"west":{"uv":[10.5,2.25,7.5,2.75],"texture":"#0"},"east":{"uv":[10.5,2.25,7.5,2.75],"texture":"#0"},"up":{"uv":[11,0,14,3],"texture":"#0"}}},
+    {"name":"陶壁","from":[2,3,2],"to":[14,7,3],"faces":{"north":{"uv":[7.5,0.25,10.5,1.25],"texture":"#0"},"south":{"uv":[7.5,1.25,10.5,2.25],"texture":"#0"},"west":{"uv":[3.75,4,4,5],"texture":"#0"},"east":{"uv":[3.75,4,4,5],"texture":"#0"},"up":{"uv":[7.5,2.75,10.5,3],"texture":"#0"}}},
+    {"name":"陶壁","from":[2,3,13],"to":[14,7,14],"faces":{"north":{"uv":[7.5,1.25,10.5,2.25],"texture":"#0"},"south":{"uv":[7.5,0.25,10.5,1.25],"texture":"#0"},"west":{"uv":[3.75,4,4,5],"texture":"#0"},"east":{"uv":[3.75,4,4,5],"texture":"#0"},"up":{"uv":[7.5,2.75,10.5,3],"texture":"#0"}}},
+    {"name":"陶壁","from":[2,3,3],"to":[3,7,13],"faces":{"west":{"uv":[0,4,2.5,5],"texture":"#0"},"east":{"uv":[0,5,2.5,6],"texture":"#0"},"up":{"uv":[10.5,0.25,10.75,2.75],"texture":"#0"}}},
+    {"name":"陶壁","from":[13,3,3],"to":[14,7,13],"faces":{"west":{"uv":[0,5,2.5,6],"texture":"#0"},"east":{"uv":[0,4,2.5,5],"texture":"#0"},"up":{"uv":[10.5,0.25,10.75,2.75],"texture":"#0"}}},
+    {"name":"提耳","from":[0,4,5],"to":[2,6,6],"faces":{"north":{"uv":[15.5,0,16,0.5],"texture":"#0"},"south":{"uv":[15.5,0,16,0.5],"texture":"#0"},"west":{"uv":[3.75,5,4,5.5],"texture":"#0"},"up":{"uv":[10.5,2.75,11,3],"texture":"#0"},"down":{"uv":[13.25,3.75,13.75,4],"texture":"#0"}}},
+    {"name":"提耳","from":[0,4,10],"to":[2,6,11],"faces":{"north":{"uv":[15.5,0,16,0.5],"texture":"#0"},"south":{"uv":[15.5,0,16,0.5],"texture":"#0"},"west":{"uv":[3.75,5,4,5.5],"texture":"#0"},"up":{"uv":[10.5,2.75,11,3],"texture":"#0"},"down":{"uv":[13.25,3.75,13.75,4],"texture":"#0"}}},
+    {"name":"耳柄","from":[0,4,6],"to":[1,6,10],"faces":{"west":{"uv":[10.25,3,11.25,3.5],"texture":"#0"},"east":{"uv":[10.25,3,11.25,3.5],"texture":"#0"},"up":{"uv":[10.75,0.25,11,1.25],"texture":"#0"},"down":{"uv":[10.75,1.25,11,2.25],"texture":"#0"}}},
+    {"name":"提耳","from":[14,4,5],"to":[16,6,6],"faces":{"north":{"uv":[15.5,0,16,0.5],"texture":"#0"},"south":{"uv":[15.5,0,16,0.5],"texture":"#0"},"east":{"uv":[3.75,5,4,5.5],"texture":"#0"},"up":{"uv":[10.5,2.75,11,3],"texture":"#0"},"down":{"uv":[13.25,3.75,13.75,4],"texture":"#0"}}},
+    {"name":"提耳","from":[14,4,10],"to":[16,6,11],"faces":{"north":{"uv":[15.5,0,16,0.5],"texture":"#0"},"south":{"uv":[15.5,0,16,0.5],"texture":"#0"},"east":{"uv":[3.75,5,4,5.5],"texture":"#0"},"up":{"uv":[10.5,2.75,11,3],"texture":"#0"},"down":{"uv":[13.25,3.75,13.75,4],"texture":"#0"}}},
+    {"name":"耳柄","from":[15,4,6],"to":[16,6,10],"faces":{"west":{"uv":[10.25,3,11.25,3.5],"texture":"#0"},"east":{"uv":[10.25,3,11.25,3.5],"texture":"#0"},"up":{"uv":[10.75,0.25,11,1.25],"texture":"#0"},"down":{"uv":[10.75,1.25,11,2.25],"texture":"#0"}}},
+    {"name":"菌菇高汤","from":[3,5,3],"to":[13,5,13],"faces":{"up":{"uv":[4,3.5,6.5,6],"texture":"#0"}}},
+    {"name":"腔棘鱼尾","from":[2.5,4,4.9],"to":[13.5,13,4.9],"rotation":{"angle":-22.5,"axis":"x","origin":[8,4,4.9]},"faces":{"north":{"uv":[7.5,3,10.25,5.25],"texture":"#0"},"south":{"uv":[10.25,3,7.5,5.25],"texture":"#0"}}},
+    {"name":"带皮尾段","from":[6,4,3],"to":[10,6,5],"faces":{"south":{"uv":[11.25,3,12.25,3.5],"texture":"#0"},"west":{"uv":[15.5,0.5,16,1],"texture":"#0"},"east":{"uv":[15.5,0.5,16,1],"texture":"#0"},"up":{"uv":[12.25,3,13.25,3.5],"texture":"#0"},"down":{"uv":[10.25,3.5,11.25,4],"texture":"#0"}}},
+    {"name":"香菇柄","from":[9.3,4,6],"to":[11.3,6,8],"rotation":{"angle":-22.5,"axis":"z","origin":[10.3,6,7]},"faces":{"north":{"uv":[15.5,1,16,1.5],"texture":"#0"},"south":{"uv":[15.5,1,16,1.5],"texture":"#0"},"west":{"uv":[15.5,1,16,1.5],"texture":"#0"},"east":{"uv":[15.5,1,16,1.5],"texture":"#0"},"down":{"uv":[15.5,1.5,16,2],"texture":"#0"}}},
+    {"name":"花菇","from":[8.3,6,5],"to":[12.3,8,9],"rotation":{"angle":-22.5,"axis":"z","origin":[10.3,6,7]},"faces":{"north":{"uv":[11.25,3.5,12.25,4],"texture":"#0"},"south":{"uv":[11.25,3.5,12.25,4],"texture":"#0"},"west":{"uv":[12.25,3.5,13.25,4],"texture":"#0"},"east":{"uv":[12.25,3.5,13.25,4],"texture":"#0"},"up":{"uv":[1.25,6,2.25,7],"texture":"#0"},"down":{"uv":[0,6.75,1,7.75],"texture":"#0"}}},
+    {"name":"小葱","from":[3,4,5.5],"to":[8,10,5.5],"rotation":{"angle":22.5,"axis":"z","origin":[5.5,5,5.5]},"faces":{"north":{"uv":[2.5,4,3.75,5.5],"texture":"#0"},"south":{"uv":[3.75,4,2.5,5.5],"texture":"#0"}}}
+  ],
+  "display": {
+    "gui": {"rotation":[30,205,0],"translation":[0,1,0],"scale":[0.72,0.72,0.72]},
+    "ground": {"scale":[0.3,0.3,0.3]},
+    "thirdperson_righthand": {"rotation":[75,45,0],"translation":[0,2.5,0],"scale":[0.375,0.375,0.375]},
+    "firstperson_righthand": {"rotation":[0,45,0],"scale":[0.4,0.4,0.4]}
+  },
+  "groups": [
+    {"name":"service","origin":[8,2,8],"color":0,"children":[0,1,2,3,4,5,6,7,8,9,10,11,12]},
+    {"name":"serving_3","origin":[8,2,8],"color":1,"children":[13,14,15,16,17,18]}
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "format_version": "1.21.6",
+  "textures": {
+    "0": "kaleidoscope_cookery:chopping_board/fish_meat"
+  },
+  "gui_light": "front",
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        66,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0.5,
+        -5
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        66,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0.5,
+        -5
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        -175.58,
+        -79.14,
+        -172.05
+      ],
+      "translation": [
+        5.5,
+        1.75,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -175.58,
+        -79.14,
+        -172.05
+      ],
+      "translation": [
+        5.5,
+        1.75,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        2,
+        -2.75
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "gui": {
+      "translation": [
+        0,
+        -1.75,
+        0
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        -180,
+        0
+      ],
+      "translation": [
+        0,
+        13,
+        7
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        -180,
+        0
+      ],
+      "translation": [
+        0,
+        -4.25,
+        6.5
+      ]
+    }
+  },
+  "elements": [
+    {
+      "name": "piece_1_4_6",
+      "from": [
+        4.0,
+        0,
+        6
+      ],
+      "to": [
+        6.0,
+        2,
+        9
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            3.0
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            11.0,
+            2.0,
+            8.0
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            2.0,
+            4.0,
+            0.0,
+            6.0
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            6.0,
+            2.0,
+            8.0
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10.0,
+            2.0,
+            13.0,
+            4.0
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piece_1_5_9",
+      "from": [
+        5.0,
+        0,
+        9
+      ],
+      "to": [
+        6.0,
+        2,
+        10
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1.0,
+            3.0,
+            2.0,
+            4.0
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            1.0,
+            12.0,
+            2.0,
+            11.0
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            1.0,
+            6.0,
+            2.0,
+            8.0
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            13.0,
+            2.0,
+            14.0,
+            4.0
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piece_1_6_6",
+      "from": [
+        6.0,
+        0,
+        6
+      ],
+      "to": [
+        13.0,
+        2,
+        10
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2.0,
+            0.0,
+            9.0,
+            4.0
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            2.0,
+            12.0,
+            9.0,
+            8.0
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            9.0,
+            4.0,
+            2.0,
+            6.0
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            2.0,
+            6.0,
+            9.0,
+            8.0
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            14.0,
+            2.0,
+            10.0,
+            4.0
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}
