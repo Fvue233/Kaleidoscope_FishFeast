@@ -36,10 +36,6 @@ public final class KSFFHarpoonFishing {
         return Tide.FISHING_MANAGER.getFishSelector().getResult(context);
     }
 
-    /**
-     * 未叉到鱼时，从 Tide 当前生效的捕鱼垃圾条里按权重随机挑一个战利品表并结算；
-     * 若当前环境（如虚空）没有匹配的 Tide 垃圾条，则回退到原版钓鱼垃圾表。
-     */
     public static List<ItemStack> rollJunk(ServerLevel level, HarpoonKind kind, Vec3 pos, BlockPos blockPos,
                                            ItemStack tool, int luck) {
         ResourceKey<LootTable> tableKey = selectJunkTable(level, kind, pos, blockPos, tool, luck);

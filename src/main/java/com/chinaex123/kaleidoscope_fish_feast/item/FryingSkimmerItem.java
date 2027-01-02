@@ -73,9 +73,8 @@ public class FryingSkimmerItem extends BlockItem implements IItemExtension, Equi
                         || !stockpot.getResult().isEmpty();
                 if (occupied) {
                     if (player != null) {
-                        player.displayClientMessage(Component.translatableWithFallback(
-                                "message.kaleidoscope_fish_feast.deep_fryer.stockpot_not_empty",
-                                "请先清空汤锅并取下锅盖后再组装油炸锅"), true);
+                        player.displayClientMessage(Component.translatable(
+                                "message.kaleidoscope_fish_feast.deep_fryer.stockpot_not_empty"), true);
                     }
                     return InteractionResult.SUCCESS;
                 }
@@ -113,7 +112,6 @@ public class FryingSkimmerItem extends BlockItem implements IItemExtension, Equi
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context,
                                 List<Component> tooltip, TooltipFlag flag) {
-        // BlockItem 会追加方块的 tooltip，先保留原有内容
         super.appendHoverText(stack, context, tooltip, flag);
         tooltip.add(Component.translatable("item.kaleidoscope_fish_feast.frying_skimmer.tooltip")
                 .withStyle(ChatFormatting.GRAY));
