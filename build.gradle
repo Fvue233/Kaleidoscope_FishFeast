@@ -94,9 +94,6 @@ dependencies {
     implementation fg.deobf("curse.maven:jei-238222:9882487")
     implementation fg.deobf("curse.maven:mezzconfig-1689768:10459375")
     implementation fg.deobf("curse.maven:jade-324717:10373603")
-
-    runtimeOnly fg.deobf("curse.maven:kubejs-238086:5853326")
-    runtimeOnly fg.deobf("curse.maven:rhino-416294:6186971")
 }
 
 tasks.named('processResources', ProcessResources) {

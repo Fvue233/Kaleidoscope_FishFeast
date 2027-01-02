@@ -92,7 +92,8 @@ public interface KSFFBlocks {
     /** 生菜鱼松卷 */
     RegistryObject<FoodBiteBlock> LETTUCE_FISH_WRAPS = dish("lettuce_fish_wraps", KSFFFoods.LETTUCE_FISH_WRAPS);
     /** 一盘鲜鱼烧麦：右键取出一只鲜鱼烧麦。此处用 lambda 延迟取 item，避免 KSFFBlocks/KSFFItems 静态字段循环初始化。 */
-    RegistryObject<PlateBlock> FISH_SIU_MAI_PLATE = plateBlock("fish_siu_mai_plate", KSFFItems.FISH_SIU_MAI);
+    RegistryObject<PlateBlock> FISH_SIU_MAI_PLATE = plateBlock("fish_siu_mai_plate",
+            () -> KSFFItems.FISH_SIU_MAI.get());
 
     // ==================== 传说鱼宴 ====================
     /** 龙鱼衔珠宴 */
@@ -107,7 +108,8 @@ public interface KSFFBlocks {
     /** 古海腔棘煲 */
     RegistryObject<FoodBiteBlock> COELACANTH_CLAYPOT = smallPlate("coelacanth_claypot", KSFFFoods.COELACANTH_CLAYPOT);
     /** 寻虚流心包拼盘：右键取出一只寻虚流心包 */
-    RegistryObject<PlateBlock> VOIDSEEKER_BUN_PLATE = plateBlock("voidseeker_bun_plate", KSFFItems.VOIDSEEKER_BUN);
+    RegistryObject<PlateBlock> VOIDSEEKER_BUN_PLATE = plateBlock("voidseeker_bun_plate",
+            () -> KSFFItems.VOIDSEEKER_BUN.get());
 
     // ==================== 联动 ====================
     /** 酸菜魚 */
@@ -136,19 +138,19 @@ public interface KSFFBlocks {
     /** 基岩虫糖葫芦（直立） */
     RegistryObject<Block> CANDIED_BEDROCK_BUG_SKEWER_UPRIGHT = candiedSkewer(
             "candied_bedrock_bug_skewer_upright", 12, true,
-            KSFFItems.CANDIED_BEDROCK_BUG_SKEWER, 8);
+            () -> KSFFItems.CANDIED_BEDROCK_BUG_SKEWER.get(), 8);
     /** 基岩虫糖葫芦（横放） */
     RegistryObject<Block> CANDIED_BEDROCK_BUG_SKEWER_SIDE = candiedSkewer(
             "candied_bedrock_bug_skewer_side", 5, false,
-            KSFFItems.CANDIED_BEDROCK_BUG_SKEWER, 8);
+            () -> KSFFItems.CANDIED_BEDROCK_BUG_SKEWER.get(), 8);
     /** 白炽幼虫糖葫芦（直立） */
     RegistryObject<Block> CANDIED_INCANDESCENT_LARVA_SKEWER_UPRIGHT = candiedSkewer(
             "candied_incandescent_larva_skewer_upright", 12, true,
-            KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER, 8);
+            () -> KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER.get(), 8);
     /** 白炽幼虫糖葫芦（横放） */
     RegistryObject<Block> CANDIED_INCANDESCENT_LARVA_SKEWER_SIDE = candiedSkewer(
             "candied_incandescent_larva_skewer_side", 5, false,
-            KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER, 8);
+            () -> KSFFItems.CANDIED_INCANDESCENT_LARVA_SKEWER.get(), 8);
 
     // ==================== 厨具 ====================
     /** 油炸锅 */
