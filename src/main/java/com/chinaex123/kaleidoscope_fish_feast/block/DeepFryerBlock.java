@@ -76,25 +76,25 @@ public class DeepFryerBlock extends StockpotBlock {
                 containerHand = InteractionHand.OFF_HAND;
             }
             if (!be.takeResult(player, containerHand)) {
-                player.displayClientMessage(Component.translatableWithFallback(
-                        "message.kaleidoscope_fish_feast.deep_fryer.need_container", "请手持配方所需的容器取餐"), true);
+                player.displayClientMessage(Component.translatable(
+                        "message.kaleidoscope_fish_feast.deep_fryer.need_container"), true);
             }
             return ItemInteractionResult.SUCCESS;
         } else if (hand == InteractionHand.MAIN_HAND && !stack.isEmpty()) {
             if (be.addIngredient(stack)) {
                 stack.consume(1, player);
             }
-            player.displayClientMessage(Component.translatableWithFallback(
-                    "message.kaleidoscope_fish_feast.deep_fryer.ingredients", "锅中原料 %s/%s",
+            player.displayClientMessage(Component.translatable(
+                    "message.kaleidoscope_fish_feast.deep_fryer.ingredients",
                     be.getIngredientCount(), KSFFFryingRecipe.MAX_INGREDIENTS), true);
             return ItemInteractionResult.SUCCESS;
         }
         if (be.getOil() < be.getRequiredOil()) {
-            player.displayClientMessage(Component.translatableWithFallback(
-                    "message.kaleidoscope_fish_feast.deep_fryer.no_oil", "油量不足，本锅需要 %s mB", be.getRequiredOil()), true);
+            player.displayClientMessage(Component.translatable(
+                    "message.kaleidoscope_fish_feast.deep_fryer.no_oil", be.getRequiredOil()), true);
         } else {
-            player.displayClientMessage(Component.translatableWithFallback(
-                    "message.kaleidoscope_fish_feast.deep_fryer.oil", "油量 %s/%s mB",
+            player.displayClientMessage(Component.translatable(
+                    "message.kaleidoscope_fish_feast.deep_fryer.oil",
                     be.getOil(), DeepFryerBlockEntity.MAX_OIL), true);
         }
         return ItemInteractionResult.SUCCESS;
