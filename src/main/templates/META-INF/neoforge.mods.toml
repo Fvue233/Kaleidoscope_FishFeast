@@ -7,6 +7,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="ChinaEX123, Fvue233"
+logoFile="logo.png"
 description='''
 Get some fish! This mod brings an extension of Tide 2 to Shinra's Kitchen.
 '''

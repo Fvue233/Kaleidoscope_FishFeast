@@ -1,8 +1,9 @@
 package com.chinaex123.kaleidoscope_fish_feast.init;
 
 import com.chinaex123.kaleidoscope_fish_feast.KaleidoscopeFishFeast;
-import com.chinaex123.kaleidoscope_fish_feast.blockentity.DeepFryerBlockEntity;
 import com.chinaex123.kaleidoscope_fish_feast.blockentity.AnglingTableStorageBlockEntity;
+import com.chinaex123.kaleidoscope_fish_feast.blockentity.DeepFryerBlockEntity;
+import com.chinaex123.kaleidoscope_fish_feast.blockentity.FryingSkimmerBlockEntity;
 import com.li64.tide.registries.TideBlocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -17,6 +18,10 @@ public interface KSFFBlockEntityTypes {
     /** 油炸锅。 */
     DeferredHolder<BlockEntityType<?>, BlockEntityType<DeepFryerBlockEntity>> DEEP_FRYER = BLOCK_ENTITY_TYPES.register("deep_fryer",
             () -> BlockEntityType.Builder.of(DeepFryerBlockEntity::new, KSFFBlocks.DEEP_FRYER.get()).build(null));
+
+    /** 油炸漏网。 */
+    DeferredHolder<BlockEntityType<?>, BlockEntityType<FryingSkimmerBlockEntity>> FRYING_SKIMMER = BLOCK_ENTITY_TYPES.register("frying_skimmer",
+            () -> BlockEntityType.Builder.of(FryingSkimmerBlockEntity::new, KSFFBlocks.FRYING_SKIMMER.get()).build(null));
 
     /** 钓鱼台持久化收纳。 */
     DeferredHolder<BlockEntityType<?>, BlockEntityType<AnglingTableStorageBlockEntity>> ANGLING_TABLE_STORAGE = BLOCK_ENTITY_TYPES.register("angling_table_storage",
